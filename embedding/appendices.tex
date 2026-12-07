@@ -24,7 +24,7 @@ Put
 \(V=T_xM,\ X=V^*\), and let \(P\) be the matrix of the elementary
 differentials.
 A formal symmetric matrix \(T\) evaluates to \(PTP^t\).
-An omission removes at most \(m=d+4\) measured indices.
+An omission removes at most \(m=d_{\rm row}+4\) measured indices.
 
 \subsection{Building the measurement arrays}
 \subsubsection{Pairs of groups of optional labels}
@@ -77,7 +77,7 @@ diagonals spans the whole array.
 
 \subsubsection{Shared phase coordinates and two disjoint sets of auxiliary measurements}
 \begin{proposition}[Measurement counts for two phase blocks]\label{prop:inventory}
-Fix \(n\ge2^{256}\), let \(\Delta_o\) be the bound in Lemma~\ref{lem:plane-stock}, and put \(m=14,\ k=26,\ P=78\).
+Fix \(n\ge2^{256}\), let \(\Delta_o\) be the bound in Lemma~\ref{lem:plane-stock}, and put \(m=14,\ g_{\rm aux}=26,\ P_{\rm aux}=78\).
 Two disjoint phase blocks, each with two copies of the measurements, use \(57876\) prescribed positions.
 Each shared group has a nonzero angular Hessian at every angle.
 After the old measurements and these copies there remain \(q-O(n^{3/2})\) indices of the independent
@@ -100,11 +100,11 @@ In particular
 a coefficient at the sum of two character differentials is never
 regarded as a new independently variable first derivative.
 
-Put \(d=10,\ m=14,\ k=26,\ P=78\).
+Put \(d_{\rm row}=10,\ m=14,\ g_{\rm aux}=26,\ P_{\rm aux}=78\).
 Use two
 disjoint parts of length \(\ell=\lfloor p/5\rfloor\) of the one basic
 map \(\Psi_{\rm tor}\).
-Each part, indexed by \(a=1,2\), carries \(k\)
+Each part, indexed by \(a=1,2\), carries \(g_{\rm aux}\)
 groups, and each group has three shared characters \(u_l,v_l,u_l+v_l\)
 built out of two elementary characters.
 Use the function
@@ -129,7 +129,7 @@ Here and below \(B,D,e,\beta\) in formulas for squares denote genuine
 differentials of scalar potentials.
 For every unordered pair of distinct
 characters \(\beta,\gamma\), reserve three measurements
-\(e^2,(\beta-ce)^2,(\gamma-de)^2\).
+\(e^2,(\beta-ce)^2,(\gamma-c'e)^2\).
 Write \(j\in\{1,2\}\) for the copy and \(\nu\) for the color.
 Each quintuple \((a,j,\nu,\beta)\) has its own elementary indices \(B_{a,j,\nu,\beta},D_{a,j,\nu,\beta}\),
 shared by its five coordinates.
@@ -140,13 +140,13 @@ The shared character \(\beta\) has the same value at every occurrence within its
 All shared and auxiliary elementary template functions
 in one type are distinct coordinates of its phase block.
 The pairs of shared coordinates and two disjoint copies of the auxiliary measurements use
-\(2k+2(2mP+\binom P2)=10426<\ell\) such coordinates.
+\(2g_{\rm aux}+2(2mP_{\rm aux}+\binom{P_{\rm aux}}2)=10426<\ell\) such coordinates.
 The two copies
 share the shared coordinates.
 The cost in
 \emph{measured positions} for both types is
 \[
-        4\bigl(5mP+3\textstyle\binom P2\bigr)=57876.
+        4\bigl(5mP_{\rm aux}+3\textstyle\binom{P_{\rm aux}}2\bigr)=57876.
 \]
 The original special measurements use \(O(n^{3/2})\), leaving
 \(q-O(n^{3/2})\) genuinely additional independent coordinates.
@@ -154,9 +154,9 @@ The array after adding the
 two types has at most \(O(\sqrt n)\) mixed entries per row.
 An auxiliary coordinate
 meets at most four shared elementary indices, and a shared index sees
-\(O(m+P)\) partners and colors.
+\(O(m+P_{\rm aux})\) partners and colors.
 These bounds have absolute constants.
-There are \(mP\) quintuples and \(\binom P2\) triples per copy.
+There are \(mP_{\rm aux}\) quintuples and \(\binom{P_{\rm aux}}2\) triples per copy.
 Counting the underlying coordinates once per copy proves the formula regardless of coincidences after
 evaluation in a spatial cotangent space.
 \end{proof}

@@ -342,8 +342,8 @@ Compactness is applied only to the final closed failure.
 \begin{lemma}[Cutoffs for the indices of a kernel vector]\label{lem:index-cutoffs}
 Let \(L\) be a compact set in a compact metric space of coefficient data.
 Suppose nonnegative continuous functions \(\lambda_1,\ldots,\lambda_q\) sum to one on a neighborhood of \(L\),
-and at most \(d<q\) are positive at each point of \(L\).
-Then \(L\) has a finite closed cover indexed by nonempty \(H\subset\{1,\dots,q\}\), \(|H|\le d\).
+and at most \(d_{\rm row}<q\) are positive at each point of \(L\).
+Then \(L\) has a finite closed cover indexed by nonempty \(H\subset\{1,\dots,q\}\), \(|H|\le d_{\rm row}\).
 On the set for \(H\), each \(\lambda_i\), \(i\in H\), is bounded below.
 Sets of the same cardinality have disjoint enlargements.
 Any prescribed finite set of disjointness conditions already satisfied by the closed sets can be preserved
@@ -356,9 +356,9 @@ For \(|H|=k\), write
 \[
  t_H=k\bigl(\min_{i\in H}\lambda_i-\max_{i\notin H}\lambda_i\bigr)_+ .
 \]
-At each point of \(L\) the gaps for \(1\le k\le d\), multiplied by \(k\), sum to one by telescoping.
-Thus the relative interiors of \(L\cap\{t_H\ge1/(2d)\}\) cover \(L\).
-On such a set \(\lambda_i\ge 1/(2dk)\) for every \(i\in H\).
+At each point of \(L\) the gaps for \(1\le k\le d_{\rm row}\), multiplied by \(k\), sum to one by telescoping.
+Thus the relative interiors of \(L\cap\{t_H\ge1/(2d_{\rm row})\}\) cover \(L\).
+On such a set \(\lambda_i\ge 1/(2d_{\rm row}k)\) for every \(i\in H\).
 Strict ordering separates the closed sets at fixed \(k\); compactness allows a common positive enlargement
 respecting the finitely many disjointness conditions.
 \end{proof}
@@ -460,7 +460,7 @@ support.}\label{fig:phase-blocks}
 Choose the lists and the numerical coefficients.} Use the grouped optional labels of
 Lemma~\ref{lem:plane-stock} and the two disjoint copies of the auxiliary measurements of each phase block in
 Proposition~\ref{prop:inventory}.
-Write \(S=\lceil\sqrt n\rceil,\ \Delta_o=4S,\ d=10,\ m=14\).
+Write \(S=\lceil\sqrt n\rceil,\ \Delta_o=4S,\ d_{\rm row}=10,\ m=14\).
 Each of two phase blocks has \(m+12\) groups of shared characters.
 Their characters are \(u_l,v_l,u_l+v_l\) on distinct coordinate pairs of that phase block.
 A group of five measurements on auxiliary coordinates uses the potentials \(B+tD+t^3\gamma,\ 0\le t\le4\),
@@ -624,7 +624,7 @@ With two blocks there are at most ten measured coefficients,
 and with one old block there are at most six by
 Lemma~\ref{row:flags}.
 In particular every loss relation is supported
-on at most \(d=10\) measured indices.
+on at most \(d_{\rm row}=10\) measured indices.
 The closed two-relation exclusion
 in Lemma~\ref{row:layout} gives a uniform lower bound for the
 second smallest eigenvalue of the baseline Gram.
@@ -654,7 +654,7 @@ For each group of auxiliary measurements impose the closed exclusion of simultan
 Its generic impossibility is the auxiliary rank-one calculation above.
 
 Set \(\lambda_i=\widehat\gamma_i/\sum_j \widehat\gamma_j\).
-On the compact closure of the loss data at most \(d\) entries are positive.
+On the compact closure of the loss data at most \(d_{\rm row}\) entries are positive.
 Apply Lemma~\ref{lem:index-cutoffs}.
 For an index set \(A\) (called \(H\) there), denote the corresponding closed set by \(\mathcal K_A\).
 Write \(\operatorname{col}(A)=|A|\) for the color and select \(i_A\in A\).
@@ -702,16 +702,16 @@ neighborhood, as required to cancel the nonconstant Fourier coefficients.
 
 To bound the number of cutoff functions different from one, count the enlarged neighborhoods.
 At most two point-potential indices selected for perturbation affect at most \(\Delta_o\) lines each.
-A selected index other than a point potential affects at most one line in each of at most \(d\) active colors.
+A selected index other than a point potential affects at most one line in each of at most \(d_{\rm row}\) active colors.
 The two old group neighborhoods suppress at most \(2b_o\le4S\) further labels.
-Thus at most \(D_0=2\Delta_o+d+4S\le13S\) labels are affected, also on the transition neighborhoods.
+Thus at most \(D_0=2\Delta_o+d_{\rm row}+4S\le13S\) labels are affected, also on the transition neighborhoods.
 Every \(k_1\)-list preserves at least \(k_1-D_0\ge k_0\) fully active labels, with \(k_0,k_1\) as in
 Section~\ref{sec:dimension}.
 The other weighted Gram summands are positive semidefinite and preserve the lower bound provided by those labels.
 
 \emph{Step 5.
 Verify independence after the perturbation.} Use the selectors \(\zeta_A\) of Step 4.
-At most \(d\) selectors, hence at most \(d\) indices with \(z_i\ne0\), occur on the compact data closure.
+At most \(d_{\rm row}\) selectors, hence at most \(d_{\rm row}\) indices with \(z_i\ne0\), occur on the compact data closure.
 On the loss data, \(\max_i z_i|w_i|\ge\eta>0\).
 Freeze the cutoffs and reserve a small genuine scalar perturbation.
 This bound persists at every new loss: otherwise compactness and the second eigenvalue gap give a common
@@ -722,7 +722,7 @@ Choose the constant columns
  \mathbf v_i=\left(1,\frac{i}{q+1},\ldots,
                \left(\frac{i}{q+1}\right)^{m-1}\right)^t,\qquad
  \sigma_V
-   =\min_{0<|\mathcal I|\le d}\sigma_{\min}[\mathbf v_i]_{i\in\mathcal I}>0.
+   =\min_{0<|\mathcal I|\le d_{\rm row}}\sigma_{\min}[\mathbf v_i]_{i\in\mathcal I}>0.
 \]
 Here \(\mathcal I\subset\{1,\ldots,q\}\); the first \(|\mathcal I|\) rows form a Vandermonde matrix.
 These columns and their singular-value bound are fixed before the scalar perturbation.
@@ -758,7 +758,7 @@ Consequently
 \[
  L_a=\sum_{a(i)=a}w_i z_i \mathbf v_i=0,\qquad a=1,2.
 \]
-Each sum has at most \(d\) nonzero columns.
+Each sum has at most \(d_{\rm row}\) nonzero columns.
 Their singular-value bounds and coverage give
 \[
  \max_a\|L_a\|\ge
@@ -782,7 +782,7 @@ after every \(m\) omissions.
 These closed tests may be imposed before the final choice of coefficient columns and preserved by small perturbations.
 The baseline in each test already includes every potential replacement of its chosen rows.
 Passing from that baseline to the final rows adds angular Hessian terms only on indices with \(z_i\ne0\).
-There is at most one active selector per color and there are at most \(d<m\) colors.
+There is at most one active selector per color and there are at most \(d_{\rm row}<m\) colors.
 Deleting those indices leaves the measured squares of the same chosen baseline.
 In any \(k\)-list there remain at least \(\lceil123n/40\rceil\) unchanged optional evaluations of the
 quadratic forms with cutoff one.
@@ -1774,7 +1774,7 @@ The next two verify inertia and spanning, then detection at every prime.
 The fourth bounds the exceptional pencils and counts the independent signed groups.
 We give bounds for each integer \(n\) in Theorem~\ref{main}.
 Write \(N=s_n,\ S=\lceil\sqrt n\rceil,\ p=\lfloor n/20\rfloor,\ \ell=\lfloor p/5\rfloor\).
-Recall the bound \(\Delta_o=4S\) on old off-diagonal entries per row, the bound \(d=10\) on the number of
+Recall the bound \(\Delta_o=4S\) on old off-diagonal entries per row, the bound \(d_{\rm row}=10\) on the number of
 perturbed rows, \(m=14\), and the formal off-diagonal bound \(\Delta=4S\).
 Use the allowances
 \[
@@ -1786,7 +1786,7 @@ embedding; the named measurement axes belong to the coefficient bundle.
 
 \begin{center}\small\begin{tabularx}{.98\linewidth}{@{}p{.30\linewidth}X@{}}\toprule
 Choice & Reason for this value\\ \midrule
-\(d=10,\quad m=d+4=14\) & Two contributing blocks use at most ten indices; a relation in the original block
+\(d_{\rm row}=10,\quad m=d_{\rm row}+4=14\) & Two contributing blocks use at most ten indices; a relation in the original block
 alone uses at most six.
 Four additional omissions enter the rank tests.\\
 \(k_0=\lceil123n/40\rceil,\ k_1=\lceil31n/10\rceil\) & The gap absorbs the \(13\lceil\sqrt n\rceil\) labels
@@ -1836,7 +1836,7 @@ The inertia and two-plane tests further use \(u-r_I+1\ge n/9,\ n-u-r_I+1\ge n/2,
 \begin{proof}
 \emph{1.
 Number of available entries.} Write \(\delta=S/n\le2/\sqrt n\le2^{-127}<10^{-38}\).
-With a row-change allowance \(d\), use \(m=d+4\) classes and \(g_{\rm aux}=m+12\) groups per phase block.
+With a row-change allowance \(d_{\rm row}\), use \(m=d_{\rm row}+4\) classes and \(g_{\rm aux}=m+12\) groups per phase block.
 Each group contributes three characters, giving \(P_{\rm aux}=3g_{\rm aux}\) characters per block.
 In one copy of a block each class and character require one quintuple, and each unordered pair of characters
 requires one triple.
@@ -1848,7 +1848,7 @@ The numbers of positions and the resulting entry allowance are
 \]
 The factor \(17\) allows sixteen entries on four elementary coordinates and a replacement diagonal.
 The shared coordinates require four further entries per group in each of the two blocks.
-Substituting \(d=10\) gives \(m=14\), \(g_{\rm aux}=26\) and \(P_{\rm aux}=78\).
+Substituting \(d_{\rm row}=10\) gives \(m=14\), \(g_{\rm aux}=26\) and \(P_{\rm aux}=78\).
 Thus \(N_{\rm pos}=4(5\cdot14\cdot78+3\binom{78}{2})=57{,}876\), and
 \(N_{\rm ent}=17\cdot57{,}876+8\cdot26=984{,}100<10^6\).
 In particular the

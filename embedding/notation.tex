@@ -78,7 +78,7 @@ and support radius \(R_i^{\rm pkt}=d_i\varepsilon^{-\beta_f}\) for a label of wi
 \small
 \setlength{\LTleft}{0pt}
 \setlength{\LTright}{0pt plus 1fill}
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.06}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}@{\hspace{.03\linewidth}}>{\raggedright\arraybackslash}p{.70\linewidth}@{}}
 \toprule Symbol & Meaning \\ \midrule
 \endfirsthead
@@ -121,9 +121,11 @@ A_j:M\to\operatorname{Hom}(\RR^4,E)\), induced surjection \(C_{\mathcal A}:W\to 
 \(\mathcal B\), and stress space \(K=\ker\mathcal B=\ker C_{\mathcal A}\) of dimension \(n\).\\
 \(\mathsf{M}(\xi),p(\xi)\) & The square symbol \(\upsilon \mapsto[Q\mapsto Q(\xi,\upsilon)]\) on covectors for
 \(Q\in K\), and its determinant in the chosen frames.\\
-\(S,\Delta_o,d,m,\Delta\) & \(S=\lceil\sqrt n\rceil\), bound \(\Delta_o=4S\) on old mixed entries per row,
-upper bound on the number of perturbed rows \(d=10\), omission allowance \(m=14\), and bound on mixed entries
+\(S,\Delta_o,d_{\rm row},m,\Delta\) & \(S=\lceil\sqrt n\rceil\), bound \(\Delta_o=4S\) on old mixed entries per row,
+upper bound on the number of perturbed rows \(d_{\rm row}=10\), omission allowance \(m=14\), and bound on mixed entries
 per formal row.\\
+\(g_{\rm aux},P_{\rm aux}\) & Shared groups per auxiliary phase block and shared characters per block.
+Their values are \(m+12\) and \(3g_{\rm aux}\), respectively.\\
 \(L_{\rm list},J_{\rm ker}\) & Maximum short-list length \(10000(\Delta+1)\) in Appendix~\ref{app:sparse}, and
 kernel-dimension allowance in \eqref{eq:fixed-parameter-ranks}.\\
 \(N_{\rm grp},d_{\rm exc}\) & Number \(\lfloor n/1632\rfloor\) of groups at corank \(96\), and exceptional-set
