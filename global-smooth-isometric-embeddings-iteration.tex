@@ -118,137 +118,112 @@ Part~\ref{part:analysis}.
 
 \section{Idea of the proof}\label{sec:proof-structure}
 
-\paragraph{The missing normal directions.}
-For an immersion into \(\mathbb R^{s_n}\) there are \(s_n-n\) normal directions and \(s_n\) components of the metric.
-Even when the normal measurements have full row rank, their common kernel \(K\) has dimension \(n\).
-A tensor \(Q\in K\) tests the part of a metric defect that normal displacement alone cannot correct.
-On this space the tangential linearization has square symbol
-\[
- (\mathsf{M}(\xi)\upsilon)(Q)=Q(\xi,\upsilon),\qquad \upsilon,\xi\in T_x^*M,\quad Q\in K .
-\]
-Inverting the normal measurements recovers the complementary component once the tangential equation has been solved.
+At the critical dimension \(s_n=n(n+1)/2\), the metric has \(s_n\) independent entries and an
+immersion has only \(s_n-n\) normal directions. The proof uses the quadratic change of metric
+to correct the \(n\) components left over by the linear normal equation.
+Part~\ref{part:analysis} identifies the geometric data that make this possible and proves convergence
+from a sufficiently small defect. Part~\ref{part:geometry} constructs a reference immersion
+with those data and with defect below the prescribed threshold.
 
-\paragraph{How an oscillation supplies a missing component.}
-A transverse real characteristic of corank two supports an oscillation with nonzero normal velocity.
-Its linear strain is small, while the square of its velocity has a nonzero mean proportional at leading order
-to \(\xi\otimes\xi\).
-A stress \(Q\) tests that tensor by \(Q(\xi,\xi)\).
-For every unit \(Q\), the data supply directions giving each strict sign.
-Separation of convex sets then allows positive wave intensities to realize small prescribed means on \(K\).
-The normal lift corrects the complement.
-Figure~\ref{fig:splitting} identifies the coordinates in which these operations take place.
-
-\begin{figure}[htbp]\centering
+\begin{figure}[!htb]\centering
 \(\begin{array}{c}
- \underbrace{\mathbb R^{2n-1}}_{\text{horizontal reference}}\ \oplus\
- \underbrace{\mathbb R^{q+1}}_{\text{fixed short embedding }\iota}
-       =\mathbb R^{s_n}\\[4pt]
- E_0=(\im T_{\rm bg})^\perp\subset\mathbb R^{2n-1},
- \qquad E=\mathbb R\oplus E_0\\[4pt]
- (x,\theta)\in M\times\mathbb T^p
- \ \longmapsto\ \Gamma_0(x,\theta)
- \ \longmapsto\ W=\ker\Gamma_0
- \ \xrightarrow{\ C_{\mathcal A}\ }\ E,\qquad K=\ker(C_{\mathcal A}|_W).
+ \text{Part II}\quad \text{short embedding}\ \longrightarrow\ \text{reference satisfying (D1)--(D5)}\\
+ \downarrow\\
+ \text{Part I}\quad \text{small defect}\ \longrightarrow\ \text{finite corrections}\ \longrightarrow\ \text{smooth isometry}\\
+ \downarrow\\
+ \text{injective reserved projection and properness in punctured space}
+ \ \longrightarrow\ \text{embedding}
 \end{array}\)
-\caption{The top line gives the ambient coordinates.
-Below it, the phase torus parametrizes measurement rows.
-Its angles contribute no ambient coordinates.}\label{fig:splitting}
+\caption{Dependencies of the proof. The short embedding sets the tolerance for movement in the reserved coordinates.}\label{fig:proof-flow}
 \end{figure}
 
-\paragraph{Why two wavelengths enter.}
-For a scalar model, a velocity \(A\cos\theta\) contributes \(A^2(1+\cos2\theta)/2\) to the metric.
-Solving for the nonconstant term still leaves its mean.
-In the construction the coarser waves first fit the order-\(t^2\) defect, where \(t=\sqrt{\varepsilon}\).
-Their responses produce a new constant Fourier coefficient \(E_{40}\) at order \(t^4\).
-A second family, at the shorter wavelength, enters the displacement at order \(t^2\), so its square acts at
-precisely order \(t^4\).
-Its intensity and the normal correction are chosen after \(E_{40}\) is known.
-Mixed products with a surviving phase are handled by the linear equations in Sections~\ref{app:schwartz}
-and~\ref{app:local-waves}.
-Section~\ref{app:quadratic-products} gives the exact expansion.
-Figure~\ref{fig:two-scales} isolates its constant term.
-\begin{figure}[htbp]\centering
-\(\begin{array}{rcl}
- tX_{\rm o}+t^2Y_{\rm o}+t^3Z_{\rm o} &\longmapsto& E_{40}=([Y_{\rm o},Y_{\rm o}]+2[X_{\rm o},Z_{\rm o}])_0\\
- \text{fine wave }t^2X_{\rm f} &\longmapsto& ([X_{\rm f},X_{\rm f}])_0\\
- \text{fine normal correction }t^4N_f &\longmapsto& \mathcal L N_f\\ \hline
- \text{remaining mean at order }t^4 & = & E_{40}+([X_{\rm f},X_{\rm f}])_0+\mathcal L N_f
-\end{array}\)
-\caption{The two wavelengths at fourth order.
-Subscript \(0\) takes the constant Fourier coefficient.
-Once the coarser fields fix the first line, the fine wave and the normal correction fit its
-negative.}\label{fig:two-scales}
-\end{figure}
-
-\paragraph{Where the exponents come from.}
-After summing the localized terms, the bound on their coefficients is \(Cv^{-50}\le C\varepsilon^{-1/10}\).
-The displacement starts with \(t\), and products left over after the fourth-order correction start with \(t^5\).
-The finite-order solution and quadrature errors satisfy the same residual bound.
-Thus
+\paragraph{The equation left by the normal directions.}
+If \(F\) is the current immersion and \(V\) is a displacement, the induced metric changes by
 \[
- \boxed{\quad \tfrac12-\tfrac1{10}=\tfrac25,\qquad
- \tfrac52-\tfrac1{10}=\tfrac{12}5,\qquad
- \tfrac{12}5-\tfrac73=\tfrac1{15}. \quad}
+ d(F+V)^t d(F+V)-dF^t dF
+   =dF^t dV+dV^t dF+dV^t dV .
 \]
-At defect size \(x\), the last margin absorbs the constant in \(C_rx^{12/5}\le x^{7/3}\) by choosing \(x\)
-sufficiently small at derivative level \(r\).
-The next smoothing scale must also fit the preceding wavelength.
-The proof of Proposition~\ref{prop:one-history} verifies this second inequality for \(x_+=x^{7/3}\).
-Increasing the derivative level only at the corresponding thresholds gives one sequence summable in every
-fixed derivative norm.
+For a normal displacement the linear term pairs \(V\) with the second fundamental form,
+as one sees by differentiating \(dF^t V=0\). At a reference where the normal measurements are
+independent, their common kernel \(K\) in the space of symmetric contravariant tensors has
+dimension \(n\). Each \(Q\in K\), called a stress, annihilates every linear normal correction.
+What remains of the tangential equation has square symbol
+\[
+   \bigl(\mathsf M(\xi)\upsilon\bigr)(Q)=Q(\xi,\upsilon),
+   \qquad \mathsf M(\xi):T_x^*M\longrightarrow K^* .
+\]
+Once a correction has the prescribed pairing with every stress, the remaining discrepancy is
+in the range of the linear normal equation and can be lifted pointwise.
 
-\paragraph{Where the matrix theorem enters.}
-The analytic argument assumes the characteristic directions and their quantitative bounds.
-To construct them, Part~\ref{part:geometry} first finds a high-corank matrix in the real pencil restricted to
-a definite plane.
-Lemma~\ref{lem:high-corank} applies \cite[Theorem~3.1 and Corollary~3.4]{yang-wang-matrix} to the
-\(n\)-by-\(n\) symbol on a plane of dimension \(\lfloor n/100\rfloor\).
-Transversality and the subsequent real perturbation produce the corank-two directions with both signs.
-Section~\ref{sec:dimension} verifies the numerical estimates for this construction.
-Figure~\ref{fig:proof-flow} shows where its output enters the analysis.
+\paragraph{How positive wave intensities give both signs.}
+At a transverse real characteristic direction \(\xi\) of corank two, the local equations give
+a wave with small linear strain and nonzero normal velocity. The mean of its squared velocity
+is, to leading order, a positive multiple of \(\xi\otimes\xi\). Its pairing with a stress \(Q\)
+therefore has the sign of \(Q(\xi,\xi)\). For each unit \(Q\), the geometric data supply a
+direction with positive sign and another with negative sign. No hyperplane through the origin
+can then put all the projected means on one side. With the uniform sign and speed bounds,
+their convex hull contains a neighborhood of zero in \(K^*\). Positive intensities can thus fit
+a small demand of either sign, and the normal lift supplies its complementary component.
 
-\begin{figure}[htbp]\centering
-\(\begin{array}{ccc}
- \multicolumn{3}{c}{\fbox{Short embedding, scalar measurements and real pencils (Part II)}}\\
- \multicolumn{3}{c}{\downarrow}\\
- \multicolumn{3}{c}{\fbox{Conditions (D1)--(D5) and a reference with small defect}}\\
- \downarrow &&\\
- \fbox{Local wave equations} &\longrightarrow& \fbox{Two-wavelength correction}\\
- &&\downarrow\\
- \fbox{Isometric embedding} &\longleftarrow& \fbox{Smoothing and iteration}
+\paragraph{The second wavelength.}
+Write a normalized metric demand as \(xD\) and put \(t=\sqrt{x}\). The coarse displacement
+\(tX_{\rm o}\) fits the stress component at order \(t^2\) through its squared velocity.
+Correcting the other components and the oscillatory terms introduces fields
+\(t^2Y_{\rm o}\) and \(t^3Z_{\rm o}\). Their velocities contribute a new mean \(E_{40}\) at
+order \(t^4\). A wave \(t^2X_{\rm f}\) at a shorter wavelength can fit this spatially varying
+mean after the coarse fields have been fixed. Its square enters at exactly \(t^4\). In Figure~\ref{fig:two-scales}, subscript \(0\) takes the constant
+Fourier coefficient in the independent phase factors of the packets. A mixed term with one fine
+occurrence has zero mean because its fine phase survives.
+
+\begin{figure}[!htb]\centering
+\(\begin{array}{ll}
+ \text{coarse contribution} & E_{40} = ([Y_{\rm o},Y_{\rm o}]+2[X_{\rm o},Z_{\rm o}])_0\\[2pt]
+ \text{fine contribution} & ([X_{\rm f},X_{\rm f}])_0+\mathcal L N_f\\ \hline
+ \text{remaining coefficient} & e_f = E_{40}+([X_{\rm f},X_{\rm f}])_0+\mathcal L N_f
 \end{array}\)
-\caption{Dependencies of the proof.
-Part I establishes the implication from the second line to the last.
-Part II supplies the initial data at the threshold set by that implication.}\label{fig:proof-flow}
+\caption{The constant coefficient at order \(t^4\). The brackets pair the two weighted
+velocities symmetrically, and \(\mathcal L\) is the divided linear strain. The fine wave and
+the normal displacement \(t^4N_f\) fit \(-E_{40}\) to the required accuracy.}\label{fig:two-scales}
 \end{figure}
 
-\begin{center}\small
-\begin{tabularx}{.97\linewidth}{@{}p{.26\linewidth}X@{}}\toprule
-Choice & What it determines\\ \midrule
-Dimension \(n\) & Fix \(p,\ell\), the corank \(96\), the plane dimension and the list lengths for the measurements.\\
-Derivative level \(r\) & Choose \(K_r,M_r\), then \(\alpha_r,\beta_f\); fix all finite solution, moment and
-derivative orders for this level.\\
-Bounds for the data & The finite correction gives a permitted upper bound on \(\varepsilon\).
-At level zero the prescribed finite bounds and displacement tolerance fix \(h_0\) before the final reference
-is constructed.\\
-Iteration thresholds & Take \(x_0=t_0\) sufficiently small.
-Later \(t_r\) may use higher derivatives of this reference.
-At step \(j\), take \(\varepsilon=x_j\) and advance levels when \(x_j\le t_r\).\\
-\bottomrule\end{tabularx}
-\end{center}
+For a nonconstant term, one surviving label calls for the local characteristic equation.
+Two or more call for inversion at the combined phase.
+After these responses, the remaining products begin at \(t^5\). In the scaled derivative norms
+their coefficients cost at most \(Cx^{-1/10}\), and the finite solution and quadrature errors
+lie within the same final tolerance. Theorem~\ref{thm:finite} thus reduces the defect to
+\(O(t^5x^{-1/10})=O(x^{12/5})\) with a displacement of size \(O(x^{2/5})\) in its stated norms.
 
-\begin{center}\small\begin{tabularx}{.97\linewidth}{@{}p{.29\linewidth}>{\raggedright\arraybackslash}X@{}}\toprule
-Result & Inputs used in its proof\\ \midrule
-Finite correction, Theorem~\ref{thm:finite} & (D1)--(D5), the local inverse in
-Lemma~\ref{lem:schwartz-placement}, the two-width choices in Lemmas~\ref{lem:finite-joint}
-and~\ref{lem:fw-mean-orders}, and the expansion in Proposition~\ref{prop:fw-all-terms}.\\
-Convergence, Proposition~\ref{prop:one-history} & The finite correction, persistence of its hypotheses,
-smoothing and the initial normalized error bound.\\
-Initialization, Proposition~\ref{lem:rescaled-estimates} & The short embedding and its normal frame, the
-measurements and their signed directions, and the level-zero constants of the analytic estimates.\\
-Embedding, Theorem~\ref{main} & The conditional embedding criterion in Proposition~\ref{prop:embedding-limit}
-and the reference supplied by Proposition~\ref{prop:data-delivery}.\\
-\bottomrule\end{tabularx}\end{center}
+\paragraph{Constructing the reference at the required threshold.}
+For the given metric, reserve one block of Euclidean coordinates for a short embedding \(\iota\).
+The horizontal coordinates accommodate the metric increment of the normal oscillations.
+The scalar measurements, followed by measurements on their common kernel, give full row rank. For each unit stress the resulting real pencil
+is examined on planes where its quadratic test \(Q(\xi,\xi)\) has the prescribed strict sign.
+Lemma~\ref{lem:high-corank} uses the companion matrix theorem on a plane of dimension
+\(\lfloor n/100\rfloor\) to find an \(n\)-by-\(n\) symbol of corank at least \(96\).
+Transversality and perturbation of the geometric data then give the corank-two directions
+with nonzero normal speed used by the waves (Proposition~\ref{prop:signed-characteristics}).
+Common bounds through a finite derivative order and a
+displacement tolerance determine the first threshold \(h_0\). Only then are the final
+geometric scales chosen to bring the normalized defect below \(h_0\).
+Proposition~\ref{prop:data-delivery} checks (D1)--(D5) for the resulting iteration.
+
+\paragraph{One smooth limit and its inverse.}
+The next defect allowance is \(x_+=x^{7/3}\). The margin \(12/5-7/3=1/15\) absorbs the
+constant in the finite correction at each fixed derivative level. Smoothing controls the
+derivatives needed for the next step. The iteration advances one level once the defect
+allowance meets that level's threshold, which may use higher derivatives of the chosen
+reference. Every level is eventually reached. The displacements in each fixed derivative
+norm then have a summable tail bounded termwise by \(x_j^{1/4}\), giving one smooth limit
+with the prescribed metric (Proposition~\ref{prop:one-history}).
+
+The projection of the limit to the reserved coordinates is \(\iota+V\). Its pointwise position
+error and its derivative error stay within the separation bounds for \(\iota\), so this
+projection is injective. For a noncompact source one must also control the inverse on the image.
+A reserved coordinate stays positive, and the full map satisfies
+\(0<|F_{\rm ex}|\le C a_{\rm pre}\), where the positive superlevel sets of \(a_{\rm pre}\) are
+compact. Thus the preimage of any compact set in \(\RR^{s_n}\setminus\{0\}\) is a closed
+subset of a compact superlevel set. Properness in this punctured space gives continuity of
+the inverse and completes the embedding argument (Proposition~\ref{prop:embedding-limit}).
 
 \section{Conventions}\label{sec:notation}
 For a Euclidean-valued field \(P\), a covector \(\beta=d\log a\), and vector-valued one-forms \(A,B\), set
