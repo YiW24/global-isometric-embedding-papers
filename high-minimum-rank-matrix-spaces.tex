@@ -1,0 +1,784 @@
+\documentclass[12pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[left=3cm,right=3cm,top=3cm,bottom=3.5cm]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\setlength{\emergencystretch}{3em}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  bookmarksdepth=2,pdfauthor={Wenchang Yang and Yi Wang},
+  pdftitle={Real Matrix Spaces of High Minimum Rank at Fixed Corank}}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\RP}{\mathbb {RP}}
+\newcommand{\Ftwo}{\mathbb F_2}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\corank}{corank}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Hom}{Hom}
+\title[Real matrix spaces of high minimum rank]{Real Matrix Spaces of High Minimum Rank at Fixed Corank}
+\author{Wenchang Yang}
+\address{Tsinghua University, Beijing, China}
+\author{Yi Wang}
+\address{Tsinghua University, Beijing, China}
+\date{}
+\subjclass[2020]{15A30, 14M12, 55N15}
+\keywords{minimum rank, real matrix spaces, determinantal degree, Grassmannian, topological $K$-theory, dyadic valuation}
+
+\begin{document}
+\begin{abstract}
+Let $M(n,c)$ be the largest dimension of a real space of $n$-by-$n$ matrices whose nonzero elements have corank less than $c$. For fixed $c$, it grows pointwise like one plus the largest $2$-adic valuation of the integers from $n-c+1$ to $n+c-1$. Its running maximum grows logarithmically and its arithmetic means converge. For even $n,c$ we bound $M(n,c)$ by $c^2+\nu_2(\Delta(n,c))$, where $\Delta(n,c)$ is the complex determinantal degree. For all sufficiently large $n$, equality $M(n,c)=c^2$ holds exactly when $n\equiv\pm c$ modulo twice the least power of two at least $c$. If $n$ or $c$ is even, this criterion holds for every $n\ge c$.
+\end{abstract}
+
+\maketitle
+\begingroup
+\makeatletter
+\def\l@section{\@tocline{1}{0pt}{1pc}{}{\fontsize{10}{12}\selectfont}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{Introduction}
+A real linear space of matrices can have the property that every nonzero linear combination has large rank. How large can the space be if its elements are allowed to lose at most $c-1$ ranks? For $c<n$, the complex projective variety of matrices of corank at least $c$ has codimension $c^2$. The projective dimension theorem and a general linear section show that the greatest dimension of a complex linear space avoiding this locus away from the origin is $c^2$. When $c=n$, every nonzero matrix has positive rank, so the full space has the required property. Over $\R$, even the case $c=1$ depends on the arithmetic of $n$.
+
+Fix $1\le c\le n$. The corank of a square matrix is its nullity, $\dim\ker A=n-\rank A$. The minimum rank of a nonzero matrix space is the least rank among its nonzero elements. We study
+\[
+ M(n,c)=\max\{\dim_{\R} V: V\subseteq M_n(\R)\text{ linear},\
+           \dim\ker A<c\text{ for every }0\ne A\in V\}.
+\]
+Restriction to any fixed $c$-plane gives an injection $V\hookrightarrow\Hom(\R^c,\R^n)$, so $M(n,c)\le nc$. Rees's lower bound is $M(n,c)\ge c^2$ \cite{Rees}. For $c=1$, Adams, Lax and Phillips determined the exact answer $M(n,1)=\rho(n)$, where
+\begin{equation}\label{eq:rho}
+ \rho(2^{4a+b}u)=8a+2^b,\qquad u\ \text{odd},\quad 0\le b<4.
+\end{equation}
+The lower bound is realized by a pencil $B:\R^{\rho(n)}\to M_n(\R)$ with $B(x)^T B(x)=|x|^2 I_n$ \cite[p.~318]{ALP}. The upper bound uses Adams's theorem on vector fields on spheres \cite[Theorem~1.1]{Adams}.
+
+We consider an arbitrary fixed $c$ as $n$ tends to infinity. Growing values of $M(n,c)$ occur already by restricting or enlarging a nonsingular pencil of a nearby order. For instance, a pencil of order $2^h$ can be enlarged by $c-1$ zero rows and columns. This gives $M(2^h+c-1,c)\ge \rho(2^h)=2h+O(1)$. Increasing the order by just one produces $M(2^h+c,c)=c^2$ for all large $h$, by the classical odd-degree obstruction. Our first result identifies all the sequences of orders on which the dimension grows.
+
+Let $\nu=\nu_2$ be the $2$-adic valuation and put
+\[
+ H_c(n)=\max_{|j|<c}\nu(n+j),\qquad
+ w_c(j)=2\left\lceil\frac{c-|j|}{2}\right\rceil .
+\]
+There is a unique maximizing offset $j_*$, since between two distinct integers of equal valuation lies an integer of greater valuation.
+
+\begin{theorem}[Pointwise growth]\label{thm:growth}
+For all $1\le c\le n$,
+\[
+  \max\{c^2,\rho(2^{H_c(n)})\}
+  \ \le\ M(n,c)\ \le\ w_c(j_*)H_c(n)+2c^2+5c .
+\]
+In particular $M(n,c)\asymp_c 1+H_c(n)$ for fixed $c$. If $c-|j_*|\le2$ and $H_c(n)\to\infty$, then $M(n,c)=2H_c(n)+O_c(1)$ for fixed $c$.
+\end{theorem}
+
+The lower bound comes from a single neighboring order $n+j_*$. The upper bound shows that this construction accounts for the order of growth at \emph{every} size. In particular the running maximum through size $N$ is of order $\log N$, even though $M(n,c)$ has a finite limiting arithmetic mean. The sequence $n=2^h+c-1$ has leading coefficient $2$. At $n=2^h$, the coefficients furnished by our lower and upper bounds are $2$ and $2\lceil c/2\rceil$, respectively.
+
+Our second question is when a real linear space can be larger than every complex linear space of the same size and minimum rank. Denote by $\Delta(n,c)$ the degree of the ordinary complex projective determinantal variety of matrices of rank at most $n-c$, with $\Delta(n,n)=1$. A complementary real projective plane meets a variety of odd degree in a real point. Rees's result and the parity criterion for the square determinantal degree therefore identify orders at which $M(n,c)=c^2$ \cite{Rees,FK,NZ}. For even degree this intersection argument alone does not produce an avoiding linear space. The next theorem gives the converse at fixed corank. Write $P_c$ for the least power of two at least $c$.
+
+\begin{theorem}[Attainment of the complex value]\label{thm:attain}
+For each fixed $c$ and all sufficiently large $n$,
+\[
+ M(n,c)=c^2\quad\Longleftrightarrow\quad n\equiv c\ \text{or }-c\pmod{2P_c}.
+\]
+The equivalence holds for every $n\ge c$ if at least one of $n,c$ is even. The set of sizes attaining $c^2$ has natural density $2^{-1-\lfloor\log_2 c\rfloor}$.
+\end{theorem}
+
+The determinantal degree also bounds the excess of $M(n,c)$ over $c^2$. When $n$ and $c$ are even, Theorem~\ref{thm:upper} gives
+\[
+ M(n,c)\le c^2+\nu(\Delta(n,c)).
+\]
+For even $c$ and odd $n$ the corresponding bound is $c(c+2)+\nu(\Delta(n,c+1))$. At $c=2$ and even $n$ this recovers Causin's bound $2+2\nu(n)$ \cite[Theorem~3.5]{Causin}. Petrovi\'c gives an upper bound in the minimum-rank-$n-1$ problem for $n\equiv1\bmod4$ \cite[Theorem~3]{Petrovic}. Section~\ref{sec:wronskian} also determines the maximum when the determinantal degree has valuation one. For $c=2$ this gives a five-dimensional space of symmetric matrices at every order $n\equiv3,5\bmod8$, including the order five considered in \cite[\S6]{FFL}.
+
+\smallskip
+\noindent\textit{Notation.} The functions $\rho$ and $\nu$ denote the Hurwitz--Radon function and the $2$-adic valuation. The quantities $P_c$, $H_c(n)$ and $w_c(j)$ describe powers of two, valuations of neighboring integers and their weights. The functions $\Delta(n,c)$ and $U(n,c)$ denote the complex degree and the upper bound in Theorem~\ref{thm:upper}, respectively.
+
+\subsection{Related work}
+Friedland and Krattenthaler give the degree product for ordinary rectangular determinantal varieties and study its parity, including the resulting real odd-degree bound \cite[eq.~(1.2), \S6 and Theorem~6.7]{FK}. Neri and Zullo record the square parity congruence, attributed to Rees, in Remark~3.12 and ask for tight bounds in the general rectangular problem in Question~4.8 \cite{NZ}. Our interest here is in square spaces with a lower rank requirement on every nonzero member. The case $c=2$ concerns minimum rank $n-1$; Theorem~\ref{thm:upper} also applies to every larger even corank threshold and to both parities of $n$. In this setting the distance of $n$ from multiples of successive powers of two enters both the obstruction and the construction.
+
+\subsection{Proofs of the main results}
+Theorem~\ref{thm:upper} bounds the parameter dimension for even $c$.
+Theorem~\ref{thm:distribution} gives the limiting mean and its bounds.
+Theorem~\ref{thm:wronski} and Corollary~\ref{cor:valuation-one} give the construction and the exact value at valuation one; Theorem~\ref{thm:circle} treats even $n,c$.
+For the upper bound we restrict each matrix to the variable $c$-plane in a real Grassmannian. The minimum-rank hypothesis gives independent real sections of a complex vector bundle. Clifford multiplication on its exterior algebra forces an index to be divisible by a power of two. In the Schur expansion of this index, the rectangle has strictly lower valuation than every other term. Evaluating its coefficient gives the explicit degree bound in Theorem~\ref{thm:upper}. Section~\ref{sec:growth} then derives the growth and mean estimates.
+
+The converse to odd degree requires constructions. When $n-c$ is odd we impose one differential condition and one integral condition on bivariate polynomials. A Wronskian identity excludes the last forbidden rank. When $n,c$ are both even, we split complex matrix blocks into diagonal and off-diagonal parts. The two dimensions gained from scaling and circle rotation permit an extra real parameter precisely when an appropriate dyadic term is positive. For arbitrary fixed $c$, the first obstruction to a continuous odd family at the critical dimension is the determinantal degree modulo two. We turn such a family into a linear pencil after increasing its matrix order by multiples of a fixed power of two. This last argument supplies the sufficiently-large-order assertion for odd $n,c$ without giving an explicit onset.
+
+\section{Dimension over the complex numbers and the square determinantal degree}\label{sec:degree}
+
+For \(c<n\), let \(D\subset\mathbb P(M_n(\C))\) be the locus of matrices of
+rank at most \(n-c\), and write \(\Delta(n,c)=\deg D\). For \(c=n\)
+we use the convention \(\Delta(n,n)=1\). The projective rank-zero locus is empty. Every nonzero matrix then has corank less than \(c\), so the extremal dimension is \(n^2\) over either field.
+
+\begin{proposition}\label{prop:degree-baseline}
+The maximum complex dimension for the corresponding problem over \(\C\)
+is \(c^2\). Over \(\R\) one has \(M(n,c)\ge c^2\), with equality whenever
+\(\Delta(n,c)\) is odd.
+\end{proposition}
+\begin{proof}
+Take \(c<n\) and put \(r=n-c\). The rank-\(r\) stratum has dimension
+\(2nr-r^2\) in the affine matrix space, by choosing the kernel and image and
+then an isomorphism from the quotient onto the image. Its closure is the
+rank-at-most-\(r\) locus, as follows by degenerating a diagonal rank-\(r\)
+matrix. Thus \(D\) is irreducible of codimension \(c^2\). The projective
+dimension theorem forces every projective \(c^2\)-plane to meet \(D\).
+A general projective \((c^2-1)\)-plane misses it: in the incidence of
+pairs \((p,L)\) with \(p\in D\cap L\), requiring \(p\in L\) for a fixed
+\(p\) has codimension \(n^2-c^2\) in the Grassmannian, while
+\(\dim D=n^2-1-c^2\). Projection of this projective incidence therefore
+gives a proper closed subset. The real Grassmannian is Zariski dense
+in its complexification, as can be checked on its affine matrix charts.
+Consequently a real \(c^2\)-dimensional space exists whose complexification
+already avoids \(D\) projectively.
+
+A general projective \(c^2\)-plane meets \(D\) transversely in
+\(\Delta(n,c)\) distinct points of its smooth rank-\(r\) stratum. The
+lower-rank strata have greater codimension. Such real planes are dense
+in the real Grassmannian because the defining nonzero minor polynomials cannot vanish on a real open set.
+For a real plane, complex conjugation pairs the nonreal intersection
+points, so odd degree supplies a real point. For any limiting plane,
+compactness of real projective space supplies a limiting real intersection
+point. This proves the upper bound for every real plane. This odd-degree
+argument appears in \cite{Rees} and \cite[Prop.~3.11]{NZ}.
+\end{proof}
+
+Write \(H\) for the hyperplane class. The universal matrix on
+\(\mathbb P(M_n(\C))\) defines \(\mathcal O^n\to\mathcal O(1)^n\).
+The total Chern class of the target minus the source is \((1+H)^n\).
+Since the rank locus has the expected codimension, the
+Thom--Porteous formula \cite[Thm.~14.4]{Fulton} and the dual
+Jacobi--Trudi identity give
+\begin{equation}\label{eq:square-degree}
+ \Delta(n,c)=\det\left[\binom{n}{c+j-i}\right]_{i,j=1}^c
+             =s_{(c^c)}(1^n)
+             =\prod_{i,j=0}^{c-1}\frac{n+j-i}{c+j-i}.
+\end{equation}
+Here \((c^c)\) is the \(c\)-by-\(c\) square partition and out-of-range
+binomial coefficients vanish. The last identity is the hook-content
+formula \cite[Ch.~I, \S3]{Macdonald}. A cell \((i,j)\) with zero-based
+indices has content \(j-i\) and hook length \(2c-1-i-j\).
+Reversing \(j\) gives the displayed denominator.
+See also \cite[eq.~(1.2)]{FK} for the ordinary rectangular degree.
+The product gives our stated convention at \(c=n\).
+
+\begin{lemma}\label{lem:dyadic}
+For dyadic \(k=1,2,4,\ldots\) put
+\(\tau_k(u)=\operatorname{dist}(u,2k\Z)\) and let \(x_+=\max(x,0)\).
+Then
+\[
+ \nu\bigl(\Delta(n,c)\bigr)
+ =\sum_{k=1,2,4,\ldots}\bigl(\tau_k(c)-\tau_k(n)\bigr)_+ .
+\]
+In particular, \(\Delta(n,c)\) is odd exactly when
+\(n\equiv\pm c\pmod{2P_c}\). Its valuation is one exactly when \(c\)
+is a power of two and \(n\equiv\pm(c+1)\pmod{4c}\).
+\end{lemma}
+\begin{proof}
+\emph{Counting factors.} Fix \(q=2k\) and write \(c=hq+s\) with \(0\le s<q\).
+The residue counts of \(0,\ldots,c-1\) modulo \(q\) are \(h\) plus the
+indicator of the cyclic interval \(I=\{0,\ldots,s-1\}\). Thus the
+difference between the numbers of numerator and denominator factors
+in \eqref{eq:square-degree} divisible by \(q\) is
+\(\lvert I\cap(I+n)\rvert-\lvert I\cap(I+c)\rvert\), since the constant
+and linear terms in the residue counts cancel. For \(x=u\bmod q\) in
+\([0,q)\), the overlap at shift \(u\) is \((s-x)_++(s-q+x)_+\).
+Its value at \(u=c\) is \((2s-q)_+\). Subtracting leaves
+\[
+ \bigl(\min(s,q-s)-\min(x,q-x)\bigr)_+ .
+\]
+Summing over powers of two counts the valuation of each factor with its
+multiplicity. Terms vanish once \(q\ge2n\).
+
+\emph{Odd degree.} Put \(P=P_c\). For \(P>1\), we have \(P/2<c\le P\).
+For the sum to vanish the distances of \(n\) modulo \(P\) and \(2P\)
+must be at least \(P-c\) and \(c\), respectively. Writing
+\(d=\operatorname{dist}(n,2P\Z)\), the second condition gives \(d>P/2\),
+so the first reads \(P-d\ge P-c\). Thus \(d=c\).
+Conversely \(d=c\) gives matching distances through modulus \(2P\).
+At larger dyadic moduli the distance of \(n\) is at least \(c\).
+The oddness criterion at \(P=1\) follows directly from the product.
+The square parity criterion is also recorded in \cite[Rem.~3.12]{NZ},
+with attribution to \cite{Rees}.
+
+\emph{Valuation one.} If \(n\) and \(c\) have the same parity, every summand is even.
+Suppose their parity differs and \(c\) is not a power of two. At least
+one of the two moduli \(P,2P\) contributes, since their simultaneous
+vanishing was just shown to force \(d=c\). There is a further contribution
+at \(q=2^{1+\nu(c)}\le P/2\), where the distance of \(c\) is \(q/2\)
+and the parity of \(n\) forces a strictly smaller distance.
+Finally, for \(c=P\) all terms through modulus \(P\) vanish.
+At modulus \(2P\) the distance of \(c\) is \(P\), and the deficit must be
+one. Given distance \(P-1\) there, the distance of \(n\) at modulus
+\(4P\) is either \(P-1\) or \(P+1\). Exactly the latter makes every
+subsequent term vanish, and gives the stated residue classes.
+\end{proof}
+
+\section{The real Grassmannian upper bound}\label{sec:upper}
+
+For even corank thresholds the following upper bound measures the excess over complex codimension by valuations of integers near the matrix size. We use $\nu$ for the $2$-adic valuation, extended to positive rational numbers by subtraction.
+
+\begin{theorem}\label{thm:upper}
+For every even $c$ with $2\le c\le n$,
+\[
+ M(n,c)\le U(n,c):=c+2\sum_{j=1-c}^{c-1}
+       \left\lceil\frac{c-|j|}{2}\right\rceil\nu(n+j).
+\]
+Equivalently, using $\Delta(n,n)=1$ for the boundary case,
+\[
+ U(n,c)=\begin{cases}
+ c^2+\nu(\Delta(n,c)),&n\text{ even},\\
+ c(c+2)+\nu(\Delta(n,c+1)),&n\text{ odd}.
+ \end{cases}
+\]
+\end{theorem}
+
+In particular, for every even $c$ with $2\le c\le n$,
+\begin{equation}\label{eq:coarse-even-bound}
+ M(n,c)\le c+c^2\log_2(n+c-1).
+\end{equation}
+Among the $2c-1$ integers $n+j$ at most $c$ are even; each coefficient of $\nu(n+j)$ in $U(n,c)$ is at most $c$.
+
+\subsection{The index on a real Grassmannian}
+We first treat maps $\R^{2a}\to\R^{2b}$ with $b=a+\epsilon$, $\epsilon\in\{0,1\}$. Fix $1\le t\le a$ and put $s=a-t$, $r=b-s=t+\epsilon$. Let $G=\Gr_{2t}(\R^{2a})$, with tautological bundle $S$ and orthogonal complement $Q$. All $K$-groups in this section are complex topological $K$-groups. Write $S_{\C}=S\otimes_{\R}\C$ and $\lambda_u(E)=\sum_i[\bigwedge^i E]u^i$.
+
+\begin{lemma}\label{lem:real-grass-index}
+There is an additive map $I:K^0(G)\to\Z$ such that
+\[
+ I(\lambda_{-1}(S_{\C})^s)=\pm1.
+\]
+Suppose a linear family of maps $\R^{2a}\to\R^{2b}$ on a $k$-dimensional real parameter space has nullity less than $2t$ in every nonzero direction. If $I(\lambda_1(S_{\C})^b)\ne0$, then
+\[
+ k\le 2\nu\bigl(\lvert I(\lambda_1(S_{\C})^b)\rvert\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Construction of the index.} The tangent bundle of $G$ is $S^*\otimes Q$. Put $v=w_1(S)=w_1(Q)$. Both ranks are even, so $w_1(TG)=0$. When $s=0$, $G$ is a point; the characteristic-class calculation below holds with $v=0$. Under the real splitting principle, if $x_i,y_j$ are the first Stiefel--Whitney classes of the line factors, the roots for $TG$ are $x_i+y_j$. In their second elementary symmetric function the coefficients of $w_2(S)$ and $w_2(Q)$ are $2s$ and $2t$. Those of $w_1(S)^2,w_1(Q)^2,w_1(S)w_1(Q)$ are $\binom{2s}{2},\binom{2t}{2},4st-1$, respectively, by counting pairs of distinct roots. Thus $w_2(TG)=(a+1)v^2$. The complex line $(\det S)_{\C}$ has underlying real bundle $(\det S)^{\oplus2}$, so its first Chern class reduces to $v^2$. The integral lift of $w_2(TG)$ gives a $\mathrm{Spin}^c$ structure on the oriented $TG$ \cite[Appendix D, Theorem D.2]{LM}. Since $\dim G=4ts$, the projection $q:G\to\mathrm{pt}$ has a degree-even $K$-theory pushforward $I=q_!$ \cite[IV.5.22--IV.5.26]{Karoubi}.
+
+Identify $\R^{2s}$ with $\C^s$ and restrict a fixed surjection $\R^{2a}\to\R^{2s}$ to each plane $S$. This gives a section of $\operatorname{Hom}_{\R}(S,\C^s)\simeq(S_{\C})^{\oplus s}$, using the metric on $S$. Its unique zero is the kernel plane $W$. In the graph chart $H:W\to W^\perp$, its derivative is postcomposition with the isomorphism $W^\perp\to\R^{2s}$. Thus the local section has degree $\pm1$. Its Koszul complex is exact off $W$ and represents a signed Bott generator on a ball about $W$, by the complex Thom construction \cite[IV.1.6--IV.1.12]{Karoubi}. Its absolute class is $\lambda_{-1}(S_{\C})^s$, since the complex bundle is self-dual. By excision this class is $\pm i_!(1)$ for the point inclusion $i:\{W\}\to G$, and $q_!i_!(1)=1$. For $s=0$ this is the identity pushforward of a point.
+
+\emph{Divisibility.} For the second assertion put $E=\operatorname{Hom}_{\R}(S,\C^b)\simeq
+(S_{\C})^{\oplus b}$. Restriction of a basis of the family to $S$ gives $k$ pointwise real-linearly independent sections of $E$. A relation at a plane would give a nonzero parameter vanishing on that whole plane. Orthonormalize using the real part of a Hermitian metric. Write the resulting sections as $v_1,\dots,v_k$.
+
+On the full complex exterior algebra $\bigwedge^\bullet E$, let $C_i$ be exterior multiplication by $v_i$ minus its Hermitian adjoint. The exterior and contraction identities give $C_i C_j+C_j C_i=-2\delta_{ij}$. For odd $k$, append $i$ times the even--odd grading involution, which also squares to $-1$ and anticommutes with every $C_i$. There are now $2m$ such operators, $m=\lceil k/2\rceil$. The $m$ operators $i C_{2j-1}C_{2j}$ are commuting involutions. Their simultaneous eigenspaces are subbundles, the images of the continuous projections formed from $(1\pm i C_{2j-1}C_{2j})/2$. Applying $C_{2j-1}$ switches exactly the $j$th sign, so all $2^m$ bundles are isomorphic. Hence $[\bigwedge^\bullet E]=\lambda_1(S_{\C})^b$ is divisible by $2^m$ in $K^0(G)$. Applying $I$ proves the inequality.
+\end{proof}
+
+\subsection{Schur expansion of the index}
+\begin{proposition}\label{prop:rectangular-index}
+Let $\kappa=(s^t)$ be the rectangle with $t$ rows of length $s$, and let $D=s_{\kappa'}(1^b)$, where $s_\alpha$ denotes the Schur polynomial and a prime denotes transpose. Then
+\[
+ \nu\bigl(\lvert I(\lambda_1(S_{\C})^b)\rvert\bigr)=2tr+\nu(D).
+\]
+In particular $I(\lambda_1(S_{\C})^b)\ne0$, and the parameter dimension in Lemma~\ref{lem:real-grass-index} is at most $4tr+2\nu(D)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Exterior powers.} Let $R$ be $K^0(G)$ modulo its additive torsion. The integer-valued map $I$ factors through $R$. The determinant $\theta=[(\det S)_{\C}]$ equals $1$ in $R$. Indeed $\theta^2=1$, and the rank-zero class $\theta-1$ is nilpotent on the finite complex $G$ by the skeletal filtration. Thus $(\theta-1)^j=(-2)^{j-1}(\theta-1)$ vanishes for large $j$. Exterior duality and the metric identify $\bigwedge^{2t-i} S_{\C}$ with $(\det S)_{\C}\otimes\bigwedge^i S_{\C}$. Consequently $\lambda_z(S_{\C})$ has symmetric coefficients in $R[z]$, and has a unique expansion
+\[
+ \lambda_z(S_{\C})=\sum_{i=0}^t A_i z^i(1+z)^{2(t-i)},\qquad A_0=1.
+\]
+To see uniqueness and existence, successively match degrees $0$ through $t$ using the leading coefficient $1$ of each new summand at its lowest degree. The remaining coefficients agree by symmetry. Define $B_j$ for $Q_{\C}$ in the same way, for $0\le j\le s$. Multiplicativity and $S\oplus Q=\R^{2a}$ (as bundles) give
+\[
+ \left(\sum_{i=0}^t A_i w^i\right)
+ \left(\sum_{j=0}^s B_j w^j\right)=1
+\]
+by uniqueness of the expansion in degree $2a$.
+
+\emph{Expansion in Schur polynomials.} Write $p=(p_1,\ldots,p_t)$ for formal roots: a symmetric polynomial in $p$ means its integral expression in the elementary functions specialized at $e_i(p)=A_i$. The preceding identity gives $h_j(p)=(-1)^j B_j$ for $j\le s$, and $h_j(p)=0$ for $j>s$, where $h_j$ denotes the complete symmetric function. The first row of the Jacobi--Trudi determinant then gives $s_\alpha(p)=0$ for $\alpha_1>s$; partitions of length exceeding $t$ already vanish in $t$ variables. At $z=\pm1$ the expansion gives
+\[
+ \lambda_1(S_{\C})=\prod_{i=1}^t(4+p_i),\qquad
+ \lambda_{-1}(S_{\C})=(-1)^t A_t.
+\]
+The dual Cauchy identity, by homogeneity, now gives
+\begin{equation}\label{eq:real-grass-sum}
+ I(\lambda_1(S_{\C})^b)
+  =\sum_{\alpha\subseteq\kappa}4^{bt-|\alpha|}
+       d_\alpha I(s_\alpha(p)),\qquad d_\alpha=s_{\alpha'}(1^b).
+ \end{equation}
+Every $I(s_\alpha(p))$ is an integer, since $s_\alpha(p)$ is an integral virtual class modulo torsion. For $\alpha=\kappa$ one has $s_\kappa(p)=A_t^s$, and Lemma~\ref{lem:real-grass-index} makes its index $\pm1$. We use the Jacobi--Trudi and dual Cauchy identities in the conventions of \cite[Ch.~I, \S\S3--4]{Macdonald}.
+
+\emph{Comparison of valuations.} It remains to control cancellation in \eqref{eq:real-grass-sum}. For the partition $\mu$ obtained by rotating $\kappa\setminus\alpha$ through a half turn, the Weyl dimension formula gives $s_\alpha(1^t)=s_\mu(1^t)$, since $\mu_i=s-\alpha_{t+1-i}$ and the factors $(\alpha_i-\alpha_j+j-i)/(j-i)$ are permuted under reversal of the row indices. Divide the hook-content products for $s_{\alpha'}(1^b)$ and $s_\alpha(1^t)$, and then divide by their rectangle analogues. The hooks cancel in each quotient and $s_\kappa(1^t)=1$. Rotation sends the cell $(i,j)\in\mu$ to $(t+1-i,s+1-j)$, so
+\[
+ \frac{d_\alpha}{D}
+ =s_\mu(1^t)\prod_{(i,j)\in\mu}\frac{s+i-j}{b-s+t+j-i}
+ =\frac{s_\mu(1^t)s_{\mu'}(1^s)}{s_\mu(1^{2t+\epsilon})}.
+\]
+The hook-content specialization is given in \cite[Ch.~I, \S3, Example 4]{Macdonald}.
+
+Let $m(u)$ count cells of content $u=j-i$ in $\mu$. These multiplicities are nonincreasing away from $0$ on each side: map a positive-content cell one column left, or a negative-content cell one row up. The quotient $s_\mu(1^{2t+\epsilon})/s_\mu(1^t)$ has valuation
+\[
+ \sum_u m(u)\bigl(\nu(2t+\epsilon+u)-\nu(t+u)\bigr).
+\]
+The even numerators occur when $u\equiv\epsilon\pmod2$. Set $v=(u+\epsilon)/2$ for each such $u$. Then $v$ lies between $u$ and $0$, the $v$'s are distinct, and $\nu(2t+\epsilon+u)=1+\nu(t+v)$. The denominator multiplicity $m(v)\ge m(u)$ therefore accounts for all the $\nu(t+v)$ terms. The valuation of the quotient is at most $\sum_{u\equiv\epsilon\bmod2}m(u)\le|\mu|$. Since $s_{\mu'}(1^s)$ is a positive integer, $\nu(d_\alpha)\ge\nu(D)-|\mu|$.
+
+The rectangle coefficient in \eqref{eq:real-grass-sum} has valuation $2t(b-s)+\nu(D)$. Every other coefficient has valuation at least $2t(b-s)+\nu(D)+|\mu|$, since its extra factor is $4^{|\mu|}$. After division by the stated power of two the rectangle summand is odd, and all other summands are even. This proves the proposition.
+\end{proof}
+
+\subsection{Passage to square matrices}
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Put $n=2a+\epsilon$ and $c=2t$. For $\epsilon=0$ use the original family. For $\epsilon=1$ restrict the source to a fixed hyperplane $\R^{2a}\subset\R^n$ and include the target in $\R^{2a+2}$. Restricting cannot increase the kernel dimension, so every nonzero parameter still has nullity less than $2t$. Proposition~\ref{prop:rectangular-index} applies with $b=a+\epsilon$ to the original parameter space.
+
+For integers $h,k\ge1$ let
+\[
+ H_{h,k}=\prod_{i=1}^h\prod_{j=1}^k(h+k+1-i-j)
+       =\prod_{i=0}^{h-1}\frac{(k+i)!}{i!}.
+\]
+The hook-content product for $D=s_{(t^s)}(1^{s+r})$ gives
+\[
+ D=\frac{\prod_{i=1}^t\prod_{j=1}^r(a+j-i)}{H_{t,r}}.
+\]
+Indeed its initial hook-content expression, after reversing the row index and permuting factors in each denominator row, is $\prod_{i=1}^s\prod_{j=1}^t(r+i+j-1)/(i+j-1)$. This equals the product of $(i+j+k-1)/(i+j+k-2)$ over the box $[1,s]\times[1,t]\times[1,r]$ by telescoping. Telescoping first in $i$ and reindexing gives the displayed expression, also valid when $s=0$.
+
+To evaluate the denominator, set $J(u)=\prod_{i=0}^{u-1} i!$. The identities $\nu((2i+1)!)=\nu((2i)!)=i+\nu(i!)$ give $\nu(J(2u))=u(u-1)+2\nu(J(u))$. Hence $\nu(H_{t,t})=t(t-1)$ by $H_{t,t}=J(2t)/J(t)^2$. The quotient $H_{t,t+1}/H_{t,t}=(2t)!/t!$ has valuation $t$. Together these yield $\nu(H_{t,r})=tr-t$ for both values of $r=t+\epsilon$.
+
+For a difference $d=j-i$ attained in the $t$ by $r$ rectangle, write $m_d$ for its multiplicity. If $\epsilon=0$, then $m_d=t-|d|$; if $\epsilon=1$, then $m_d=t+d$ for $d\le0$ and $m_d=t+1-d$ for $d\ge1$. In both cases
+\[
+ m_d=\left\lceil\frac{2t-|2d-\epsilon|}{2}\right\rceil.
+\]
+Since $n+2d-\epsilon=2(a+d)$ and $\sum_d m_d=tr$, we get
+\[
+ \begin{aligned}
+ 4tr+2\nu(D)
+ &=4tr-2(tr-t)+2\sum_d m_d\bigl(\nu(n+2d-\epsilon)-1\bigr)\\
+ &=2t+2\sum_{j=1-2t}^{2t-1}
+       \left\lceil\frac{2t-|j|}{2}\right\rceil\nu(n+j).
+ \end{aligned}
+\]
+In the last sum the newly included differences have $n+j$ odd, hence contribute zero.
+
+Finally the square determinantal degree product is
+\[
+ \Delta(n,h)=\frac{\prod_{i=1}^h\prod_{j=1}^h(n+j-i)}{H_{h,h}},
+ \qquad
+ \nu(\Delta(n,h))=\sum_{j=1-h}^{h-1}(h-|j|)\nu(n+j)-h(h-1).
+\]
+If $n$ is even, only even $j$ contribute, and $2\lceil(c-|j|)/2\rceil=c-|j|$ there. Taking $h=c$ gives $U=c^2+\nu(\Delta(n,c))$. If $n$ is odd, only odd $j$ contribute, and their coefficient is $c+1-|j|$. The additional differences $j=\pm c$ for $h=c+1$ have odd $n+j$. Substitution gives $U=c(c+2)+\nu(\Delta(n,c+1))$.
+\end{proof}
+
+\begin{corollary}[Restriction to a prescribed subspace]\label{cor:parameter-subspace}
+Let $1\le c\le n$, let $P$ be a finite-dimensional real vector space and let $L:P\to M_n(\R)$ be linear. If a specified subspace $V\subseteq P$ has $\dim V>M(n,c)$, some nonzero $u\in V$ satisfies $\corank L(u)\ge c$.
+\end{corollary}
+\begin{proof}
+If $L|_V$ has nonzero kernel, take any nonzero vector in that kernel. Its image has corank $n$. Otherwise $L(V)$ has dimension $\dim V$ and hence exceeds $M(n,c)$. A nonzero matrix of corank at least $c$ in $L(V)$ has the required preimage.
+\end{proof}
+For even $c$, Theorem~\ref{thm:upper} therefore gives the sufficient condition $\dim V>U(n,c)$.
+
+\section{Growth and distribution}\label{sec:growth}
+
+We pass from the exact even-$c$ bound to all parities. For brevity set
+\[
+ T_c(n)=\sum_{|j|<c} w_c(j)\nu(n+j).
+\]
+For even $c$, $U(n,c)=c+T_c(n)$. The boundary cases $n=c$ cause no loss since $M(c,c)=c^2$.
+
+\begin{proposition}\label{prop:all-parities}
+For even $c$, $M(n,c)\le c+T_c(n)$. For odd $c<n$ and even $n$,
+$M(n,c)\le c+1+T_c(n)$. For odd $c<n$ and odd $n$,
+\begin{equation}\label{eq:odd-window}
+ M(n,c)\le c+1+T_c(n)+
+ 2\min_{\sigma\in\{-1,1\}}\ 
+       \sum_{\substack{1\le j\le c\\j\ {\rm odd}}}\nu(n+\sigma j).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The even case is Theorem~\ref{thm:upper}. In even size $n$ with $c$ odd, relax the corank condition to $c+1$. For the even offsets, $w_{c+1}(j)=w_c(j)$, and all odd offsets have valuation zero, including the endpoints $j=\pm c$. This proves the second bound. When both parameters are odd and $n>c$, we have $n\ge c+2$. Padding a matrix by a zero row and column increases corank by one. Deleting a fixed row and column decreases rank by at most two, and likewise increases corank by at most one. The resulting maps on a space of minimum rank at least $n-c+1$ remain injective because every nonzero element has rank at least $n-c+1\ge3$. Thus
+\[
+ M(n,c)\le \min\{U(n-1,c+1),U(n+1,c+1)\}.
+\]
+For $U(n+1,c+1)$ only the terms with $n+j$ even contribute when reindexed about $n$. For positive odd $j\le c$ their weight increases by two relative to $w_c(j)$ (take $w_c(c)=0$), and for negative odd $j$ it is unchanged. Reflection interchanges the two sides for $U(n-1,c+1)$. This gives \eqref{eq:odd-window}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}]
+Take the nonsingular pencil of order $m=n+j_*$ from \eqref{eq:rho}, of dimension $\rho(m)=\rho(2^{H_c(n)})$. If $m\le n$, append $n-m$ zero rows and columns. If $m>n$, restrict its domain to an $n$-plane and project its target onto an $n$-plane. At each nonzero parameter the original map is an isomorphism, so compression gives a kernel of dimension at most $m-n$. Both constructions preserve the full parameter dimension since $|j_*|<c\le n$. The second lower bound is Proposition~\ref{prop:degree-baseline}.
+
+For $j\ne j_*$ one has $\nu(n+j)=\nu(j-j_*)$, by the strict inequality of valuations. The sum of these other valuations is
+\[
+ \nu((c-1+j_*)!)+\nu((c-1-j_*)!)\le 2c-2
+\]
+by counting multiples of powers of two in a factorial. Since each weight is at most $c+1$, $T_c(n)\le w_c(j_*)H_c(n)+(2c-2)(c+1)$. In \eqref{eq:odd-window}, choose a side avoiding the unique maximizer in the larger interval $[n-c,n+c]$. The sum on that side is bounded by the sum of all nonmaximal valuations on the larger interval, at most $2c$ by summing $\nu(j!)=\sum_{\ell\ge1}\lfloor j/2^\ell\rfloor$ on the two sides of the maximum. Proposition~\ref{prop:all-parities} proves the stated uniform upper bound. If $n=c$ this bound holds directly. Finally \eqref{eq:rho} gives $\rho(2^H)=2H+O(1)$, proving both asymptotic assertions.
+\end{proof}
+
+\begin{theorem}\label{thm:distribution}
+Fix $c$. The maximum of $M(n,c)$ over $c\le n\le N$ is $\Theta_c(\log N)$. For each integer $d$, the set $\{n\ge c:M(n,c)\ge d\}$ is eventually a union of residue classes modulo a power of two. The limit
+\[
+ \mu_c=\lim_{N\to\infty}\frac1N\sum_{n=c}^{N}M(n,c)
+\]
+exists, and, writing $\delta_c=2^{-1-\lfloor\log_2 c\rfloor}$, it satisfies
+\[
+ c^2+1-\delta_c\ \le\ \mu_c\ \le\
+ \begin{cases}c^2+2c,&c\text{ even},\\ c^2+3c+2,&c\text{ odd}.\end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Use $H_c(n)\le\log_2(N+c)$ and apply Theorem~\ref{thm:growth} to $n=2^{\lfloor\log_2 N\rfloor}$. For $d>0$, choose a power of two $P$ with $\rho(P)\ge d$. Direct sum with an invertible $d$-parameter pencil of order $P$ shows that $M(n,c)\ge d$ implies $M(n+P,c)\ge d$. In each residue class the set is empty or contains all sizes starting with its first member. This proves the periodicity claim, so each bounded truncation of $M$ has a limiting mean.
+
+To pass to the full sequence, the fraction of $n$ in $[c,N]$, with denominator $N$, satisfying $H_c(n)\ge h$ is at most $(2c-1)(2^{-h}+1/N)$ by counting each possible offset. Summing from $h=L+1$ through $\lfloor\log_2(N+c)\rfloor$ bounds the mean of $(H_c(n)-L)_+$ by $O_c(2^{-L}+N^{-1}\log(N+c))$. In view of Theorem~\ref{thm:growth}, truncating $M$ at $(c+1)L+2c^2+5c$ thus has limiting mean error $O_c(2^{-L})$.
+
+The lower bound for $\mu_c$ follows from Theorem~\ref{thm:attain}, proved at the end of Section~\ref{sec:stable}. For each fixed $j$, the mean of $\nu(n+j)$ is $\sum_{h\ge1}2^{-h}=1$, by the same counting argument. Also $\sum_{|j|<c} w_c(j)=c^2+c$: the triangular weights $c-|j|$ sum to $c^2$, and exactly $c$ of them are odd. Now apply Proposition~\ref{prop:all-parities}. For odd $c$ the last term in \eqref{eq:odd-window} can be bounded by choosing the positive side. For each positive odd $j$, $\nu(n+j)$ vanishes on even $n$ and has unconditional mean one. This contributes at most $2(c+1)/2=c+1$ to the mean, as asserted.
+\end{proof}
+
+\section{Spaces of dimension \texorpdfstring{$c^2+1$}{c squared plus one} when \texorpdfstring{$n-c$}{n minus c} is odd}\label{sec:wronskian}
+
+Put \(k=n-c\). Identify \(M_n(\R)\) with the polynomials \(F(s,t)\) of degree at most \(n-1\) in each variable by taking their coefficient matrices in the monomial bases. A rank-\(r\) polynomial has an expression
+\[
+             F(s,t)=\sum_{i=1}^r f_i(s)g_i(t)
+\]
+in which both lists of univariate polynomials are linearly independent. This follows by factoring its coefficient matrix as the product of two matrices of rank \(r\).
+
+\begin{lemma}\label{lem:wrjet}
+If \(F\ne0\) is divisible by \((s-t)^j\), its coefficient matrix has rank at least \(j+1\).
+\end{lemma}
+\begin{proof}
+Suppose that its rank \(r\) is at most \(j\). For \(0\le a<r\), evaluation of \(\partial_s^a F\) at \(s=t\) gives \(\sum_i f_i^{(a)}(t)g_i(t)=0\). The square matrix with rows \((f_i^{(a)})_i\) is invertible over \(\R(t)\). Indeed, by changing basis we may arrange that the \(f_i\) are monic with distinct degrees \(d_i\). The leading coefficient of their Wronskian is the determinant of the falling factorials \((d_i)_a\), the nonzero Vandermonde determinant in the \(d_i\). Thus all \(g_i\) vanish, a contradiction.
+\end{proof}
+
+The multiples of \((s-t)^k\) form a space of dimension \(c^2\). This is the diagonal-divisibility construction of Derksen \cite[\S4.1, Lemma~19 and Proposition~20]{Derksen}. Rees had already constructed minimum-rank spaces of this dimension over \(\R\) \cite{Rees}. At odd \(k\), one fewer order of vanishing leaves room for a real sign condition.
+
+\begin{theorem}\label{thm:wronski}
+If \(k=n-c\) is positive and odd, then \(M(n,c)\ge c^2+1\). Inside the real symmetric matrices there is a space of dimension \(\binom{c+2}{2}-1\) with the same minimum rank \(k+1\).
+\end{theorem}
+\begin{proof}
+Write \(F=(s-t)^{k-1}G\), with \(G\) of degree at most \(c\) in each variable. Impose
+\[
+ \bigl[(\partial_s-\partial_t)G\bigr](t,t)=0,\qquad
+               \int_{-1}^1G(t,t)\,dt=0,
+\]
+where the first condition means vanishing of the polynomial obtained by differentiating before restriction. Its degree is at most \(2c-2\), since the monomial \(s^ct^c\) contributes zero. In fact the differential condition has rank \(2c-1\). For \(0\le b\le2c-2\), set \(i=\min(c,b+1)\) and \(j=b+1-i\). The monomial \(s^it^j\) maps to \((i-j)t^b\) with \(i>j\). The constant polynomial shows that the integral is an independent condition. Multiplication by \((s-t)^{k-1}\) is injective, so the resulting dimension is \((c+1)^2-2c=c^2+1\).
+
+By Lemma~\ref{lem:wrjet} it suffices to exclude rank \(k\). In a putative rank-\(k\) expression write \(u_a=(f_i^{(a)}(t))_{i=1}^k\) and \(g=(g_i(t))_{i=1}^k\) as a row and column, respectively. Let \(W=\det(u_0,\ldots,u_{k-1})\), with the listed vectors as rows. It is nonzero by the Wronskian argument above. Then \(u_a g=0\) for \(a<k-1\). The common nullspace of these rows over \(\R(t)\) has dimension one and is generated by the column of signed maximal minors, with signs chosen for expansion along the last row. Thus there is \(h\in\R(t)^\times\) such that
+\[
+ u_{k-1}g=hW,\qquad u_kg=hW'.
+\]
+In the second identity, differentiating any row except the last in \(W\) gives a repeated row. These identities include \(k=1\) with the empty minor equal to one.
+
+Set \(a(t)=G(t,t)\). Evaluating the derivatives of orders \(k-1\) and \(k\) of \(F\) gives \((k-1)!a=hW\) and \(k!\,\partial_sG(t,t)=hW'\). In particular \(a\ne0\). The first condition on \(G\) gives \(a'=2\partial_sG(t,t)\). Hence \(ka'W=2aW'\), so \(W^2/a^k\) is a nonzero real constant. Since \(k\) is odd, \(a\) has constant sign wherever it is nonzero. Its integral on \([-1,1]\) cannot vanish.
+
+If \(G(s,t)=G(t,s)\), the differential condition holds automatically. The factor \((s-t)^{k-1}\) is symmetric, and the integral defines one nonzero functional on a space of dimension \(\binom{c+2}{2}\). This gives the symmetric assertion. Both spaces contain \((s-t)^{k-1}(s+t)\), whose \(k+1\) anti-diagonal coefficients of total degree \(k\) are nonzero. A cancellation would require two consecutive equal binomial coefficients in row \(k-1\), which is even. Its coefficient matrix has rank \(k+1\).
+\end{proof}
+
+When \(k=1\), the lower bound also follows from the classical nonsingular bilinear-map constructions of Lam \cite[Theorem~5.5]{Lam}. Sun, Du and Liu explicitly gave the resulting rank-one avoidance bound \cite{SunDuLiu}.
+
+\begin{proposition}\label{prop:onebox}
+For \(1\le c<n\), if \(k\Delta(n,c)/2\) is odd, then \(M(n,c)\le c^2+1\).
+\end{proposition}
+\begin{proof}
+Let \(V\) be an \(m\)-dimensional space of minimum rank at least \(n-c+1\), \(G_0=\Gr_c(\R^n)\), \(S\) its tautological bundle, and \(L\) the tautological line on \(P(V)\). Over \(P(V)\times G_0\), restricting a matrix to a \(c\)-plane defines a section of \(E=(L^\vee\otimes S^\vee)^{\oplus n}\). It has no zero, so \(w_{nc}(E)=0\). Use mod-two cohomology and write \(x=w_1(L)\) and \(y_1,\ldots,y_c\) for the formal Stiefel--Whitney roots of \(S^\vee\). The splitting principle \cite{MS} and the dual Cauchy identity \cite[Ch.~I, \S4]{Macdonald} give
+\[
+ w_{nc}(E)=\prod_{i=1}^c(x+y_i)^n
+  =\sum_{\lambda\subseteq(n^c)}
+       x^{nc-|\lambda|}s_\lambda(y)s_{\lambda'}(1^n).
+\]
+Here \((b^a)\) is a rectangle with \(a\) rows of length \(b\), and the prime transposes the partition. The mod-two classes \(s_\lambda(y)\) vanish outside \((k^c)\). Indeed, the complete symmetric classes \(h_i(y)=w_i(\R^n/S)\) vanish for \(i>k\), so the first row of the Jacobi--Trudi determinant vanishes for \(\lambda_1>k\). The top rectangle satisfies \(s_{(k^c)}(y)=w_c(S)^k\) and integrates to one. The common zero of the restrictions of \(k\) independent covectors to a \(c\)-plane is their common kernel, a single \(c\)-plane, with transverse intersection as seen in graph coordinates. Multiply by \(w_1(S)=s_{(1)}(y)\) and integrate over \(G_0\). The one-box Pieri rule retains just the rectangle with its southeast corner removed, \(\lambda=(k^{c-1},k-1)\), with coefficient one. We obtain
+\[
+                   0=x^{c^2+1}s_{\lambda'}(1^n).
+\]
+
+For clarity, complementing \(\lambda'\) in \((c^n)\) and reversing row order gives \((c^c,1)\). The Weyl dimension formula for \(s_\mu(1^n)\) is unchanged by this operation, since its factors \((\mu_i-\mu_j+j-i)/(j-i)\) are permuted. The same operation applied to \(((k^c)')\) gives \((c^c)\), whose Schur dimension is \(\Delta(n,c)\) by the hook-content formula. On adding a box to row \(c+1\) of \((c^c)\), the Weyl factors involving an earlier row contribute a ratio \(\prod_{i=1}^c(2c-i)/(2c+1-i)=1/2\), and those involving a later row contribute \(\prod_{j=c+2}^n(j-c)/(j-c-1)=k\). Thus \(s_{\lambda'}(1^n)=k\Delta(n,c)/2\). If it is odd, \(x^{c^2+1}=0\) in \(H^*(P(V);\mathbf F_2)=\mathbf F_2[x]/(x^m)\), as required.
+\end{proof}
+
+\begin{corollary}\label{cor:valuation-one}
+If \(\nu_2\Delta(n,c)=1\), then \(M(n,c)=c^2+1\). In particular, when \(c=2\) and \(n\equiv3,5\pmod8\), the maximal dimension is five even when the matrices must be symmetric.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:dyadic}, valuation one occurs precisely at \(c=2^a\) and \(n\equiv\pm(c+1)\pmod{4c}\). Thus \(k\) is odd and \(k\Delta(n,c)/2\) is odd. Apply Proposition~\ref{prop:onebox} and Theorem~\ref{thm:wronski}. For \(c=2\) the symmetric construction has dimension \(\binom42-1=5\).
+\end{proof}
+
+For example, \eqref{eq:square-degree} gives $\Delta(n,2)=n^2(n^2-1)/12$, so $\Delta(5,2)=50$ has valuation one. Thus $M(5,2)=5$, and the construction attains this dimension with symmetric matrices: every nonzero member has rank at least four.
+
+In the notation of Falikman, Friedland and Loewy, this gives \(d(5,3,\R)=6\), answering their Question~1 \cite[\S6]{FFL}. Friedland and Libgober proved the upper bound of six \cite[Corollary~6.1]{FL}. The five-dimensional symmetric family above supplies the other inequality.
+
+\section{Even degree in even matrix order and even corank}\label{sec:circle}
+
+\begin{theorem}\label{thm:circle}
+Let \(n=2a\) and \(c=2t\), where \(1\le t\le a\). Then
+\[
+ M(2a,2t)=4t^2
+ \quad\Longleftrightarrow\quad
+ \Delta(2a,2t)\ \text{is odd}.
+\]
+If the degree is even, there exists a real linear space of dimension
+\(4t^2+1\) in \(M_{2a}(\R)\) whose nonzero members have corank less
+than \(2t\).
+\end{theorem}
+
+We first give the dimension argument that produces the extra parameter.
+Suppose a finite-dimensional real vector space \(E=E_0\oplus E_1\)
+carries a circle action fixing \(E_0\) pointwise. Equip \(E_1\)
+with a complex structure so that \(e^{i\theta}\) acts on it as
+multiplication by \(e^{i\ell\theta}\) for a fixed integer \(\ell\ne0\).
+Let \(X\subset E\) be a closed cone containing \(0\), invariant under
+the circle.
+
+\begin{lemma}\label{lem:circle-slice}
+Suppose \(X\) is a finite union of smooth, locally closed strata
+of real codimension at least \(h\). Suppose there are injections \(L_0:\R^p\to E_0\) and \(L_1:\C^q\to E_1\), the first real-linear and the second complex-linear, with \(L_i^{-1}(X)=\{0\}\). If \(p+2q\le h+1\), there is a real-linear injection \(L:\R^{p+2q}\to E\) with \(L^{-1}(X)=\{0\}\).
+\end{lemma}
+\begin{proof}
+The cases \(p=0\) and \(q=0\) follow from the given injections.
+Otherwise vary the two maps in the nonempty open set of pairs \((L_0,L_1)\) with \(L_i^{-1}(X)=\{0\}\) in the product of their linear-map spaces.
+Openness follows by testing the maps on the compact unit spheres
+and using closedness of \(X\). We only need to treat mixed inputs
+\(x\ne0\), \(y\ne0\). Positive scaling and circle invariance show
+that a mixed intersection would occur with \(\|x\|=1\) and
+\(y_j\in\R_{>0}\) for some \(1\le j\le q\).
+These \(q\) smooth parameter sets have real dimension \(p+2q-2\).
+On each of them the universal evaluation
+\[
+ ((L_0,L_1),x,y)\longmapsto L_0x+L_1y
+\]
+is a submersion. Indeed varying \(L_0\) at \(x\ne0\) gives every
+direction in \(E_0\), and varying the complex-linear \(L_1\)
+at \(y\ne0\) gives every direction in \(E_1\). The inverse image
+of any stratum therefore has dimension at most
+\(D+p+2q-2-h<D\), where \(D\) is the dimension of the space of
+pairs. Its projection
+to the space of pairs has measure zero, since a smooth image of a
+lower-dimensional manifold has measure zero. Outside the finite
+union of these exceptional sets the inverse image of \(X\) under the direct sum map is \(\{0\}\).
+\end{proof}
+
+We will also use the corresponding generic choice in a single summand.
+For a closed real cone with smooth strata of codimension at least
+\(b\), a generic real-linear map on \(\R^b\) meets the cone only at the zero parameter. The
+same evaluation argument now takes the input on the unit sphere of
+dimension \(b-1\). For a complex cone stratified in complex
+codimension at least \(b\), one may take a generic complex-linear
+map on \(\C^b\), using projective inputs of complex dimension \(b-1\)
+or normalizing a nonzero coordinate to \(1\). These statements also
+apply to smaller dimensions.
+
+For an integer \(k\ge1\), a \emph{balanced} decomposition of an integer
+\(u\ge0\) into \(k\) parts has entries \(\lfloor u/k\rfloor\) and
+\(\lceil u/k\rceil\). Define \(f_k=f_k(t)\) as the sum of the squares
+of the balanced \(k\) parts of \(t\). This is the minimum sum of
+squares for any such decomposition. The number of odd balanced parts of
+\(u\) is \(\tau_k(u)=\operatorname{dist}(u,2k\Z)\), as follows on writing
+\(u=km+r\), \(0\le r<k\).
+Let \(b_1,\ldots,b_k\) be the balanced \(k\) parts of \(a\). Consider
+\[
+ E_k=\bigoplus_{i=1}^k M_{b_i}(\C),\qquad
+ X_k=\left\{(A_i)\in E_k:\ \sum_i\corank_{\C} A_i\ge t\right\},
+\]
+where a zero-size block contributes zero corank. The stratum of
+coranks \(u_i\) has complex codimension \(\sum_i u_i^2\), hence all
+bad strata have real codimension at least \(2f_k\). Indeed in a
+chart where a maximal rank minor is invertible, the remaining Schur
+complement vanishes. This also gives complex codimension
+\((p-r)(q-r)\) for the rank-\(r\) stratum of \(p\)-by-\(q\) matrices.
+
+Split each \(b_i\) into \(p_i=\lfloor b_i/2\rfloor\) and
+\(q_i=\lceil b_i/2\rceil\). In each square block conjugate by
+\(\operatorname{diag}(I_{p_i},e^{i\theta}I_{q_i})\). The fixed
+space of block-diagonal matrices identifies with \(E_{2k}\), since
+all \(2k\) parts are balanced. The other summand consists of the two
+off-diagonal rectangular blocks in each summand. Conjugating the
+entries of its upper-right blocks gives complex coordinates in which
+the circle acts by the same scalar on the entire summand. The rank of
+each rectangular block is unaffected by this change of coordinates.
+
+\begin{lemma}\label{lem:circle-axes}
+The bad sets on the fixed and off-diagonal axes have complex
+codimension at least \(\alpha=f_{2k}\) and
+\(\beta=f_{2k}-\min(\tau_k(t),\tau_k(a))\), respectively, in the
+indicated complex coordinates. They satisfy
+\[
+ \alpha+\beta
+ = f_k+\max\{0,\tau_k(t)-\tau_k(a)\}.
+\]
+\end{lemma}
+\begin{proof}
+The assertion on the fixed summand follows from the formula on \(E_{2k}\).
+Write \(F(e)=\lceil e^2/2\rceil\). In a block of even size the
+off-diagonal rectangles are square. To incur total corank at least
+\(e\), their joint complex codimension is at least \(F(e)\), by
+balancing two defects whose sum is \(e\). In a block of odd size
+the two rectangular blocks have side lengths differing by one.
+The parent block already has corank one when both rectangles have
+maximal rank. If their further defects are \(v,w\), its corank is
+\(1+v+w\) and their joint codimension is \(v(v+1)+w(w+1)\).
+For required corank \(e\ge1\), balancing \(v+w=e-1\) gives the
+lower bound \(\lfloor e^2/2\rfloor\). At \(e=0\) the same bound is
+zero. Relaxing the finite capacities of the rectangles preserves
+all these lower bounds.
+
+For any bad tuple choose required coranks \(e_i\) with sum \(t\),
+each at most the actual corank. Its stratum therefore has codimension
+at least the minimum of
+\[
+ \sum_i \bigl(F(e_i)-\mathbf{1}_{\,b_i\ \mathrm{odd},\
+                                      e_i\ \mathrm{odd}}\bigr)
+ \quad\text{over }\ e_i\ge0,\quad\sum_i e_i=t .
+\]
+The increment from \(e-1\) to \(e\) in either function
+\(\lceil e^2/2\rceil,\lfloor e^2/2\rfloor\) belongs to
+\(\{e-1,e\}\). Transferring one unit from a part at least two larger
+than another to the smaller part never increases the sum. Thus
+a minimum occurs at balanced \(e_i\). For these parts
+\(\sum_i F(e_i)=f_{2k}\), since splitting each \(e_i\) evenly
+produces the balanced \(2k\) parts of \(t\). Pair as many odd
+\(e_i\) as possible with odd \(b_i\) to obtain \(\beta\).
+Finally \(2F(e)=e^2+\mathbf{1}_{e\ \mathrm{odd}}\), giving
+\(2f_{2k}=f_k+\tau_k(t)\) and the asserted identity.
+\end{proof}
+
+\begin{proposition}\label{prop:circle-complex}
+If \(\Delta(a,t)\) is even, then \(M_a(\C)\) contains a
+real-linear subspace of dimension \(2t^2+1\) whose nonzero members
+have complex corank less than \(t\).
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:dyadic}, the valuation \(\nu_2\Delta(a,t)\) is the
+sum over \(k=1,2,4,\ldots\) of
+\(\max\{0,\tau_k(t)-\tau_k(a)\}\). Choose the first \(k\) for which
+the summand is positive. For a dyadic divisor \(j\) of this \(k\), the induction assertion is that \(E_j\) contains a real \((2f_j+1)\)-plane on which every nonzero matrix has complex corank less than \(t\). We prove it first at \(j=k\), then deduce it at \(j\) from the assertion at \(2j\).
+
+\emph{Initial step.} At the chosen \(k\) set \(q=\beta\), \(p=2f_k+1-2\beta\).
+Here \(p\ge1\) since \(\beta\le f_{2k}\le f_k\).
+Lemma~\ref{lem:circle-axes} gives \(p\le 2\alpha\). Generic maps
+give a real \(p\)-plane in the fixed summand and a complex \(q\)-plane in the off-diagonal summand; each meets the cone of corank at least \(t\) only at zero.
+For the latter assertion, each pair of separate rectangular ranks
+defines a complex stratum in the conjugated coordinates, because
+entrywise conjugation preserves the individual ranks.
+Lemma~\ref{lem:circle-slice} now applies with \(h=2f_k\).
+\emph{Induction step.} At each smaller dyadic index the summand is zero, so the same choices
+give \(p=2\alpha+1\). The plane already constructed in
+\(E_{2k}\) supplies exactly this dimension in the fixed summand. The generic
+off-diagonal choice and Lemma~\ref{lem:circle-slice} again give
+the required plane in \(E_k\). At \(k=1\) we have \(f_1=t^2\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:circle}]
+The dyadic formula gives
+\(\nu_2\Delta(2a,2t)=2\nu_2\Delta(a,t)\), since the \(k=1\) summand
+vanishes and \(\tau_{2k}(2u)=2\tau_k(u)\). In the even-degree case
+write every real-linear map of \(\C^a\) uniquely as
+\(z\mapsto Pz+Q\bar z\), with \(P,Q\in M_a(\C)\).
+Conjugation by \(z\mapsto e^{i\theta}z\) fixes \(P\) and multiplies
+\(Q\) by \(e^{2i\theta}\). On either summand the real corank is twice
+the complex corank of its coefficient matrix. Use
+Proposition~\ref{prop:circle-complex} on the fixed summand to obtain
+\(p=2t^2+1\), and a generic complex \(q=t^2\) plane on the other
+axis. In \(M_{2a}(\R)\) each bad stratum has real codimension at least
+\((2t)^2\), by the Schur complement at an invertible minor. Lemma~\ref{lem:circle-slice}
+therefore gives dimension \(p+2q=4t^2+1\).
+
+When \(t<a\) and the degree is odd, a general real complementary
+projective plane has a real intersection because the nonreal points
+occur in conjugate pairs. Consequently \(M(2a,2t)\le4t^2\). An avoiding plane would retain avoidance under a
+small real perturbation to general position, by compactness.
+Proposition~\ref{prop:degree-baseline} gives the reverse inequality.
+The boundary \(t=a\) also follows directly from
+\(M(2a,2a)=(2a)^2\) and \(\Delta(2a,2a)=1\).
+\end{proof}
+
+\begin{corollary}
+The maximum real dimension of a subspace of \(M_a(\C)\) with
+nonzero members of complex corank less than \(t\) equals \(2t^2\)
+if and only if \(\Delta(a,t)\) is odd.
+\end{corollary}
+\begin{proof}
+A generic complex \(t^2\)-plane attains real dimension \(2t^2\).
+Proposition~\ref{prop:circle-complex} supplies the strict improvement
+for even degree. For odd degree any further real dimension on the
+fixed axis of the preceding proof would give a space in \(M_{2a}(\R)\)
+of dimension \(4t^2+1\), contradicting Theorem~\ref{thm:circle}.
+\end{proof}
+
+\section{From continuous odd maps to linear pencils of larger order}\label{sec:stable}
+
+Fix $2\le c<n$, put $q=c^2$, and let $\Sigma_j$ be the closed cone of real matrices of corank at least $j$. Set $U=M_n(\R)\setminus\Sigma_c$. An odd map into $U$ induces a matrix family on the tautological line bundle over real projective space. In dimension $q$, the existence of such a map has a complete numerical criterion.
+
+\begin{lemma}\label{lem:normal-link}
+The space $U$ is $(q-2)$-connected, and $\pi_{q-1}(U)\cong\Z$. A small sphere linking the smooth stratum of matrices of corank $c$ represents a generator.
+\end{lemma}
+\begin{proof}
+The stratum of matrices of corank $j$ has codimension $j^2$. Indeed, after choosing an invertible $(n-j)$-minor, one obtains defining equations from the $j$-square Schur complement. Its derivative at a rank-$(n-j)$ matrix $A$ identifies the normal space with $\operatorname{Hom}(\ker A,\operatorname{coker} A)$. Relative transversality to the finitely many rank strata allows any sphere of dimension at most $q-2$ in $U$ to be filled by a disk missing $\Sigma_c$. Likewise $Y=M_n(\R)\setminus\Sigma_{c+1}$ is at least $q$-connected, since $(c+1)^2>q+1$.
+
+The corank-$c$ stratum $D$ is closed in $Y$ and connected. By singular value decomposition each member can be joined to the diagonal matrix with $n-c$ ones and $c$ zeros. One can take both orthogonal changes of basis in $SO(n)$ by changing signs in null directions. Write $K,I,C$ for its kernel, image and cokernel bundles. The two exact sequences with trivial middle bundles give $w_1(K)=w_1(I)=w_1(C)$. Thus $w_1(\operatorname{Hom}(K,C))=c(w_1(K)+w_1(C))=0$. Tubular excision and the integral Thom isomorphism identify $H_q(Y,U;\Z)$ with $H_0(D;\Z)=\Z$, generated by a normal disk. The boundary map identifies this group with $H_{q-1}(U;\Z)$ by the connectivity of $Y$. The Hurewicz theorem applies since $q\ge4$, and the boundary of the disk gives the asserted generator.
+\end{proof}
+
+\begin{theorem}\label{thm:continuous-parity}
+There is a continuous odd map $S^q\to U$ if and only if $\Delta(n,c)$ is even.
+\end{theorem}
+\begin{proof}
+\emph{The obstruction group.} Such maps are the sections of the bundle $E=S^q\times_{\{\pm1\}}U\to\RP^q$, where the involution of $U$ is $A\mapsto-A$. By Lemma~\ref{lem:normal-link} there is a single obstruction
+\[
+o(E)\in H^q(\RP^q;\mathcal L),
+\]
+where $\mathcal L$ is the rank-one integral local system induced on $\pi_{q-1}(U)$. The fiber connectivity gives a section over the $(q-1)$-skeleton, makes this primary class independent of the choice of section there, and implies that its vanishing suffices in dimension $q$ \cite[Theorem~7.37]{DK}. Pullback to the double cover trivializes $E$, so naturality gives $p^*o(E)=0$. The transfer for this covering satisfies $\operatorname{tr}\,p^*=2$ with coefficients in $\mathcal L$ because at the cochain level it adds the values on the two lifts, identifying the two pulled-back coefficient fibers with the original fiber. Hence $2o(E)=0$.
+
+For either sign of the monodromy, the top cellular coboundary of $\RP^q$ is multiplication by $0$ or by $\pm2$, so the obstruction group is $\Z$ or $\Z/2$. In the first case its two-torsion is zero. In the second, reduction to $H^q(\RP^q;\Z/2)$ is injective by the exact sequence of multiplication by $2$ on $\mathcal L$. Consequently $o(E)$ vanishes exactly when its reduction vanishes.
+
+\emph{Evaluation modulo two.} To evaluate this reduction, take a generic real linear map $\R^{q+1}\to M_n(\R)$. Its projectivization meets the complex determinantal variety transversely in $\Delta(n,c)$ points of its smooth locus and misses its singular locus. The exceptional choices lie in a proper algebraic subset defined over $\R$, so a generic real choice satisfies the complex transversality condition. Conjugation pairs its nonreal intersection points. On $\RP^q$ choose a cell decomposition with all real intersection points in interiors of top cells. Off these points the linear family gives a section of $E$. In each top cell, trivialize the bundle and delete small disjoint balls around the intersection points. In homology the section on the outer boundary represents the sum of the classes on the little boundary spheres, with signs from orientations. By transversality each little sphere maps to a normal meridian from Lemma~\ref{lem:normal-link}. This is precisely the cellular obstruction evaluated on that cell, reduced modulo $2$ by counting the meridians. Its pairing with the mod-two fundamental class is therefore $\Delta(n,c)\bmod2$.
+\end{proof}
+
+\begin{lemma}\label{lem:stable-linearization}
+Fix $d\ge1$ and a power of two $P$ admitting an orthogonal pencil $B(x)=\sum_{j=1}^d x_j B_j$ of order $P$, with $B(x)^TB(x)=|x|^2I_P$. If there is a continuous odd map $S^{d-1}\to M_n(\R)$ of corank less than $c$ everywhere, there is a homogeneous linear pencil with the same corank bound in size $n+hP$ for some $h\ge0$.
+\end{lemma}
+\begin{proof}
+The image on the sphere has positive distance to $\Sigma_c$. Approximate its entries uniformly by polynomials, and replace the approximation $D(x)$ by $(D(x)-D(-x))/2$. Taking the initial error smaller than that distance gives an odd polynomial matrix whose corank is still less than $c$ everywhere on the sphere.
+
+Consider a nonlinear term $T=x_i x_j Q(x)e_a e_b^T$ in the current matrix $D$, with $Q$ an odd monomial including its scalar coefficient. Fix a unit vector $e\in\R^P$. Replace $D$ by the polynomial matrix
+\[
+\begin{pmatrix}
+D-T & x_i e_a e^T\\
+-Q(x) B_j e e_b^T & B(x)
+\end{pmatrix}.
+\]
+On the sphere $B(x)^{-1}=B(x)^T$. Polarizing the norm identity shows that $B_k^TB_j$ is skew-symmetric for $k\ne j$, whence $e^TB(x)^{-1}B_j e=x_j$. The Schur complement of the lower-right block is $(D-T)+x_i x_j Q(x)e_a e_b^T=D$. The replacement thus preserves corank pointwise on the sphere and keeps every entry odd. Removing a term of degree $s\ge3$ creates nonlinear terms only of degree $s-2$. Eliminate all terms of the current highest degree before descending to the next degree. After finitely many steps only homogeneous linear entries remain, and every step increased the order by $P$.
+\end{proof}
+
+\begin{corollary}\label{cor:stable-parity}
+For each fixed $c\ge1$ and all sufficiently large $n$,
+\[
+M(n,c)=c^2\quad\Longleftrightarrow\quad\Delta(n,c)\text{ is odd}.
+\]
+\end{corollary}
+\begin{proof}
+For $c\ge2$, a generic real projective $(q-1)$-plane misses the complex determinantal locus of codimension $q$, giving $M(n,c)\ge q$. If the degree is odd, Theorem~\ref{thm:continuous-parity} excludes a $(q+1)$-dimensional linear family. For the converse take $d=q+1$ and choose a power of two $P$ divisible by $2P_c$ that admits the pencil in Lemma~\ref{lem:stable-linearization}. The Hurwitz--Radon constructions give such powers of arbitrarily large order \cite{ALP}. By Lemma~\ref{lem:dyadic} degree parity is constant on each residue class modulo $P$. Choose one $n>c$ in each class of even degree. Theorem~\ref{thm:continuous-parity} and Lemma~\ref{lem:stable-linearization} give one linear family in size $n+hP$ in that class. A nonzero parameter maps to a nonzero matrix because the order is at least $c$ and corank is less than $c$. Thus the family has dimension $d$. Taking a direct sum with $B(x)$ preserves its corank for every nonzero parameter and supplies all later sizes in the same class. There are only finitely many classes. For $c=1$, $\Delta(n,1)=n$ and $M(n,1)=\rho(n)$ by Adams--Lax--Phillips \cite{ALP}, giving the equivalence in every size.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:attain}]
+Corollary~\ref{cor:stable-parity} and Lemma~\ref{lem:dyadic} give the eventual equivalence. For all sizes the odd-degree implication follows from Proposition~\ref{prop:degree-baseline}. If $n-c$ is odd, Theorem~\ref{thm:wronski} gives $M(n,c)>c^2$. If $n,c$ are both even, Theorem~\ref{thm:circle} gives the converse. These cover every pair with at least one even parameter. The two residues $\pm c$ coincide when $c=P_c$, giving density $1/(2c)$ there. Otherwise they are distinct and give density $1/P_c$. The two expressions are both $2^{-1-\lfloor\log_2 c\rfloor}$.
+\end{proof}
+
+\section*{Open questions}
+For $c\ge3$, the bounds at $n=2^h$ leave the leading coefficient between $2$ and $2\lceil c/2\rceil$. What is its sharp asymptotic value?
+For odd $n,c$ with even degree the stabilization proof gives no effective first size for attainment of dimension $c^2+1$. Determining that first size in each class, or proving the converse for every such pair, would decide the remaining finite-size cases.
+
+\section*{Acknowledgements}
+Generative AI assisted the development and checking of the arguments and the preparation of this manuscript.
+
+\begin{thebibliography}{ALP65}
+\bibitem[A62]{Adams} J.~F. Adams, \href{https://doi.org/10.2307/1970213}{Vector fields on spheres}, \emph{Ann. of Math.} (2) \textbf{75} (1962), 603--632.
+\bibitem[ALP65]{ALP} J.~F. Adams, P.~D. Lax and R.~S. Phillips, On matrices whose real linear combinations are nonsingular, \emph{Proc. Amer. Math. Soc.} \textbf{16} (1965), 318--322. \href{https://doi.org/10.1090/S0002-9939-1965-0179183-6}{doi:10.1090/S0002-9939-1965-0179183-6}.
+\bibitem[C11]{Causin} A. Causin, On the dimension of some real spaces of bounded rank matrices, \emph{Linear Algebra Appl.} \textbf{434} (2011), 501--506. \href{https://doi.org/10.1016/j.laa.2010.09.004}{doi:10.1016/j.laa.2010.09.004}.
+\bibitem[DK01]{DK} J.~F. Davis and P. Kirk, \emph{Lecture Notes in Algebraic Topology}, Graduate Studies in Mathematics 35, Amer. Math. Soc., 2001.
+\bibitem[D24]{Derksen} H. Derksen, Bi-Lipschitz quotient embedding for Euclidean group actions on data, 2024. \href{https://arxiv.org/abs/2409.06829}{arXiv:2409.06829}.
+\bibitem[FFL02]{FFL} D. Falikman, S. Friedland and R. Loewy, On spaces of matrices containing a nonzero matrix of bounded rank, \emph{Pacific J. Math.} \textbf{207} (2002), 157--176.
+\bibitem[FK07]{FK} S. Friedland and C. Krattenthaler, 2-adic valuations of certain ratios of products of factorials and applications, \emph{Linear Algebra Appl.} \textbf{426} (2007), 159--189. \href{https://doi.org/10.1016/j.laa.2007.04.008}{doi:10.1016/j.laa.2007.04.008}.
+\bibitem[FL03]{FL} S. Friedland and A. Libgober, Generalizations of the odd degree theorem and applications, \emph{Israel J. Math.} \textbf{136} (2003), 353--371. \href{https://doi.org/10.1007/BF02807205}{doi:10.1007/BF02807205}.
+\bibitem[F98]{Fulton} W. Fulton, \emph{Intersection Theory}, second ed., Springer, 1998.
+\bibitem[K78]{Karoubi} M. Karoubi, \emph{$K$-Theory: An Introduction}, Springer, 1978. \href{https://doi.org/10.1007/978-3-540-79890-3}{doi:10.1007/978-3-540-79890-3}.
+\bibitem[L68]{Lam} K.~Y. Lam, Construction of some nonsingular bilinear maps, \emph{Bol. Soc. Mat. Mexicana} (2) \textbf{13} (1968), 88--94.
+\bibitem[LM89]{LM} H.~B. Lawson, Jr. and M.-L. Michelsohn, \emph{Spin Geometry}, Princeton Univ. Press, 1989.
+\bibitem[M95]{Macdonald} I.~G. Macdonald, \emph{Symmetric Functions and Hall Polynomials}, second ed., Oxford Univ. Press, 1995.
+\bibitem[MS74]{MS} J.~W. Milnor and J.~D. Stasheff, \emph{Characteristic Classes}, Annals of Mathematics Studies 76, Princeton Univ. Press, 1974.
+\bibitem[NZ26]{NZ} A. Neri and F. Zullo, Rank-metric codes over arbitrary fields: Bounds and constructions, \emph{Art Discrete Appl. Math.} \textbf{9} (2026), P2.09. \href{https://doi.org/10.26493/2590-9770.1852.9ca}{doi:10.26493/2590-9770.1852.9ca}.
+\bibitem[P09]{Petrovic} Z.~Z. Petrovi\'c, Spaces of real matrices of fixed small rank, \emph{Linear Algebra Appl.} \textbf{431} (2009), 1199--1207. \href{https://doi.org/10.1016/j.laa.2009.04.012}{doi:10.1016/j.laa.2009.04.012}.
+\bibitem[R96]{Rees} E.~G. Rees, Linear spaces of real matrices of large rank, \emph{Proc. Roy. Soc. Edinburgh Sect. A} \textbf{126} (1996), 147--151. \href{https://doi.org/10.1017/S030821050003064X}{doi:10.1017/S030821050003064X}.
+\bibitem[SDL10]{SunDuLiu} X. Sun, X. Du and D. Liu, On non-singular multilinear maps, \emph{Linear Multilinear Algebra} \textbf{58} (2010), 297--303. \href{https://doi.org/10.1080/03081080802443000}{doi:10.1080/03081080802443000}.
+\end{thebibliography}
+\end{document}
