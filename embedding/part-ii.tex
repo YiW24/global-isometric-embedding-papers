@@ -1,0 +1,1991 @@
+\part{Construction of the normal data}\label{part:geometry}
+\section{A short embedding and a uniform atlas}\label{sec:initial-data}\label{sec:reference}
+We now verify the hypotheses used in Part~\ref{part:analysis}.
+First we reserve a vertical projection that remains an embedding under a small perturbation.
+Conformal rescaling provides charts with uniform estimates even when the given metric is incomplete.
+The horizontal reference will then accommodate the mean metric increment of the normal oscillations.
+\begin{lemma}[Adding a positive tensor]\label{lem:primitive-filling}
+Let \(\bar g\) be a Riemannian metric, \(\beta\) a smooth one-form, and
+\(P:M\to\RR^m\) smooth, with \(T=D_\beta P\) injective and
+\(m\ge n+2\).
+Given a smooth positive semidefinite tensor \(D\) and a
+positive continuous function \(\epsilon\), there is a smooth \(V\) with
+\[
+ |V|<\epsilon,\qquad
+ |\Gamma_\beta(P+V)-\Gamma_\beta P-D|_{\bar g}<\epsilon .
+\]
+The tensor norm is the operator norm.
+On an atlas whose coordinate charts extend by a common factor
+as in Proposition~\ref{prop:normalize}, suppose \(\bar g\) and its inverse
+are uniformly bounded with all derivatives, as are \(\beta,T,D\),
+and \(T^*T\ge c\bar g\) for some \(c>0\).
+For constant \(\epsilon\) one may take \(V\in\cb\).
+\end{lemma}
+\begin{proof}
+Choose locally finite coordinate balls and a subordinate square
+partition \(\sum_\alpha\chi_\alpha^2=1\) with compact supports.
+Make the balls small enough that a constant matrix \(D_\alpha\),
+obtained by evaluating \(D\) in their coordinates, differs from \(D\)
+by less than \(\epsilon/2\) on each ball in the \(\bar g\)-norm.
+The rows of \(D_\alpha^{1/2}\) are differentials of linear functions
+\(\phi_1,\ldots,\phi_n\).
+Thus
+\(\sum_\alpha\chi_\alpha^2 D_\alpha\) approximates \(D\)
+within the same tolerance.
+
+On a ball take at most \(\lfloor(m-n)/2\rfloor\) of these
+functions at a time.
+In both applications below three such groups
+suffice.
+Choose mutually orthogonal pairs of unit normals
+\(e_j,f_j\) to the current first array and add
+\[
+ \frac{\chi_\alpha}{\lambda}\sum_j
+      \big(e_j\cos(\lambda\phi_j)+f_j\sin(\lambda\phi_j)\big).
+\]
+Its leading derivative is normal, and the rotated unit vectors for
+different \(j\) are orthogonal.
+The Gram increment is therefore
+\(\chi_\alpha^2\sum_j(d\phi_j)^2+O(\lambda^{-1})\) on the compact
+support.
+At the \(l\)th step make the displacement and the error
+smaller there than \(2^{-l-2}\min(\epsilon,\lambda_{\min,\bar g}(T^*T))\),
+using the initial \(T\) in the budget.
+All principal increments
+are positive semidefinite, so each new first array is injective.
+Local finiteness gives a smooth sum.
+
+Under the uniform assumptions the first derivative bound on \(D\)
+and ellipticity of \(\bar g\) permit one fixed chart radius.
+The cutoffs
+have bounded derivatives and the constant phase covectors are bounded.
+Group disjoint balls of each color in the same pass.
+A full orthonormal
+normal frame on each ball with uniform derivative bounds is obtained
+by transporting its center frame on radii by \(O'=[p',p]O\), where
+\(p\) is the current normal projector.
+The lower Gram bound and the inductive bounds on the first array control
+the derivatives of the projector and hence of the frame.
+With \(N\)
+passes, the budget \(\min(c,\epsilon)/(4N)\) per pass allows a single
+frequency on all its balls.
+The resulting increments have bounded derivatives of every order.
+\end{proof}
+
+\begin{lemma}[A short embedding and its neighborhood]\label{lem:initial-embedding}
+There is a smooth embedding \(\iota:M\to\RR^{4n+1}\) with
+\(\lambda_{\rm emb}^2g\le\iota^*\delta\le g/8\) for a constant
+\(\lambda_{\rm emb}>0\).
+For some smooth \(\eta_{\rm emb}>0\) and
+constant \(\delta_{\rm emb}>0\), every smooth \(V\) with
+\(|V(x)|<\eta_{\rm emb}(x)\) and \(\|dV\|_g<\delta_{\rm emb}\)
+makes \(\iota+V\) an embedding.
+\end{lemma}
+\begin{proof}
+Choose an immersion \(I:M\to\RR^{2n-1}\) and an embedding
+\(H:M\to\RR^{2n+1}\) by \cite{aguilar,whitney}.
+Compose with
+diffeomorphisms onto unit balls so that \(|I|,|H|<1\).
+There is a smooth \(0<\tau<1\) with compact positive superlevel sets
+and
+\[
+ |d\tau|_g<1/100,\qquad
+ \tau(\|dI\|_g+\|dH\|_g)<1/100.
+\]
+Indeed take a locally finite smooth partition \(\psi_j\) with compact
+supports and put \(\tau=\sum_jc_j\psi_j\).
+On each support choose
+\(0<c_j<2^{-j}/[100(1+\sup(\|dI\|_g+\|dH\|_g+|d\psi_j|_g))]\),
+with \(j\ge1\).
+Off the first \(j\) supports the value is at most
+\(2^{-j}/100\).
+
+For \(k=\tau^{-2}g\), apply Lemma~\ref{lem:primitive-filling}
+with \(P=I,\ \beta=0,\ D=k/16-I^*\delta\) and \(\epsilon=1/64\).
+The output \(f=I+V\) has \(|f|<2\) and
+\(3k/64<f^*\delta<5k/64\).
+For \(F_{\rm pre}=\tau f\), the
+singular values of \(\tau df\) relative to \(g\) lie between
+\(\sqrt3/8\) and \(\sqrt5/8\), while \(\|f\,d\tau\|_g<1/50\).
+Hence
+\[
+  \lambda_{\rm pre}g\le F_{\rm pre}^*\delta\le g/4,
+       \qquad \lambda_{\rm pre}=1/32.
+\]
+The map \(J=\tau(H,1)\) is an embedding, since the quotient of its
+first coordinates by its positive last coordinate recovers \(H\).
+Also \(\|dJ\|_g<1/2\).
+Thus \(\iota=(F_{\rm pre},J)/2\)
+has the asserted bounds with \(\lambda_{\rm emb}=\sqrt{\lambda_{\rm pre}}/2\).
+It has a coordinate equal to \(\tau/2\), and \(|\iota|\le2\tau\).
+
+Cover \(M\) by convex coordinate balls \(U\) centered in
+\(g\)-orthonormal coordinates with \(g\le2I\) and
+\(\|L\,d\iota-I\|<1/4\), where \(L\) is the center's
+left inverse of norm at most \(\lambda_{\rm emb}^{-1}\).
+Take \(\delta_{\rm emb}=\lambda_{\rm emb}/(8\sqrt2)\).
+Then \(\|L\,d(\iota+V)-I\|<1/2\).
+Integration along segments
+gives injectivity on each ball and injectivity of the differential.
+For pairs outside \(\bigcup_U U\times U\), let \(\omega(x)\) be the
+infimum of \(|\iota(x)-\iota(y)|\) over their second points, with
+empty infimum \(+\infty\).
+It has a locally positive lower bound.
+Indeed some ball \(U\ni x\) contains the inverse image of an
+ambient ball about \(\iota(x)\), since \(\iota\) is an embedding.
+The concentric half ball gives the bound near \(x\).
+Choose smooth \(0<\eta_{\rm emb}<\min\{\tau/4,\omega/4\}\).
+For any such pair the two value changes sum to less than half
+its original distance, giving global injectivity.
+The perturbed map has a positive coordinate and norm at most
+\(3\tau\).
+It is proper into punctured Euclidean space by compactness
+of the positive superlevel sets of \(\tau\).
+A proper injective
+immersion is an embedding.
+\end{proof}
+
+Put \(a_{\rm pre}=\sigma_{\rm init}=\tau\) and pad \(\iota\) with
+zeros in \(\RR^{q+1}\), where \(q+1=s_{n-2}\ge4n+1\).
+The same tolerances
+apply by projection onto the original coordinates.
+
+\begin{proposition}[Conformal normalization and a uniform atlas]\label{prop:normalize}
+For \(\iota\) as above there is a smooth \(0<a<\min(a_{\rm pre},
+\eta_{\rm emb})\) with compact positive superlevel sets such that
+\(h=a^{-2}g\) is complete and has coordinate balls extending by a common factor.
+The metric, its inverse, \(\beta=d\log a\),
+\(T_V=a^{-1}d\iota\), chart transitions and cutoffs have bounded
+derivatives at every order.
+The outer balls have finite multiplicity
+and admit finitely many colors with disjoint closures in each color.
+\end{proposition}
+\begin{proof}
+Take precompact coordinate pairs \(U_i\Subset V_i\) whose smaller
+sets cover \(M\), with the outer sets countable and locally finite
+and coordinates
+extending across \(\overline V_i\) and \(I/2<g_i<2I\).
+For each \(i\ge1\) choose \(0<r^{\rm atl}_i<1\) so that the coordinate
+\(4r^{\rm atl}_i\)-neighborhood of \(U_i\) lies in \(V_i\) and
+\[
+ (r^{\rm atl}_i)^j\sup_{V_i}(|\partial^j g_i|+|\partial^j(d\iota)_i|)\le1
+                    \qquad(1\le j\le i).
+\]
+Take a compactly supported locally finite partition \(\psi_l\) and
+put \(a=\sum_{l\ge1}c_l\psi_l\).
+Choose positive \(c_l<2^{-l}\)
+below \(a_{\rm pre},\eta_{\rm emb}\) on \(\supp\psi_l\) and below
+all \(r^{\rm atl}_i\) there.
+Each support meets only finitely many \(V_i\).
+In their coordinates also require
+\(c_l\sup|\partial^j\psi_l|<2^{-l}/100\) for \(1\le j\le l\),
+using the Euclidean norm on derivatives.
+Thus \(a<r^{\rm atl}_i\) on
+\(V_i\), \(|\partial a|<1/100\), and every fixed higher derivative
+of \(a\) is bounded uniformly in these charts.
+For order \(j\) the
+finitely many terms with \(l<j\) meet only finitely many charts.
+Off the first \(L\) supports, \(a\le2^{-L}\) since the partition sums
+to one.
+Every positive superlevel set is therefore compact.
+
+At \(x\in U_i\) center the coordinates and divide by \(a(x)\).
+In the resulting \(y\)-ball of radius four let
+\(c(y)=a(x+a(x)y)/a(x)\), writing \(x\) also for its coordinates.
+Then \(|c-1|<1/20\) and
+\(\partial_y^j c=a(x)^{j-1}\partial^j a\) for \(j\ge1\).
+The components of \(h,T_V,\beta\) are respectively
+\(c^{-2}g_i,c^{-1}(d\iota)_i,d\log c\), with the first two
+coefficients evaluated at \(x+a(x)y\).
+The choice of \(r^{\rm atl}_i\)
+bounds every fixed derivative, the finitely many indices \(i<j\)
+being harmless at order \(j\).
+The metrics are uniformly elliptic.
+Transition differentials are bounded by ellipticity.
+The connection
+transformation formula expresses their second derivatives in terms
+of their first derivatives and the two Christoffel symbols, and
+differentiation gives all higher bounds.
+
+The bound on \(|d\log a|_h=|da|_g\) keeps every Cauchy sequence
+in a compact positive superlevel set, giving completeness.
+
+At every sufficiently small radius \(r\), uniform ellipticity
+places the centered coordinate ball between metric balls of radii
+\(cr,Cr\).
+Indeed a path leaving the coordinate ball first traverses
+coordinate distance \(r\).
+The metric balls therefore have volumes
+between common positive multiples of \(r^n\).
+Take a maximal separated net in the \(h\)-distance.
+Smaller
+coordinate balls at these centers cover, and the volume
+bounds on disjoint metric subballs bound the number of neighbors
+of each outer ball.
+Greedy coloring separates their closures.
+Smooth radial cutoffs normalized by their sum or square sum give
+the desired partitions.
+\end{proof}
+
+Put \(Z_\iota=a^{-1}\iota\), \(h_\iota=h-T_V^*T_V\), and fix
+\[
+ U_{\rm bg}=a^{-1}F_{\rm pre},\quad
+ T_{\rm bg}=D_\beta U_{\rm bg}=2\operatorname{pr}_{F_{\rm pre}}T_V,
+ \quad E_0=(\im T_{\rm bg})^\perp\subset\underline{\RR}^{2n-1},
+ \quad E=\underline{\RR}\oplus E_0.
+\]
+Then \(7h/8\le h_\iota\le h\) and
+\(\lambda_{\rm pre}h\le\Gamma_\beta U_{\rm bg}\le h/4\).
+All first arrays and the projector onto \(E\) have bounded
+derivatives.
+The weighted Hessian is the symmetric tensor
+\[
+ H_\beta P=(\nabla^h+\beta)D_\beta P
+              =a^{-1}\operatorname{Hess}^h(aP).
+\]
+A change of connection on the source adds a term in \(\im D_\beta P\).
+
+\begin{proposition}[One finite reference filling]\label{prop:reference-fill}
+Let \(H_{\rm av}\in\cb\) be symmetric with \(|H_{\rm av}|_h\le1/8\).
+For every \(\eta>0\) there is \(u\in U_{\rm bg}+\cb\) with
+\[
+ \|h_\iota-H_{\rm av}-\Gamma_\beta u\|_{\operatorname{op},h}<\eta
+\]
+and a bundle isometry
+\(\mathcal N_{\rm init}:\RR^q\oplus E\longrightarrow
+(D_\beta(u,Z_\iota)(TM))^\perp\).
+Both \(D_\beta u\) and the
+isometry have bounded derivatives of every order.
+\end{proposition}
+\begin{proof}
+Put \(D=h_\iota-H_{\rm av}-\Gamma_\beta U_{\rm bg}\).
+Since \(h/2\le D\le2h\),
+Lemma~\ref{lem:primitive-filling} applied to \(P=U_{\rm bg}\)
+and this \(D\) with \(\epsilon=\eta/2\) gives the claimed approximation.
+The vertical coordinates of \(\iota\) contain \(F_{\rm pre}/2\).
+Reorder the ambient coordinates so that this copy of
+\(\RR^{2n-1}\) comes first.
+Then
+\(D_\beta(u,Z_\iota)=(T_{\rm bg}/2,C)\), where
+\(C=(D_\beta u,(T_V)_{\rm rest})\) takes values in \(\RR^{q+1}\).
+Put
+\[
+ \mathcal T=2C(T_{\rm bg}^*T_{\rm bg})^{-1}T_{\rm bg}^*,\qquad
+ R=(I+\mathcal T\mathcal T^*)^{-1/2}.
+\]
+The tangent space is the graph of \(\mathcal T\) over \(\im T_{\rm bg}\),
+and \(\mathcal T\) vanishes on \(E_0\).
+Identify \(\RR^q\oplus E=\RR^{q+1}\oplus E_0\).
+In these coordinates set
+\[
+ \mathcal N_{\rm init}(z,\zeta)=(\zeta-\mathcal T^*Rz,Rz),
+       \qquad (z,\zeta)\in\RR^{q+1}\oplus E_0 .
+\]
+This map is normal, and its squared norm is
+\(|\zeta|^2+\langle Rz,(I+\mathcal T\mathcal T^*)Rz\rangle=|\zeta|^2+|z|^2\).
+It is therefore onto the normal bundle by dimension.
+Undo the fixed
+coordinate permutation.
+The Gram lower bound for \(T_{\rm bg}\)
+and \(I+\mathcal T\mathcal T^*\ge I\) give bounded derivatives at every order.
+\end{proof}
+
+\section{Scalar measurements and their common kernel}\label{sec:actual}\label{sec:scalar-measurements}
+Put \(X=T_x^*M,\ V=\Sym^2(TM),\ q=s_{n-2}-1,\ p=\lfloor n/20\rfloor,\ \ell=\lfloor p/5\rfloor\).
+A character is an integral row acting on \(\TT^p=\RR^p/(2\pi\mathbb Z)^p\).
+All such rows are fixed before choosing the scalar functions.
+Index the coordinate axes of \(\RR^q\) by \(1,\ldots,q\) before applying the normal isometry.
+Different rows may use the same scalar jet.
+The maps \(\Psi^1,\Psi^2\) are the two blocks of \(\ell\) phase coordinates; the indices \(F_a\) below specify
+the measurements made with block \(a\).
+\subsection{Uniform choices and cutoff supports}
+\begin{lemma}[Uniform avoidance on chart cores]\label{row:layout}
+Fix the finite jet orders and a compact parameter space for the rank tests.
+Assume the following.
+\begin{enumerate}
+\item Restrictions of the input fields to the closed enlarged charts are precompact in the specified jet topology.
+Bounds through one higher order on larger charts suffice.
+\item Failure is a closed condition given by continuous functions of the jets and test parameters.
+\item For every limit input and every sufficiently small ball in a fixed finite smooth family of
+perturbations, the perturbations causing failure somewhere on the chosen compact chart core form a null set.
+Each perturbation is supported a fixed positive distance from the chart boundary; its jets vary continuously
+with the parameters and the input.
+\end{enumerate}
+Then one can perturb the fields globally so the output stays a uniform positive distance from failure and
+preserves any previously imposed strict finite inequalities.
+At every specified order the derivatives of the output are bounded if those of the inputs and perturbation
+profiles are bounded.
+\end{lemma}
+\begin{proof}
+Use higher derivative bounds and Arzel\`a--Ascoli on a larger closed chart to obtain a compact class of local
+restrictions.
+For one member choose a successful parameter.
+Compactness of the core and parameters gives a strict margin.
+This parameter works on an input neighborhood with half that margin.
+A finite subcover gives a finite family of choices and a positive minimum.
+Apply it on disjoint larger neighborhoods in one color, then re-form the compact input class.
+Choose each subsequent parameter radius inside the tolerances from the earlier colors.
+Finitely many colors give the stated output.
+
+For the jet applications a bump which is one near the core, multiplied by the Taylor monomials of degree at
+most the jet order separately in each independent scalar, provides all the required jets.
+If an open branch has the bad data covered by countably many smooth images of codimension exceeding the
+dimension of the source plus uneliminated parameters, submersion coordinates and Sard's theorem give the
+measure-zero exceptional set of perturbation parameters \cite[Ch.~3]{hirsch-transversality}.
+A flat cutoff is split into its positive and zero cases.
+On a positive branch one may invert its triangular jet map locally.
+At a zero use the unmodified formula and a smooth containing incidence.
+A containing incidence suffices even when the exact zero set is not a submanifold.
+Compactness is applied only to the final closed failure.
+\end{proof}
+
+\begin{lemma}[Cutoffs for the indices of a kernel vector]\label{lem:index-cutoffs}
+Let \(L\) be a compact set in a compact metric space of coefficient data.
+Suppose nonnegative continuous functions \(\lambda_1,\ldots,\lambda_q\) sum to one on a neighborhood of \(L\),
+and at most \(d<q\) are positive at each point of \(L\).
+Then \(L\) has a finite closed cover indexed by nonempty \(H\subset\{1,\dots,q\}\), \(|H|\le d\).
+On the set for \(H\), each \(\lambda_i\), \(i\in H\), is bounded below.
+Sets of the same cardinality have disjoint enlargements.
+Any prescribed finite set of disjointness conditions already satisfied by the closed sets can be preserved
+under sufficiently small enlargement.
+\end{lemma}
+\begin{proof}
+Order the weights by decreasing size.
+A gap after the \(k\)-th weight selects the unique set of the \(k\) largest indices.
+For \(|H|=k\), write
+\[
+ t_H=k\bigl(\min_{i\in H}\lambda_i-\max_{i\notin H}\lambda_i\bigr)_+ .
+\]
+At each point of \(L\) the gaps for \(1\le k\le d\), multiplied by \(k\), sum to one by telescoping.
+Thus the relative interiors of \(L\cap\{t_H\ge1/(2d)\}\) cover \(L\).
+On such a set \(\lambda_i\ge 1/(2dk)\) for every \(i\in H\).
+Strict ordering separates the closed sets at fixed \(k\); compactness allows a common positive enlargement
+respecting the finitely many disjointness conditions.
+\end{proof}
+
+\begin{supportlemma}[Patching selectors and two copies]\label{lem:patch-copies}
+Let finitely many compact cores \(\mathcal K_A\) in a finite-dimensional coefficient space carry colors and
+selected rows \(i_A\).
+Suppose distinct cores of the same color are disjoint.
+For each template group \(G\) of block \(a\), mark its cancellation cores and its two families of wave cores,
+one for each copy.
+Suppose the three marked unions have empty common intersection and the cancellation cores avoid the closed
+replacement support of block \(a\).
+Each core lies in a prescribed open set on which its selected block is available.
+Then there are nested wave and coupling cutoffs \(\zeta_A,\chi_A\) in those open sets, with \(\zeta_A=1\) near \(\mathcal K_A\), such that
+\begin{equation}\label{eq:selector-plateau}
+  \supp\zeta_A\subset\operatorname{int}\{\chi_A=1\},\qquad
+ \supp\chi_A\cap\supp\chi_{A'}=\varnothing
+\end{equation}
+in the last assertion for distinct cores of the same color.
+Write \(D_G\) for the union of the wave-cutoff supports on the cancellation cores, and \(F_{G,j}\) for that
+union on the wave cores of copy \(j\).
+There are smooth nonnegative weights \(\omega^{\rm copy}_{G,j}\) summing to one near \(D_G\), each supported
+off \(F_{G,j}\) and off the replacement support.
+\end{supportlemma}
+\begin{proof}
+All marks and forbidden intersections are finite in number.
+By compactness they persist on sufficiently small closed enlargements inside the prescribed open sets.
+Choose \(\mathcal K_A\subset O_A\Subset O'_A\) there.
+Take \(0\le\zeta_A,\chi_A\le1\) smooth, with \(\zeta_A=1\) near the core and supported in \(O_A\), and
+\(\chi_A=1\) near \(\overline{O_A}\) and supported in \(O'_A\).
+For each \(G\), the two open sets obtained by removing both \(F_{G,j}\) and the replacement support, one for
+each \(j\), cover \(D_G\).
+In those open sets choose nonnegative inner cutoffs with sum positive near \(D_G\).
+Divide by their sum there, multiply by a common cutoff equal to one near \(D_G\) and supported where the sum
+is positive, then extend by zero.
+The cutoffs may be chosen in ambient coefficient charts and pulled back to the source.
+\end{proof}
+\subsection{Construction of the scalar measurements}
+\begin{proposition}[Scalar measurements and their kernel]\label{row:scalar-kernel}
+On the atlas of Proposition~\ref{prop:normalize} there are real bounded smooth scalar functions
+\(\Psi=(\Psi^0,\Psi^1,\Psi^2)\) of widths \(p-2\ell,\ell,\ell\), point and independent scalar potentials,
+supplementary potentials, and bounded smooth cutoffs and coefficient columns.
+At each \((x,\theta)\in M\times\TT^p\) they give \(q\) independent rows \(\Gamma_0:V_x\to\RR^q\).
+With \(W=\ker\Gamma_0\), \(w=\dim W=2n\), and \(\beta_j=d(b_j\cdot\Psi)\) for the \(4n\) original integral
+rows, they have the following uniform properties.
+\begin{enumerate}
+\item Every \(k=\lceil31n/10\rceil\) of the weighted evaluations \(m_j\beta_j^2|_W\) span \(W^*\) with a
+common Gram lower bound.
+Each real unit \(Q\in W\) has at least \(\lfloor n/8\rfloor\) eigenvalues of each sign bounded away from zero.
+\item Every nonzero complex form in \(W_{\CC}\) has rank at least \(\lfloor n/8\rfloor\).
+Each original phase block of width \(r_\nu\) has first-derivative rank at least \(r_\nu-1\), and \(d\Psi^t\)
+has rank at least \(p-1\), with uniform bounds for these ranks.
+\item For \(W_u=\{Q\in W_\CC:Qu=0\}\) and linearly independent \(u,v\in X_\CC\),
+\begin{equation}\label{eq:fixed-parameter-ranks}
+       \dim W_u\le n-1+J_{\rm ker},\qquad \dim(W_u\cap W_v)\le J_{\rm ker},\qquad J_{\rm ker}\le27\lceil\sqrt
+n\rceil .
+\end{equation}
+These rank tests have quantitative singular-value bounds on the compact unit and Grassmann witnesses.
+The differentials of any \(p\) of the \(4n\) original optional characters span the image of \(d\Psi^t\).
+The integral rows satisfy both detection counts of Lemma~\ref{row:integral}.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The proof uses three facts about relations at one point.
+Lemma~\ref{lem:two-outputs} excludes relations with more than \(3n\) independent additional coefficients,
+first for the original squares and then, after a further perturbation, for all angles.
+By Lemma~\ref{lem:short-null}, every nonzero relation among the original squares has the form \(u\odot v\),
+with one common projective \(u\in\ker P\) supported on at most \(2(\Delta+1)\) elementary indices.
+For this \(u\), Lemma~\ref{row:flags} bounds the dimension of the space of relations in the original block by
+one and their support by six.
+Appendix~\ref{app:sparse} verifies these statements after the numerical rows have been fixed.
+We now use them to choose the scalar potentials and patch the cutoffs.
+
+\paragraph{Why these rows are chosen.}
+After coupling, the \(t^2\) term of a five-slot potential contributes a square at degree four.
+The fourth difference on \(t=0,\dots,4\) retains that square and leaves terms with a character factor, as
+computed in Lemma~\ref{prop:mean-increment}.
+The three-slot template handles mixed characters by spanning the three quadratic coefficients modulo the
+current Fourier covector.
+Two copies let the construction cancel a mode on a row separated from the added wave.
+Finally, an \((m+12)\)-by-\(m\) matrix with every \(m\)-row minor nonzero sends any nonzero aggregate to at
+least \(13\) nonzero shared groups.
+Even after the four and two possible losses in Step~5, seven survive.
+Figure~\ref{fig:phase-blocks} records which block supplies these rows.
+\begin{figure}[htbp]\centering
+\(\begin{array}{rcl}
+ F_1 &\longrightarrow& \text{shared characters of block }2\\
+ F_2\ \text{and original rows} &\longrightarrow& \text{shared characters of block }1\\[2pt]
+ \text{each block} &\longrightarrow& m+12\ \text{groups of }(u_l,v_l,u_l+v_l)\\
+ \text{one character} &\longrightarrow& \text{five-slot template in each copy}\\
+ \text{two characters} &\longrightarrow& \text{three-slot template in each copy}
+\end{array}\)
+\caption{Assignment of measurement rows to phase blocks.
+The two copies use the same formal characters and separate the wave support from the cancellation
+support.}\label{fig:phase-blocks}
+\end{figure}
+
+\emph{Step 1.
+Choose the lists and the numerical coefficients.} Use the grouped optional labels of
+Lemma~\ref{lem:plane-stock} and the two disjoint copies of the auxiliary measurements of each phase block in
+Proposition~\ref{prop:inventory}.
+Write \(S=\lceil\sqrt n\rceil,\ \Delta_o=4S,\ d=10,\ m=14\).
+Each of two phase blocks has \(m+12\) groups of shared characters.
+Their characters are \(u_l,v_l,u_l+v_l\) on distinct coordinate pairs of that phase block.
+A group of five measurements on auxiliary coordinates uses the potentials \(B+tD+t^3\gamma,\ 0\le t\le4\),
+with its own \(B,D\) for each color, character and copy.
+A triple for two characters uses \(e,\gamma-c e,\gamma'-c'e\) with its own \(e\).
+These are evaluations of \(\Psi^a\).
+The old shifted indices read \(L_i-c_{ia}p_a\), \(L_i=b_i\cdot\Psi\), with \(p_a\) an independent point potential.
+
+The two index sets \(F_1,F_2\) are disjoint.
+A row in \(F_1\) is perturbed with characters from block 2; a row in \(F_2\) or in the original family uses
+characters from block 1.
+Each remaining index uses its assigned phase block (one may fix type 1 for indices of the independent
+additional potentials).
+
+The common numerical open class of Lemma~\ref{row:specialization} includes the choices of rows with up to two
+old groups or one phase block rewritten and their complements.
+Impose every full \(p\)-minor before the choice of the integer coefficients.
+After imposing integer scales, avoid all the remaining hyperplanes where a Fourier coefficient system is
+singular in the open shift box.
+
+\emph{Step 2.
+Impose the inertia and rank tests.}
+Apply Lemma~\ref{lem:ordinary-inertia} to the additional independent scalar indices, allowing all the stated
+omissions.
+Release its provisional
+pair-sum identities.
+All subsequent choices of independent scalar functions
+take place in the resulting uniform open neighborhood.
+
+\emph{Original lists and fixed cutoffs.}
+For each group \(g\) of Lemma~\ref{lem:plane-stock} let
+\(\mathcal U_g\) consist of all its optional differentials \(\beta_i\)
+and its point differentials \(e_{gh}\), \(1\le h\le b_o\).
+Require a kernel of dimension at most one on the union of every
+two such lists.
+Impose the same condition on each original
+phase block, on the full \(p\)-column array \(d\Psi^t\), on the two
+auxiliary phase blocks together, and on either
+auxiliary phase block joined to any \(\mathcal U_g\) or to any
+elementary list of at most \(2(\Delta+1)\) used in its complement.
+The joint differentials are freely variable.
+After fixing the specified
+phase block, vary the coordinates of the other phase block on the short list and the old
+label differentials on the unused basic coordinates.
+The point and
+independent differentials vary separately.
+Repeated point indices in a
+union are used once.
+A union contains at most \(2b_o\) label rows
+on the unused coordinates and at most \(4b_o\le8S<L_{\rm list}\) elementary
+columns in total.
+The joint test on a phase block and a group adds at most \(2b_o\)
+columns to the specified phase block.
+These sizes are within the
+numerical minor conditions of Lemma~\ref{row:specialization}.
+Every length \(j\) is less than \(n/2\),
+so a kernel of dimension two costs \(2(n-j+2)>n\).
+
+The lists of two different groups \(g,h\) have only the
+coordinate \(e_{gh}\) in common, and no coordinate is common
+to three groups.
+If two lists are deficient, their kernel lines must
+be the same line in their union.
+Thus at most two lists can be
+deficient, and none is deficient at an auxiliary rank loss of a phase block.
+At a loss of phase block \(a\), its complementary short lists are
+injective and the other auxiliary phase block has full rank.
+The complement of all indices in \(F_a\) is then independent:
+Lemma~\ref{lem:two-outputs} excludes long relations, and
+Lemma~\ref{row:specialization} gives formal rank at most two
+to all others.
+These are the absolute tests on this unmodified
+choice of rows, including the complement of the indices assigned to one block.
+Equivalently, restricting
+their bad sets of codimension greater than \(n\) to the
+corank-one stratum of the phase block of codimension \(n-\ell+1\) leaves
+relative codimension greater than \(\ell-1\).
+A remaining
+rank-one or rank-two relation is supported on one of the
+injective short lists.
+Compactness preserves this independence
+on a neighborhood of the loss set.
+
+Denote the resulting fields by \(A^0\).
+Use a smooth
+\(\chi\) equal to one through 1, positive below 2 and flat zero
+from 2 onwards.
+For each \(\mathcal U_g\) use
+\(\rho^{\rm grp}_g=\chi(\det\operatorname{Gram}\mathcal U_g(A^0)/\tau_o)\);
+define \(\rho^{\rm blk}_a\) similarly for the two auxiliary phase blocks at
+threshold \(\tau_R\).
+By compactness take positive thresholds
+and larger transition neighborhoods on which no three old groups overlap, no
+two auxiliary phase blocks overlap, and no old group meets an auxiliary
+phase block.
+Reserve three nested open tubes for each auxiliary block \(a\), with the closure of each inner tube contained
+in the next.
+Shrink the replacement threshold so that \(\supp\rho^{\rm blk}_a\) lies in the innermost tube.
+Throughout the outermost tube the complementary rows keep the lower bound from the loss set.
+Choose a smooth availability cutoff \(0\le\vartheta_a\le1\), zero on a neighborhood of the closure of the
+innermost tube and one outside the middle tube.
+Thus \(\supp\vartheta_a\) and \(\supp\rho^{\rm blk}_a\) are separated, and the other block has availability
+one throughout this outer tube.
+All choices are made on compact coefficient data and pulled back to the charts.
+Outside its inner tube each original list has a
+uniform lower singular-value bound.
+Add a distinct \(\rho^{\rm grp}_g E_{i,gh}\)
+to every shifted potential of group \(g\), and a distinct
+\(\rho^{\rm blk}_a G_j\) to each \(j\in F_a\).
+Freeze the cutoffs and
+keep the fields close to \(A^0\).
+At a positive cutoff the
+supplementary jet is triangular with invertible diagonal
+\(\rho\,\Id\); at a flat zero the original formula applies.
+Thus every group with unchanged shifted rows has an injective
+\(\mathcal U_g\).
+On the outer auxiliary tube the complementary
+rows have their common lower singular-value bound.
+Bounded row norms
+then force a positive fraction of a unit approximate relation
+onto \(F_a\), whose assigned block is the other phase block with nonzero cutoff.
+
+\emph{Step 3.
+Bound the support of a row relation.} Fix the rows chosen after the original and auxiliary potential replacements.
+Write \(\alpha_i=d\phi_i\) for its actual differentials and let \(B_{\rm sq}\) be the matrix with rows
+\(\alpha_i^2\), before adding the angular Hessian terms.
+This matrix depends only on \(x\).
+Lemma~\ref{lem:two-outputs} excludes every relation with more than \(3n\) additional independent nonzero
+coefficients, also on a complement of the indices assigned to one block.
+Lemma~\ref{lem:short-null} then gives one common kernel vector in elementary coordinates for all baseline relations.
+
+Lemma~\ref{row:flags} treats the old rows after all group replacements.
+Use one formal block for those rows and isolated indices, and one
+for each phase block used in the current formula.
+If \(u\) meets only one block,
+\(v\) must lie there too.
+A single phase block has no kernel vector on a short list: its
+short list of elementary rows is independent on its phase block and
+that phase block is injective wherever the template rows are used.
+If \(u\) meets two blocks \(b,c\), then
+\(u_bv_c^t+v_bu_c^t=0\) forces
+\(v_b=\lambda u_b\), \(v_c=-\lambda u_c\).
+A third block would force \(v=0\).
+The two-block relation space therefore has dimension at most one,
+and both blocks have rank one.
+A rank-one matrix on one phase block uses at most one
+group of auxiliary measurements in one copy, since mixed entries in the auxiliary coordinates between groups
+vanish.
+Outside that group every auxiliary diagonal and mixed entry vanishes.
+The five moment equations for a quintuple, or the two independent
+mixed entries and diagonal on an auxiliary coordinate of a triple, then kill all its
+coefficients as in Lemma~\ref{lem:formal-rows}.
+Each matrix on a phase block thus uses at most five indices.
+A rank-one old block
+is a scalar multiple of a square.
+Its support contains at most one label and one point,
+since both diagonal blocks have vanishing off-diagonal entries.
+It uses at most one shifted and one point
+square.
+With two blocks there are at most ten measured coefficients,
+and with one old block there are at most six by
+Lemma~\ref{row:flags}.
+In particular every loss relation is supported
+on at most \(d=10\) measured indices.
+The closed two-relation exclusion
+in Lemma~\ref{row:layout} gives a uniform lower bound for the
+second smallest eigenvalue of the baseline Gram.
+
+\emph{Step 4.
+Patch the local choices of indices.} Where the unperturbed row matrix loses rank, use the spectral projector
+\(P=ww^t\) of \(B_{\rm sq}B_{\rm sq}^t\) for its smallest eigenvalue.
+The second eigenvalue has a uniform positive lower bound, so this projector is smooth on a fixed neighborhood
+of the loss set.
+At a loss, a local unit representative \(w\) spans \(\ker B_{\rm sq}^t\).
+Use this projector for the spatial cutoffs below.
+
+Use the availability cutoffs \(\vartheta_a\) from Step 2.
+Give index \(i\) weight \(\gamma_i=\vartheta_{a(i)}P_{ii}\), multiplying by a cutoff on old point indices that
+is zero below \(c_0>1/3\) and one from \(c_1<1/2\), \(c_0<c_1\).
+Only two point weights can be positive.
+At a loss either the sum of the weights assigned to the other block has a positive lower bound, a nonpoint
+coefficient is present, or the relation consists of at most two point diagonals.
+Thus one weight is positive.
+Impose the closed exclusion \(\lambda_{\min}(B_{\rm sq}B_{\rm sq}^t)=0,\ \sum_i\gamma_i=0\) via the finite family of perturbations.
+Obtain \(\sum\gamma_i\ge c>0\) on a neighborhood where the first eigenvalue is separated from the second.
+
+Truncate at \(4{b_{\rm cut}},8{b_{\rm cut}}\), \({b_{\rm cut}}=c/(64q)\), to get
+\(\widehat\gamma_i=\gamma_i\psi(\gamma_i)\) with sum at least \(3c/8\).
+For each group of auxiliary measurements impose the closed exclusion of simultaneous loss,
+\(\vartheta_a\ge2{b_{\rm cut}}\), and \(P\)-masses at least \(2{b_{\rm cut}}\) in both copies.
+Its generic impossibility is the auxiliary rank-one calculation above.
+
+Set \(\lambda_i=\widehat\gamma_i/\sum_j \widehat\gamma_j\).
+On the compact closure of the loss data at most \(d\) entries are positive.
+Apply Lemma~\ref{lem:index-cutoffs}.
+For an index set \(A\) (called \(H\) there), denote the corresponding closed set by \(\mathcal K_A\).
+Write \(\operatorname{col}(A)=|A|\) for the color and select \(i_A\in A\).
+On \(\mathcal K_A\) both \(\vartheta_{a(i_A)}\) and \(P_{i_Ai_A}\) exceed \(3{b_{\rm cut}}\) by truncation.
+The relative interiors of the sets cover the loss data.
+
+For an auxiliary template group \(G\) of block \(a\) (one specified quintuple or one specified triple), mark
+the cores that use it for cancellation.
+For a quintuple these are the cores of its color assigned to \(a\); for a triple it suffices to mark all cores
+assigned to \(a\).
+In copy \(j=1,2\), mark separately the cores selecting an index of \(G,j\) for an added wave.
+No common point of the loss data belongs to a cancellation core and both copy marks.
+At such a point \(\vartheta_a>3{b_{\rm cut}}\) and both copies would have \(P\)-mass greater than \(3{b_{\rm
+cut}}\), contrary to the two-copy exclusion above.
+Cores of the same color are disjoint by Lemma~\ref{lem:index-cutoffs}.
+The cancellation cores lie in the available block, away from \(\supp\rho^{\rm blk}_a\) by Step~2.
+
+Apply Lemma~\ref{lem:patch-copies} inside the prescribed open sets \(\{\vartheta_{a(i_A)}>2{b_{\rm cut}}\}\).
+It supplies \(O_A,O'_A,\zeta_A,\chi_A\), the supports \(D_G,F_{G,j}\) and the two copy weights.
+Use \(z_i=\sum_{i_A=i}\zeta_A\) for the wave amplitude.
+Use the same weight \(\omega^{\rm copy}_{G,j}\) on every row of copy \(j\) of \(G\).
+Only \(\chi_A\) enters the coupling in Section~\ref{sec:initial-immersion}.
+
+
+For each auxiliary row \(i\) in \(G,j\) choose a smooth \(0\le\tau_i\le1\) equal to one near \(\supp z_i\) and
+zero near \(\supp\omega^{\rm copy}_{G,j}\).
+These closed sets are separated since \(\supp z_i\subset F_{G,j}\).
+Every auxiliary row belongs to just one template group and copy.
+For ordinary rows take \(\tau_i=1\) near \(\supp z_i\), supported in the chosen small enlargement; the
+optional-label cutoffs below suppress the rows affected by this choice.
+Set \(\sigma_i=[\tau_i+(1-\tau_i)/C]^{-1}\) and \(A_{C,i}=1/\sigma_i\).
+Each contributing wave axis has strength one throughout its support, and every row of a contributing
+cancellation copy has strength \(C\) throughout the support of its weight.
+
+For an optional line label \(i\), collect every transition in a point or a shifted row used by that label that
+changes its strength or rewrites its measuring potential.
+For each such transition choose a smooth factor in \([0,1]\), zero on a neighborhood of the entire closed
+transition support and one outside its larger neighborhood.
+Define \(m_i\) as their product, with the empty product equal to one.
+Use the nested enlargements above for all these neighborhoods: the compact data class and the finite list of
+forbidden intersections allow one common positive enlargement radius.
+Each product has bounded jets at every fixed order.
+Wherever it is nonzero, all participating potentials and strengths have their prescribed values on a
+neighborhood, as required to cancel the nonconstant Fourier coefficients.
+
+To bound the number of cutoff functions different from one, count the enlarged neighborhoods.
+At most two point-potential indices selected for perturbation affect at most \(\Delta_o\) lines each.
+A selected index other than a point potential affects at most one line in each of at most \(d\) active colors.
+The two old group neighborhoods suppress at most \(2b_o\le4S\) further labels.
+Thus at most \(D_0=2\Delta_o+d+4S\le13S\) labels are affected, also on the transition neighborhoods.
+Every \(k_1\)-list preserves at least \(k_1-D_0\ge k_0\) fully active labels, with \(k_0,k_1\) as in
+Section~\ref{sec:dimension}.
+The other weighted Gram summands are positive semidefinite and preserve the lower bound provided by those labels.
+
+\emph{Step 5.
+Verify independence after the perturbation.} Use the selectors \(\zeta_A\) of Step 4.
+At most \(d\) selectors, hence at most \(d\) indices with \(z_i\ne0\), occur on the compact data closure.
+On the loss data, \(\max_i z_i|w_i|\ge\eta>0\).
+Freeze the cutoffs and reserve a small genuine scalar perturbation.
+This bound persists at every new loss: otherwise compactness and the second eigenvalue gap give a common
+old/new limit violating it.
+
+Choose the constant columns
+\[
+ \mathbf v_i=\left(1,\frac{i}{q+1},\ldots,
+               \left(\frac{i}{q+1}\right)^{m-1}\right)^t,\qquad
+ \sigma_V
+   =\min_{0<|\mathcal I|\le d}\sigma_{\min}[\mathbf v_i]_{i\in\mathcal I}>0.
+\]
+Here \(\mathcal I\subset\{1,\ldots,q\}\); the first \(|\mathcal I|\) rows form a Vandermonde matrix.
+These columns and their singular-value bound are fixed before the scalar perturbation.
+For every \(r\ge1\), \(D_x^r \mathbf v_i=0\), so derivatives of \(z_i(C_{\rm mix}\mathbf v_i)_l\) are bounded
+by \(\|C_{\rm mix}\|\sqrt m\,\|D_x^r z_i\|\).
+Take an \((m+12)\times m\) matrix \(C_{\rm mix}\) with all \(m\)-row minors nonzero.
+In group \(l\), let \(S_{al}\) be the spatial angular Hessian of \(\cos u_l+\cos v_l+\cos(u_l+v_l)\); its
+formal block is nonzero by its mixed entry and then its diagonals.
+Set
+\[
+ \Gamma_i=(d\phi_i)^2+\delta_0z_i
+            \sum_l(C_{\rm mix}\mathbf v_i)_lS_{a(i)l}(\theta),\qquad \delta_0>0.
+\]
+For a relation \(t\), put
+\(v_a=\delta_0\sum_{a(i)=a}t_i z_i\mathbf v_i\), \(a=1,2\).
+With the cutoffs, \(z_i\) and coefficient columns now fixed, Lemma~\ref{lem:two-outputs} excludes relations
+among the scalar measurements with large support at every angle in a further small scalar perturbation.
+On shorter supports, Lemma~\ref{row:specialization} at \(t=0\) excludes formal rank at least three in
+codimension greater than \(n\).
+The formal witness already includes arbitrary blocks on the shared coordinates, so all angles are covered by
+the same spatial exclusion.
+Both arguments use the original differentials or supplementary differentials with positive cutoff and the
+original formulas at flat zeros.
+
+In formal rank at most two, a nonzero aggregate produces at least thirteen nonzero blocks on the shared coordinates.
+Two spanning auxiliary-to-shared rows touch at most four groups.
+In the others a quintuple leaves a shared contribution only with a nonzero auxiliary principal block, by its
+five moments; at most two such disjoint blocks are possible.
+A triple with zero mixed entry contributes no shared term.
+At least seven disjoint nonzero blocks on the shared coordinates remain, a contradiction.
+Thus \(v_1=v_2=0\), and a nonzero relation satisfies \(B_{\rm sq}^t t=0\), so \(t=\gamma w\), \(\gamma\ne0\).
+Consequently
+\[
+ L_a=\sum_{a(i)=a}w_i z_i \mathbf v_i=0,\qquad a=1,2.
+\]
+Each sum has at most \(d\) nonzero columns.
+Their singular-value bounds and coverage give
+\[
+ \max_a\|L_a\|\ge
+       \sigma_V\max_i|w_i|z_i
+       \ge\sigma_V\eta>0,
+\]
+a contradiction independent of the local sign of \(w\).
+The reciprocal of this lower bound enters the first-step estimates together with the uniform lower
+singular-value bound for the row matrix obtained below.
+
+The first two branches therefore have null sets of bad scalar perturbations on every limit input, and the last
+branch is impossible.
+Full loss of row rank of \(\Gamma_0\) has compact witnesses \(|t|=1\) and \(\theta\in\TT^p\), and is closed.
+Lemma~\ref{row:layout}, with the reserved scalar perturbations and the coefficient columns fixed, gives a
+uniform lower singular-value bound for the row matrix at every parameter point.
+
+\emph{Step 6.
+Verify the three assertions on the kernel.} Lemmas~\ref{lem:row-deletion}, \ref{lem:complex-rank}
+and~\ref{row:independent-squares} prove the unit-sphere and Grassmannian exclusions for the original rows
+after every \(m\) omissions.
+These closed tests may be imposed before the final choice of coefficient columns and preserved by small perturbations.
+The baseline in each test already includes every potential replacement of its chosen rows.
+Passing from that baseline to the final rows adds angular Hessian terms only on indices with \(z_i\ne0\).
+There is at most one active selector per color and there are at most \(d<m\) colors.
+Deleting those indices leaves the measured squares of the same chosen baseline.
+In any \(k\)-list there remain at least \(\lceil123n/40\rceil\) unchanged optional evaluations of the
+quadratic forms with cutoff one.
+
+On the kernel of \(\Gamma_0\) the unchanged baseline squares vanish, so the raw Gram is exactly the sum of
+those evaluations of the quadratic forms there.
+The inertia estimate applies to the released independent scalar indices.
+Restriction of rows of \(\Gamma_0\) to a codimension-\(t\) plane has rank at least \(q+1-J_{\rm ker}\).
+The dimension of its stress kernel on that plane is at most \(s_{n-t}-q-1+J_{\rm ker}\), giving
+\eqref{eq:fixed-parameter-ranks}.
+All lower bounds concern closed failures.
+For instance a row error \(\eta\) and old lower singular-value bound \(\kappa\) move a unit vector of the new
+kernel a distance at most \(\eta/\kappa\) from the old subspace, by the old right inverse.
+This and continuity on compact witnesses give one positive aperture for all subsequent table perturbations.
+\end{proof}
+
+\section{Residual measurements and signed real characteristics}\label{sec:residual-pencils}
+\subsection{Surjectivity of the residual measurements}\label{sec:energy}
+Use the kernel \(W_{x,\theta}=\ker\Gamma_0(x,\theta)\) of
+Proposition~\ref{row:scalar-kernel}, and put
+\(Z=M\times\TT^p,\ e=n,\ w=2n,\ L=4n\).
+The bundle \(E\) is pulled back from \(M\).
+All norms use the fixed metrics.
+If \(T=T_{\rm bg}\),
+its polar \(J=T(T^*T)^{-1/2}\) identifies \(V\) with symmetric
+matrices supported on \(\im J\).
+In this ambient space put
+\(B=\Gamma_0P_V\) and
+\(P_W=P_V-B^*(BB^*)^{-1}B\).
+These projectors have bounded derivatives at every order.
+
+\begin{lemma}[Selection over the slow variables]\label{lem:uniform-section}
+Let \(b:Y'\to K\) be uniformly continuous into a compact metric
+space, where the \(D\)-manifold \(Y'\) admits the nested covers by coordinate balls of
+Proposition~\ref{prop:normalize} at arbitrarily small radii.
+Suppose \(\mathcal O\subset K\times H\) is open in the product with
+a Banach space and every fiber is nonempty and \((D-1)\)-connected.
+There is a uniformly continuous \(s:Y'\to H\) whose graph
+\((b,s)(Y')\) has compact closure in \(\mathcal O\).
+\end{lemma}
+\begin{proof}
+Give the product the maximum distance.
+For a map \(f\) on a compact
+set write \(m(k,f)\) for the minimum distance of \(\{k\}\times\im f\)
+from the complement, truncated at one.
+It is 1-Lipschitz in \(k\).
+Compactness gives a finite list of vertex values and
+\(\delta_0>0\) such that each fiber admits one with margin
+\(\delta_0\).
+Inductively take all compatible boundaries \(f\) of
+the standard \(j\)-simplex built from the previous finite lists
+using its ordered faces.
+At each \(k\) in the compact set
+\(m(k,f)\ge\delta_{j-1}/2\), fiber connectivity extends \(f\)
+over the simplex.
+Each extension stays in the fiber with positive
+margin throughout a neighborhood of \(k\).
+Finite subcovers give
+a new finite list and common margin \(\delta_j>0\), through \(j=D\).
+
+Take balls where the oscillation of \(b\) is less than
+\(\min_j\delta_j/2\), with a smooth partition and finitely many
+colors disjoint within each color.
+Multiply each color's weights
+by one smooth function in \((1/2,2)\).
+Lemma~\ref{row:layout}
+ensures that the largest color total exceeds the \((D+2)\)nd by a
+uniform positive amount, counting missing totals as zero.
+Indeed
+\(D+2\) equal maxima are positive, since the sum is at least \(1/2\);
+independent multiplier values vary their \(D+1\) differences
+submersively.
+Subtract the \((D+2)\)nd total from each ball
+weight, take positive parts and normalize by their sum.
+These
+uniformly Lipschitz weights form a subordinate partition with at
+most \(D+1\) nonzero terms.
+
+Its weight vector \(w(y)\) lies in the \(D\)-skeleton of the
+nerve.
+Order its vertices, and choose in each simplex's common
+ball intersection a point of the source.
+For a face and a containing
+simplex the two choices lie in one ball.
+Assign a map from the
+finite lists in order of dimension, using these points to evaluate
+\(b\).
+The boundary margin at each step is at least
+\(\delta_{j-1}/2\), so the maps agree on faces.
+Evaluate them at
+\(w(y)\) to obtain \(s(y)\).
+Each used ball contains \(y\) and the
+chosen simplex point, so the graph has positive margin.
+Its values
+lie in a finite union of compact images.
+
+For nearby points the weight vectors \(w,w'\) are uniformly close
+in \(\ell^1\), by the common Lipschitz bound and multiplicity.
+Their coordinatewise minimum normalized to sum one belongs to
+their common face and lies within \(2\|w-w'\|_1\) of both.
+The assigned maps agree there and the finite lists have one
+modulus of continuity, proving the assertion.
+\end{proof}
+
+The metrics on \(M\) and \(Z\) admit these covers by
+Proposition~\ref{prop:normalize}.
+
+\begin{proposition}[A surjective family of residual measurements]\label{prop:fixed-energy-section}
+There are \(\cb\) matrices
+\(\mathcal A_j:M\to\operatorname{Hom}(\RR^4,E)\) such that, for
+\(t_j=m_j\beta_j^2|_W\), the compression
+\begin{equation}\label{eq:energy-epimorphism}
+ C_{\mathcal A}=\sum_j\mathcal A_jr(b_j\cdot\theta)\otimes t_j:
+ W\longrightarrow E,\qquad
+ r(t)=-\sqrt2(\cos t,\sin t,2\cos2t,2\sin2t)^t
+\end{equation}
+is onto with a uniform right inverse throughout \(Z\).
+\end{proposition}
+\begin{proof}
+At a fixed \(x\), let
+\(\mathcal P=\bigoplus_j\operatorname{Hom}(\RR^4,E_x)\).
+For a finite space \(U\) of unreduced ambient Fourier coefficients,
+compare the good sets of \(C_{\mathcal A}\) and
+\(C_{\mathcal A}+u|_W\) in \(\mathcal P\) and
+\(\mathcal P\oplus U\).
+Auxiliary coefficients act by output
+projection to \(E\) and restriction to \(W\).
+Lemma~\ref{lem:energy-connectivity}
+gives an \(n\)-connected homotopy fiber.
+
+Put \(F_1=B^*\), let \(F_0\) be its value at angle zero, and set
+\[
+ F_t=(1-t)F_0+tF_1+t(1-t)A(x).
+\]
+For \(0<t<1\), projected constant variations of \(A\) span
+\(\operatorname{Hom}(\RR^q,V)\).
+Rank loss costs \(w+1>\dim Z+1\),
+and the endpoint row lower bounds give common injective collars for bounded
+\(A\).
+With \((\theta,t)\) as compact parameters, Lemma~\ref{row:layout}
+gives a smooth bounded choice of \(A(x)\) and a uniform rank lower bound.
+The projections \(P_t=P_V-F_tG_t^{-1}F_t^*\), \(G_t=F_t^*F_t\),
+have bounded derivatives.
+Choose \(N_{\rm hom}\) with
+\(\sup\|\partial_tP_t\|/N_{\rm hom}<1/2\).
+For \(s^{\rm hom}_j=j/N_{\rm hom}\),
+\[
+ R_j=(\det G_{s^{\rm hom}_j})P_{s^{\rm hom}_j}
+  =(\det G_{s^{\rm hom}_j})P_V-F_{s^{\rm hom}_j}\operatorname{adj}(G_{s^{\rm hom}_j})F_{s^{\rm hom}_j}^*
+\]
+is a finite Fourier polynomial in \(\theta\).
+On \(\im P_{s^{\rm hom}_{j+1}}\)
+the projection \(P_{s^{\rm hom}_j}\) has least singular value at least \(1/2\).
+Thus \(R_0\cdots R_{N_{\rm hom}-1}\) maps \(W=\im P_1\) isomorphically
+onto \(W_{00}=\im P_0\) with a uniform lower bound.
+On \(M\), rank loss for \(W_{00}\to E\) costs \(w-e+1=n+1>n\).
+Projected constant variations and Lemma~\ref{row:layout} give a
+smooth epimorphism with a lower bound.
+Composing it with this product gives
+the endpoint \((0,u^e)\), whose coefficients have bounded derivatives
+at each order.
+Choose \(U\) to contain its full ambient Fourier table
+without quotienting by the varying evaluation kernels.
+
+The projectors, evaluations of the quadratic forms and endpoint include their whole angular
+functions in the compact input.
+Higher uniform angular and slow
+derivatives give compact closure and uniform continuity.
+Let \(\Pi_x\) project \(\RR^{2n}\) onto \(E_x\).
+In a fixed ambient Banach space of continuous paths, set
+\[
+ \mathcal A_j(t)=\Pi_xh_j(t),\qquad
+ u(t)=tu^e+h_U(t),\qquad
+ h_j(1)=0,\quad h_U(0)=h_U(1)=0 .
+\]
+Require surjectivity at every time and angle.
+This is open by
+compactness of \([0,1]\times\TT^p\).
+Its physical paths form the
+homotopy fiber just described.
+The extra components of \(h_j\)
+in \(\ker\Pi_x\) contract linearly without changing those paths.
+Apply Lemma~\ref{lem:uniform-section} with \(D=n\).
+At \(t=0\), smooth the resulting field and project to \(E\);
+uniform closeness preserves the onto lower bound.
+Fixed-radius
+smoothing gives bounded derivatives at every order.
+\end{proof}
+
+With \(\mathcal A_j=(a_1,a_2,a_3,a_4)\), its actual position
+profile is
+\[
+ H_j(t)=\sqrt2(a_1\cos t+a_2\sin t+
+                      \tfrac12a_3\cos2t+\tfrac12a_4\sin2t).
+\]
+Write \(G_j(t)=\mathcal A_jr(t)\) for its acceleration and
+\(\theta_j=b_j\cdot\theta\).
+Its mean-square
+velocity is \(q_j(x):=\|\mathcal A_j(x)\|_F^2\).
+Cutoff functions multiply outside the profile.
+Since \(|r|^2=10,\ |r'|^2=34,\ \langle r,r'\rangle=0\),
+the variation
+\begin{equation}\label{eq:free-coefficient-jets}
+ \delta\mathcal A_j=z\,r^t/10+z'(r')^t/34
+\end{equation}
+has arbitrary value \(z\) and angular derivative \(z'\).
+For \(P_\theta=\sum_jt_j^*t_j\), take
+\(z_j=DP_\theta^{-1}t_j^*\) to realize any
+\(D:W\to E\).
+This does not divide by a cutoff.
+Put \(R_{\mathcal A}=\sum_jm_jG_j(\theta_j)\otimes\beta_j^2\)
+on \(V\).
+The full leading map
+\(\mathcal B=(\Gamma_0,R_{\mathcal A})\) is onto:
+first lift the target of \(\Gamma_0\) by \(\Gamma_0^\dagger\), then the
+remaining residual target by \(C_{\mathcal A}^\dagger\) into \(W\).
+Its kernel \(K\) has dimension \(n\).
+
+\subsection{Real characteristic directions with prescribed sign}\label{sec:characteristic-directions}
+For \(\xi,\upsilon\in X\) set \(\mathsf{M}(\xi)\upsilon(Q)=Q(\xi,\upsilon)\) on \(K\), \(p(\xi)=\det \mathsf{M}(\xi)\) in
+orthonormal frames.
+A simple normal direction of a high-frequency perturbation has to solve the projected symmetric-gradient equation.
+It is useful to work at a real \(\xi\) where \(\mathsf{M}(\xi)\) has corank two and the four Schur entries
+have independent angular differentials.
+These are precisely the points where the pencil is transverse in angular coordinates to the corank-two stratum.
+For a left stress \(Q\) and \(\upsilon\in\ker \mathsf{M}(\xi)_\CC\) put
+\[
+ \mathcal B^t e_{\upsilon}=\xi\odot\upsilon,\quad X_Q=Q\upsilon,\quad
+ f_Q(v)=\langle e_{\upsilon},(\mathcal D_v\mathcal B)Q\rangle .
+\]
+Here \(\mathcal D_v=\sum_\alpha d\Psi_\alpha(v)\partial_{\theta_\alpha}\) is the leading terminal derivative.
+It differentiates the angular terms in the scalar rows from both phase blocks and the residual profiles.
+The map from normal coefficients to physical velocities tends to \(A_\infty=\operatorname{diag}(\tau_i,I_E)\),
+with zero entries on regions where the row strength is \(C\).
+
+\begin{lemma}[Parameter selection for varying background fields]\label{lem:parameter-selection}
+Suppose on a finite-dimensional semialgebraic family of backgrounds the bad subsets of a Grassmann fiber have
+complex codimension at least \(c_*\) at every admissible background.
+For real fibers defined by the real equations the bad subsets have real dimension at most \(D-c_*\), \(D\) the
+real fiber dimension.
+For a smooth background field and a genuine parameter variation onto that fiber at every parameter point, its
+bad parameters form a null set on a compact core of parameter point dimension \(<c_*\).
+\end{lemma}
+\begin{proof}
+For the original \(n\)-by-\(p\) phase matrix \(R=d\Psi^t\) the rank is \(p\) or \(p-1\).
+At rank \(j\), choose a nonzero \(j\)-minor \(R_{I,J}\).
+The matrix \(R_{:,J}(R_{I,J})^{-1}\) uniquely represents its image in the corresponding Grassmann chart.
+Clearing the nonzero determinant gives a semialgebraic relation on the original matrix entries.
+The finitely many charts thus charge no freely moving phase plane and require no smooth projector at the
+change of rank.
+
+For the kernel of \(\Gamma_0\) the full row rank gives its usual smooth projector.
+Work in finite real pivot charts, stratifying the semialgebraic set of bad pairs and its projection so their
+restrictions have constant rank.
+The bound for the real locus follows on nonsingular real components by complexification of tangent spaces,
+then by induction on dimension on singular loci and intersections of conjugate components.
+
+Each projection stratum has locally a smooth parametrization \((d,\psi(d,v))\) with at most \(D-c_*\) fiber variables.
+Extend the coefficients off the embedded base stratum via a local retraction.
+Substitution of the actual background \(d=d(y)\) then gives a smooth containing image on an open set of source
+coordinates, even if \(d^{-1}(\text{stratum})\) is singular.
+Straighten the genuine parameter submersion by a minor.
+The bad parameters are covered by countably many images of dimension at most \(\dim(\mathrm{parameters})+\dim
+y-c_*\), hence are null.
+This also applies across a one-rank change of \(d\Psi\), since the calculation uses its original matrix of
+fixed width.
+\end{proof}
+
+\begin{proposition}[Transverse corank-two directions with both signs]\label{prop:signed-characteristics}
+The coefficient field of Proposition~\ref{prop:fixed-energy-section} can be perturbed by supported slow
+additive changes, with \(\Gamma_0,W,E\) fixed, to have the following property.
+At every parameter point and for each unit stress and prescribed sign, the actual pencil admits a chart of
+transverse corank-two directions with that strict sign of \(Q(\xi,\xi)\).
+It has a simple nonreal polarization \(b\), a complex symmetric \(H\) with \(HX_j=f_j,\ \Im H>0\), and a
+physical normal speed bounded away from zero.
+The positive and negative curl eigenvalues have bounded magnitudes away from zero.
+Their magnitude ratio has a nonzero angular derivative and brackets a fixed positive quadratic irrational on a
+smaller box.
+On a box of that level the angular derivatives through order four detect every unit ambient quadratic form
+with a uniform positive lower bound.
+Each chart of a refinement with uniformly extended charts has a finite family of choices covering both signs
+for every unit stress at its parameter point.
+The number of entries and the angular derivative orders have common upper bounds.
+The sign, pivot, Gaussian, speed, bracket and derivative margins have common positive lower bounds.
+The quadratic irrational is fixed within each choice of parameters.
+\end{proposition}
+\begin{proof}
+On a closed chart core \(D\), Proposition~\ref{prop:pencil-exceptions}
+bounds the failures of the pencil estimates at spatial points and angles
+in \(Z_D=D\times\TT^p\).
+Its exceptional direction set belongs to
+the individual pencil.
+Lemma~\ref{lem:cubic-continued} chooses
+one supported coefficient perturbation in any prescribed small ball.
+This choice avoids those failures and gives a successful group of each sign
+for every actual unit stress.
+Proposition~\ref{prop:local-characteristics} gives the resulting charts of transverse corank-two directions,
+their frequency brackets and the angular tests on the indicated levels.
+The limiting map on normal coefficients is the identity on \(E\), so the
+evaluation on the residual component bounds the physical speed below.
+The positive
+Gaussian mass on an inner center ball, its squared speed, and the
+positive metric factor at the evaluation point multiply \(\xi^2\) in the leading
+mean.
+The signed stress therefore has the asserted strict evaluation.
+
+At a base parameter point cover its stress sphere for each sign by finitely
+many inner stress neighborhoods.
+Identify nearby spheres by the
+projection polar and intersect their base neighborhoods.
+This family of choices
+works over the intersection.
+Finitely many smaller base patches
+cover \(Z_D\) with collars.
+The sign, Gaussian, speed, pivot,
+ratio bracket and angular derivative bounds are strict inequalities
+on their compact boxes.
+
+Apply the compact input and finite color argument of
+Lemma~\ref{row:layout} to these families of characteristic neighborhoods.
+In the normalized
+buffer closures include the original matrices of phase differentials, cutoff functions
+and projections with their full angular dependence.
+The uniform
+rank, inertia, spanning and surjectivity bounds of Propositions~\ref{row:scalar-kernel}
+and~\ref{prop:fixed-energy-section} persist on these closures.
+For each limit field the preceding construction chooses one
+supported parameter from Lemma~\ref{lem:sphere-jets} in any prescribed
+small ball.
+The same parameter and boxes work for nearby input
+jets by the smooth pivot and root dependence in
+Lemma~\ref{lem:broad-detection}.
+The finite subcover
+therefore bounds sizes of the finite families and gives finitely many ratios and
+positive common margins, including the collars.
+At later colors
+use the uniform transition bounds to preserve the earlier transversality conditions at corank two.
+The finitely many smooth perturbations at each color keep
+every derivative bounded for the next compact closure.
+
+The smaller base neighborhoods have a common Lebesgue radius \(\delta>0\) in normalized parameter point
+coordinates, by their collars and the finite prototype covers.
+When constructing the initial immersion the actual parameter point is a function of the spatial coordinate.
+In rescaled coordinates the differentials of the terminal angles are the bounded differentials of \(\Psi\),
+and those of each earlier angular argument carry a factor \(s/r_i\le1\).
+The slow gauge has uniform first bounds.
+Thus the parameter point graph has a common Lipschitz bound \(L\) on the enlarged rescaled charts.
+A refinement to diameter less than \(\delta/(2+2L)\), with its neighborhoods inside the original buffers, lets
+each spatial chart use one of these finite families throughout its larger neighborhood.
+The construction at subsequent colors protects the neighborhoods of transverse corank-two directions just listed.
+The exceptional sets at high corank served only to open these characteristic neighborhoods on a single core.
+\end{proof}
+
+\section{Realizing the reference at the initial error threshold}\label{sec:initial-immersion}
+\subsection{Coupling the five potentials}
+Let \(\Phi^0\) be the vector of uncoupled measuring potentials, including the replacements of
+Section~\ref{sec:actual}.
+The phase map \(\Psi\) remains fixed.
+For each color \(\nu\) define the linear expression
+\[
+    \mathcal C_\nu(\Phi)=\sum_{\operatorname{col}(A)=\nu}\chi_A\Phi_{i_A}.
+\]
+In slot \(t=0,\ldots,4\) of each quintuple of color \(\nu\), \(L_{\rm pot}\Phi\) has entry \(t^2\mathcal
+C_\nu(\Phi)\); its other entries vanish.
+The system is linear even when a row with nonzero cutoff
+belongs to the other family of cancellation axes.
+Its solution and differential are
+\begin{equation}\label{eq:coupled-potentials}
+ \Phi^\epsilon=(I-\epsilon L_{\rm pot})^{-1}\Phi^0,\qquad
+ d\Phi^\epsilon=(I-\epsilon L_{\rm pot})^{-1}(d\Phi^0+\epsilon(dL_{\rm pot})\Phi^\epsilon).
+\end{equation}
+Supremum bounds include the scalar values.
+For \(\epsilon\|L_{\rm pot}\|<1/2\) the full change is \(O_j(\epsilon)\) in each prescribed finite table.
+Choose one \(\epsilon>0\) after the preceding strictly signed characteristic neighborhoods.
+The finite collection of inequalities at the end of Proposition~\ref{prop:signed-characteristics} has finitely
+many types of inner boxes, uniform collars and positive lower bounds.
+The \(O_j(\epsilon)\) bound above on the complete atlas of extended charts, through the finite orders of those
+tests, puts the coupled data inside their selected neighborhoods.
+Take \(\epsilon\) below the minimum of the tolerances of these finitely many types.
+The old angular characters always read \(\Psi\).
+In particular the derivative of an enlarged selector occurs in the global formula.
+On a neighborhood of \(\supp\zeta_A\), \eqref{eq:selector-plateau} gives the stronger identity
+\begin{equation}\label{eq:localized-coupling}
+  \mathcal C_{\operatorname{col}(A)}(\Phi^\epsilon)=\Phi^\epsilon_{i_A},\qquad
+  d\mathcal C_{\operatorname{col}(A)}(\Phi^\epsilon)=d\Phi^\epsilon_{i_A}.
+\end{equation}
+Every other selector of the same color is identically zero there.
+This calculation holds after solving the whole coupled system, including when \(i_A\) is itself an entry of
+another quintuple.
+
+\subsection{Fourier cancellation and the mean increment}
+\begin{lemma}[Cancellation of nonconstant Fourier modes and the mean metric increment]\label{prop:mean-increment}
+At the final wavelength each nonconstant Fourier coefficient of the leading metric tensor is a sum of a
+symmetric tangential derivative and a linear combination of the tensors \((d\phi_a)^2\) on axes of strength \(C\).
+The mean increment \(H_{\rm av}\) is fixed before choosing the horizontal map \(u\).
+\end{lemma}
+\begin{proof}
+At an active pair with nonzero mode \(k=m_1u+m_2v,\ m_1m_2\ne0\), take the triple \(e^2,(u-ce)^2,(v-c'e)^2\).
+Modulo the factor \(k\), in the basis \(e^2,u\odot e,u^2\) the determinant is \(-2m_1(m_1c+m_2c')/m_2^2\ne0\).
+The shifts were chosen after the integer rescalings off the finite
+walls \(m_1c+m_2c'=0\) for \(m_1,m_2\in\{\pm1,\pm2\}\) and the
+corresponding first-harmonic walls for pairs of shared characters.
+For two distinct
+old labels in groups \(g,h\), take \(e=e_{gh}\), including \(e_{gg}\) within one group.
+Wherever their coefficient is supported, the cutoffs \(m_j\) leave the triple in its original form and at
+strength \(C\).
+For a pair of distinct shared characters in the square of \(U_i\), the scalar coefficient is supported in
+\(\supp z_i\subset D_G\) for their triple \(G\).
+Distribute it by \(\omega^{\rm copy}_{G,j}\).
+On the support of each piece the three rows have strength \(C\), the replacement cutoff \(\rho^{\rm
+blk}_{a(i)}\) vanishes on a neighborhood, and the coupling leaves triple entries fixed.
+The same three-square calculation therefore applies to the actual potentials.
+
+It remains to cancel the term linear in the old scalar row on an axis carrying \(U_i\).
+For its character \(\gamma\) split the coefficient using \(z_i=\sum_{i_A=i}\zeta_A\).
+For each \(A\) use the quintuple \(G\) of block \(a(i)\), color \(\operatorname{col}(A)\) and character
+\(\gamma\), and multiply by \(\omega^{\rm copy}_{G,j}\) for its two copies.
+These pieces sum to the original coefficient.
+On \(\supp(\zeta_A\omega^{\rm copy}_{G,j})\), the five rows have their unreplaced templates and all five have
+strength \(C\).
+Moreover \eqref{eq:localized-coupling} holds on a neighborhood of that support.
+Write \(\alpha_i^\epsilon=d\Phi^\epsilon_i\), let \(u_B,u_D\) be the differentials of the two generating
+potentials of this copy, and put \(\beta_\gamma=d(\gamma\cdot\Psi)\) for the differential of the specified character.
+The following table gives the five actual differentials on this neighborhood.
+\begin{center}\small
+\begin{tabular}{@{}clcc@{}}\toprule
+Slot \(t\)& Differential \(D_t\)& \(24c_t^{(4)}\)& Strength\\ \midrule
+0 & \(u_B\) & \(1\) & \(C\)\\
+1 & \(u_B+u_D+\epsilon\alpha_i^\epsilon+\beta_\gamma\) & \(-4\) & \(C\)\\
+2 & \(u_B+2u_D+4\epsilon\alpha_i^\epsilon+8\beta_\gamma\) & \(6\) & \(C\)\\
+3 & \(u_B+3u_D+9\epsilon\alpha_i^\epsilon+27\beta_\gamma\) & \(-4\) & \(C\)\\
+4 & \(u_B+4u_D+16\epsilon\alpha_i^\epsilon+64\beta_\gamma\) & \(1\) & \(C\)\\ \bottomrule
+\end{tabular}\end{center}
+Put \(c_t^{(4)}=(-1)^t\binom4t/24\) and \(\mathcal M^{(4)}_j=\sum_{t=0}^4c_t^{(4)} t^j\).
+Since \(\mathcal M^{(4)}_0=\cdots=\mathcal M^{(4)}_3=0,\ \mathcal M^{(4)}_4=1\), the square of each
+differential in the second column gives, after summation,
+\[
+  \sum_{t=0}^4c_t^{(4)} D_t^2
+   =\epsilon^2(\alpha_i^\epsilon)^2+\beta_\gamma\odot(2u_D+2\epsilon\mathcal
+M^{(4)}_5\alpha_i^\epsilon+\mathcal M^{(4)}_6\beta_\gamma).
+\]
+Multiply by the coefficient of the piece divided by \(\epsilon^2\).
+The first term is the desired scalar square and the remaining term has a character factor.
+All partitions of this coefficient use only the slow variable.
+For a nonzero formal Fourier mode, a tensor \(k\odot c\) is a symmetrized angular derivative; the identity
+remains valid after substituting the spatial differentials, including where \(k\) evaluates to zero.
+Sum the coefficients on each actual coordinate before dividing by its strength.
+
+Put \(m_*=\lceil\log_2(q+1)\rceil+1\).
+Begin with the \(q\) measuring axes and the line in \(E=\RR\oplus E_0\) as the last axis.
+At preliminary stage \(j\), pair
+the first half of the unused coordinate indices with the last half in
+order, leaving the middle index unpaired when their number is odd.
+Write \(I_j\) for the first members and \(\nu(i)=j\) for \(i\in I_j\).
+The last \(\lceil(q+1)/2^j\rceil\) indices remain free.
+After stage \(m_*-1\) the final free axis and the untouched \(E_0\) form the residual bundle of the terminal profile.
+For stage ratios \(0<\kappa_j<1\), set \(\mu_j=\prod_{l\le j}\kappa_l\), \(r_j=r_0\mu_j\),
+\(\Lambda_{\rm sh}=1/r_0\), \(s=r_{m_*}\), and \(\mu=\mu_{m_*}\).
+Write \(\sigma_i\) for
+the strength of row \(i\), and \(\beta_{ilb}\) for the three shared covectors of a
+group.
+With \(a_{il}=(C_{\rm mix}\mathbf v_i)_l\), the mean metric increment is
+\[
+\begin{aligned}
+ H_{\rm av}={}&\sum_{i=1}^q\mu_{\nu(i)}^2\sigma_i^2(d\phi_i)^2
+    +\mu^2\sum_j m_j^2q_j(x)\beta_j^2\\
+   &+\tfrac12\mu^2\delta_0^2\sum_i z_i^2\sum_l a_{il}^2
+                        \sum_{b=1}^3\beta_{ilb}^2 .
+\end{aligned}
+\]
+Distinct residual harmonic labels have no equal or opposite frequencies at harmonics one or two.
+Distinct characters on a single coordinate axis carrying a sum of cosines are distinct up to sign by their
+coordinate supports.
+Other axes are orthogonal.
+The same-coordinate amplitudes are added before squaring.
+Every coefficient of this bounded smooth tensor is fixed independently of \(u,r_0\).
+In this formula \(q_j(x)=\|\mathcal A_j(x)\|_F^2\) is
+computed from the field after its last perturbation in
+Proposition~\ref{prop:signed-characteristics}.
+Fix that field and all its
+cutoff functions.
+The same \(\mathcal A_j\) enters the profile below.
+At each point of the source the single isometry \(\mathcal N_{\rm init}\)
+preserves the pairings in the full sum.
+Its derivatives enter the
+estimates at the slow spatial scale.
+
+Write the coefficient of the last normal displacement in the single terminal frame \(\mathbb R^q\oplus E\)
+transported by the rotations at the preliminary stages and the common projection polar.
+Evaluate the profile at \(\theta=\Psi(x)/s\), and at fixed \(x\) put \(\mathcal D=\sum_\alpha
+d\Psi_\alpha\,\partial_{\theta_\alpha}\).
+Define the zero-mean periodic vector
+\[
+ v(t)=\sqrt2\,(\cos t,\sin t,\tfrac12\cos 2t,\tfrac12\sin 2t)^t .
+\]
+For the group assigned to coordinate \(i\), let \(\omega_{il1},\omega_{il2},\omega_{il3}\) denote the
+characters \(u_l,v_l,u_l+v_l\), respectively, of its assigned phase block, with differentials on the source
+\(\beta_{ilb}\).
+In the transported frame set
+\begin{equation}\label{eq:terminal-profile}
+ \begin{aligned}
+ U_i(x,\theta)&=\delta_0 z_i\sum_l a_{il}\sum_{b=1}^3\cos\omega_{ilb}(\theta),
+       &&1\le i\le q,\\
+ U_E(x,\theta)&=\sum_j m_j\mathcal A_j(x)v(b_j\cdot\theta),
+       & U&=(U_1,\ldots,U_q,U_E).
+ \end{aligned}
+\end{equation}
+Here \(z_i\) is the total cutoff for the added wave for coordinate \(i\), so all contributions on that axis
+are added before taking its square.
+The angular Hessian of \(U_i\) is exactly the second term in the row \(\Gamma_i\) of Section~\ref{sec:actual}.
+Also \(v''=r\) in \eqref{eq:energy-epimorphism}; hence \(\mathcal D^2 U_E=\sum_jm_j \mathcal A_j
+r(b_j\cdot\theta)\beta_j^2\), whose restriction to \(W\) is the chosen residual measurement.
+The modeled old second form in the same frame has entries
+\[
+ (B_{\rm old})_i=\sigma_i(d\phi_i)^2\quad(1\le i\le q),\qquad (B_{\rm old})_E=0.
+\]
+The map \(A_C\) is the identity on an axis carrying the added wave throughout the support of \(U_i\) and on \(E\).
+It takes the old scalar measurement \(\sigma_i(d\phi_i)^2\) to \((d\phi_i)^2\).
+Thus \(A_C(B_{\rm old}+\mathcal D^2 U)\) realizes the rows for the coupled measuring potentials.
+
+To verify the metric return, use \([\,\cdot\,]_0\) for averaging
+over \(\mathbb T^p\).
+Orthogonality gives
+\([v'v'{}^t]_0=I_4\), hence
+\([|\mathcal A_jv'|^2]_0=q_j(x)\).
+The original nonresonance eliminates mixed zero modes within
+each axis, and \(E\) is orthogonal to the first \(q\) axes.
+The mean of \(G(\mathcal DU,\mathcal DU)\) is exactly the sum
+of the last two terms of \(H_{\rm av}\) divided by \(\mu^2\).
+Also \([\langle B_{\rm old},U\rangle]_0=0\), since the old rows are
+frozen and every component of \(U\) has zero mean.
+
+For clarity, fix the signs of both correcting profiles.
+Expand the mean-free tensor
+\[
+ T=\big(G(\mathcal DU,\mathcal DU)-2\langle B_{\rm old},U\rangle\big)
+    -\big[G(\mathcal DU,\mathcal DU)-2\langle B_{\rm old},U\rangle\big]_0
+   =\sum_{\kappa\ne0}T_\kappa e^{i\kappa\cdot\theta}.
+\]
+By the triple and quintuple identities above, write each coefficient as
+\[
+ T_\kappa=\sum_a D_{a,\kappa}(d\phi_a)^2+k_\kappa\odot \ell_\kappa,
+ \qquad k_\kappa=d(\kappa\cdot\Psi).
+\]
+The fractions on the two available copies used to cancel the Fourier mode enter \(D_{a,\kappa}\) before
+summing on their actual coordinate \(a\).
+An axis carrying the added wave has strength one in this pairing.
+This decomposition is made on the formal characters before substituting their differentials on the source.
+In particular it involves no division by \(k_\kappa\).
+Choose conjugate coefficients on opposite modes with \(\ell_{-\kappa}=-\overline{\ell_\kappa}\).
+Define real profiles by
+\[
+ (d_N)_a=\tfrac12\sum_{\kappa\ne0}D_{a,\kappa}e^{i\kappa\cdot\theta},
+ \qquad c=-\tfrac1{2i}\sum_{\kappa\ne0}\ell_\kappa e^{i\kappa\cdot\theta}.
+\]
+The components of \(d_N\) on the other normal axes vanish.
+At frequency \(\kappa\), the term \(2\operatorname{sym}\mathcal D c\) is \(-k_\kappa\odot\ell_\kappa\), and
+\(-2\langle B_{\rm old},d_N/C\rangle\) contributes \(-\sum_aD_{a,\kappa}(d\phi_a)^2\), since \(\sigma_a=C\)
+throughout the support of that coefficient.
+The same-axis derivatives of \(U\) and \(d_N\) have disjoint support in the slow variables, and distinct axes
+are orthogonal.
+It follows that the entire frozen return, including coincident contributions on the same axis, is
+\begin{equation}\label{eq:final-oscillation}
+\begin{aligned}
+ &-2\langle B_{\rm old},U+d_N/C\rangle+2\operatorname{sym}\mathcal D c
+    +G(\mathcal D(U+d_N/C),\mathcal D(U+d_N/C))\\
+ &\hspace{2em}=[G(\mathcal DU,\mathcal DU)]_0
+        +C^{-2}G(\mathcal Dd_N,\mathcal Dd_N).
+\end{aligned}
+\end{equation}
+All angular derivatives of the unscaled coefficients on the right are bounded independently of \(C\).
+Their construction divides by fixed shift determinants and by the already fixed \(\epsilon^2\); the only
+incoming strength used in \(T_\kappa\) is one.
+\end{proof}
+
+\subsection{Metric and shape estimates in stage coordinates}
+For the stage calculation write \(T=D_\beta P,\ g=T^tT,\ J=Tg^{-1}\).
+Let \(E_o\) be the incoming normal isometry, \(E'\) its projection polar for the new normal space, and
+\(P'=P+\mu E_o f+\mu^2Jc\).
+Here \(\mu\) denotes the slope of this stage, \(e\) bounds its incoming normalized shape error, and \(\tau\)
+bounds the derivatives of the incoming arrays at the new scale.
+With \(D\) differentiating the angles as in Lemma~\ref{lem:terminal-block-identity}, that lemma gives
+\[
+\begin{aligned}
+ \mu^{-2}\big(\Gamma_\beta(P')-g\big)
+ &= -2\langle B_{\rm old},f\rangle+2\operatorname{sym}Dc+G(Df,Df)+O(e+\tau+\mu),\\
+ \mu^{-1}(E')^tH_\beta P'
+ &= B_{\rm old}+D^2 f+O(e+\tau+\mu).
+\end{aligned}
+\]
+At the last stage \(f=U+d_N/C\).
+In the metric, \eqref{eq:final-oscillation} leaves the square of \(Dd_N/C\).
+In the measured shape, the factor \(1/C\) in \(D^2d_N/C\) is multiplied by the forward entry \(1/C\) on the
+entire coefficient support.
+These are the two estimates of order \(C^{-2}\) used in Proposition~\ref{lem:rescaled-estimates}.
+
+\begin{lemma}[Estimates after each preliminary perturbation]\label{lem:preliminary-perturbations}
+Start from \(P_{\rm base}=(u,Z_\iota)\), with the initial frame \(\mathcal N_{\rm init}\) of
+Proposition~\ref{prop:reference-fill}.
+With \(k_i=J_{\rm init}+3+6(m_*-i)\), let \(E^{\rm sh}_i\) measure the error in the second fundamental form
+after division by the stage slope.
+For \(1\le i<m_*\) this error and the metric increment obey
+\[
+  E^{\rm sh}_i\le K(E^{\rm sh}_{i-1}+\kappa_i+\mu_i),\qquad
+ |\Gamma_\beta(P_i)-\Gamma_\beta(P_{i-1})-H_i|_{r_i,k_i}
+        \le K\mu_i^2(E^{\rm sh}_{i-1}+\kappa_i+\mu_i).
+\]
+Here the shape is the true normal projection of the weighted second derivative divided by \(\Lambda_{\rm sh}\)
+in transported orthonormal coordinates, and \(H_i\) is its term of \(H_{\rm av}\).
+\end{lemma}
+\begin{proof}
+At stage \(j\) divide coordinates and position by \(r_j\).
+Positive derivatives of the incoming differentials, frame and amplitudes
+then cost \(r_j/r_{j-1}=\kappa_j\).
+A positive derivative of slow data at the first stage is made small by the final choice of \(r_0\).
+Apply Lemma~\ref{lem:terminal-block-identity}
+with slope \(\mu_j\) and old error \(E^{\rm sh}_{j-1}\).
+At a preliminary stage \(j\) let \(e_i,e_{p(i)}\) be the two
+unused units paired for row \(i\in I_j\).
+In their coefficient plane put
+\[
+ R_i=e_i\cos\varphi^{\rm pre}_i+e_{p(i)}\sin\varphi^{\rm pre}_i,\qquad
+ \varphi^{\rm pre}_i=\phi_i/r_j,\qquad f=-\sum_{i\in I_j}\sigma_i R_i,\qquad c=0 .
+\]
+The old modeled second form vanishes in these mutually orthogonal
+planes, so the frozen profiles satisfy
+\[
+ G(Df,Df)=\sum_{i\in I_j}\sigma_i^2(d\phi_i)^2,\qquad
+ D^2 f=\sum_{i\in I_j}\sigma_i R_i(d\phi_i)^2 .
+\]
+Rotate each pair to \(R_i,\partial_{\varphi^{\rm pre}_i}R_i\).
+The common
+projection polar commutes with these orthogonal rotations, so the first
+unit carries row \(i\) and the second is free for the next stage.
+Lemma~\ref{lem:terminal-block-identity} applies once to this finite sum.
+
+Returning to spatial units
+multiplies each divided metric error by \(\mu_j^2\), while
+\(\mu_j/r_j=\Lambda_{\rm sh}\) is common to all shapes.
+The profile and polar
+estimates use at most three extra derivatives of the preceding
+arrays, within the reserve of six.
+\end{proof}
+
+\subsection{The rescaled reference and its first threshold}
+\begin{proposition}[Estimates in rescaled coordinates and first threshold]\label{lem:rescaled-estimates}
+For the finite initial analytic orders there exist one map \(P_*\), one terminal scale \(s\) and one slope
+\(\mu>0\) satisfying all the bounds on the neighborhoods of transverse corank-two directions and satisfying
+\[
+ \left|\frac{h_{\rm nat}-\Gamma_{\beta}(P_{\rm nat})}{\mu^2}\right|_{1,J_{\rm init}}
+       \le h_0,\quad
+ a_{\rm nat}=sa,\quad h_{\rm nat}=s^{-2}h,\quad P_{\rm nat}=P_*/s
+\]
+on charts of radius \(s\), in their rescaled coordinates.
+Here \(h_0\) is a threshold estimated before the ratios, horizontal filling and final radius are chosen.
+\end{proposition}
+\begin{proof}
+The terminal position in rescaled units is
+\(\mu E_o(U+d_N/C)+\mu^2Jc\) added to the preceding map, with all
+profiles evaluated at the actual angles.
+Proposition~\ref{prop:app-terminal} bounds the divided metric and
+measured shape errors, including the first rescaled derivative, by
+\[
+ K_{\epsilon,J_{\rm init}}C^{-2}
+      +K_{\epsilon,C,J_{\rm init}}(E^{\rm sh}_{m_*-1}+\kappa_{m_*}+\mu).
+\]
+The maps on normal coefficients differ from their limiting values by
+\(O_{J_{\rm init}}(C^{-1})\).
+Their normal connection term in the derivative of
+a row pairs to zero with a stress, since \(\mathcal B Q=0\).
+With \(a_j=1+\max_i\|\mathcal A_i\|_{C_b^j}\), the finite Fourier
+formulas give bounds \(K_ja_j\) for the residual profile and
+\(K_{\epsilon,j}a_j^2\) for its quadratic products and Fourier corrections.
+Therefore
+the entire quadratic term from the normal correction costs \(K_{\epsilon,j}a_j^4/C^2\) and
+its measured acceleration \(K_{\epsilon,j}a_j^2/C^2\).
+These
+constants use the already fixed shift and coupling denominators.
+
+The required derivative order at derivative level zero is \(M_0\); the output order is
+\(k=M_1+3\) of Proposition~\ref{prop:one-history},
+including repetitions at that derivative level.
+Use the level-zero exponent \(\alpha_0\) in
+Proposition~\ref{prop:fw-simultaneous}.
+Its exponents, common
+depth \(L\), and the two mean, moment and mesh
+orders are now fixed.
+Follow its derivative requirements from
+the four coefficients of the position back to the reference.
+For a pure response of total order \(j\) and tail order \(p\),
+\(j+p+6L+2+2(\lfloor n/2\rfloor+1)\) pointwise input orders suffice,
+including coordinate changes.
+The fine target \(-w_1^4E_{40}\) is requested
+through \(J_f\) in Proposition~\ref{prop:fw-simultaneous}; this
+imposes exactly that finite order on the constant Fourier coefficient at the coarse width before
+the approximation at the coarse width.
+Include the orders for the root, pivots and kernel in
+each characteristic neighborhood.
+For every required demand order \(k\), include the
+fixed defect and measured shape through \(p=\max(M_0,k)\), and
+the first array and lifts through \(p+1\), as used for the
+differentiated coefficients in Proposition~\ref{prop:one-history}.
+Their finite maximum gives \(J_{\rm init}\) before the first amplitude,
+even though the fine target itself will depend on the wave centers.
+The preliminary perturbations use
+\(k_i=J_{\rm init}+3+6(m_*-i)\).
+
+For clarity about the dependence on transport, write
+\(S=\mathcal N_{\rm init}\).
+At fixed \(x\) its operator norm is one.
+For any coefficient section \(f\) and multi-index \(\alpha\), the
+rescaled derivative of \(Sf\) is \(S\partial_y^\alpha f\) plus terms
+\[
+ \binom{\alpha}{\gamma}\,s^{|\gamma|}
+          (\partial_x^\gamma S)\partial_y^{\alpha-\gamma} f,
+             \qquad 0<\gamma\le\alpha .
+\]
+Use smooth bounded-geometry trivializations, or extend \(S\) by zero
+off its domain using the fixed projector.
+Earlier rotations have derivatives in \(y\) with a factor \(s/r_j\).
+Reserve numerical upper bounds with positive slack
+for these weighted derivatives before choosing \(h_0\).
+Once the
+one filling has fixed \(S\), all its slow derivative bounds are
+finite and every displayed term involving its derivative tends to
+zero with \(r_0\) at fixed ratios.
+In particular no
+unscaled derivative of this future isometry enters \(h_0\).
+
+Reserve the interval \([7/8,9/8]h\) for the first form of the base.
+Together with the isometric normal identification this bounds its
+zeroth-order data in every ambient orientation.
+For a position
+increment at stage \(i\), the factor in its \(j\)th rescaled derivative
+for \(j\ge2\) is
+\[
+ \frac{r_i\mu_i}{s}\left(\frac{s}{r_i}\right)^j
+   =\mu\left(\frac{s}{r_i}\right)^{j-2}.
+\]
+Derivatives on preceding frames have this or a smaller factor.
+In rescaled coordinates the last increment costs
+\(O_{C,j}(\mu)\), and positive derivatives of the slow first
+array carry powers of \(s\).
+
+Let \(p_0\) be the terminal normal projection, \(e_i\) its transported
+coordinate unit vectors at the preliminary stages and \(A_{C,i}=\tau_i+(1-\tau_i)/C\).
+The forward entry on the residual bundle is one.
+Thus the ambient
+multiplier used in Section~\ref{sec:history} is
+\[
+ A_*=p_0+\sum_{i=1}^q(A_{C,i}-1)e_i e_i^t,\qquad \|A_*\|\le1 .
+\]
+For every required \(k\ge1\),
+\[
+ \|\partial_y^k A_*\|_\infty
+   \le K_{C,k}(\max_j \kappa_j+\mu)+sK_{C,k,u,S}.
+\]
+Indeed each old rotation gains \(s/r_j\) on differentiation, the
+terminal polar contributes \(O_{C,k}(\mu)\), and differentiation
+of \(p_0\) uses the unscaled first derivative on the fixed Gram interval.
+Every derivative on a strength cutoff or on the initial slow data brings a
+factor \(s\).
+The last constant is finite once the filling and its
+isometry \(S\) are fixed.
+This ambient calculation includes the
+variation of the normal spaces.
+The bounds on the second fundamental form divided by the slope and the
+row and Schur lower bounds bound the pivot inverses through the required
+orders on smaller closed neighborhoods.
+
+Reserve upper bounds with slack in these finite orders and lower
+bounds inside the strict characteristic neighborhood margins.
+Choose the tolerance
+\(\rho_0\) for \(W\) in Lemma~\ref{lem:history-tube}.
+The reserved \(C_b^3\) bounds for \(J_0,A_*\) and the smoothing
+norm then allow \(\rho_{\rm coef}>0\) such that \(\|\mathbf z\|_{C_b^3}\le\rho_{\rm coef}\)
+places both \(W(\mathbf z)\) and \(W(S_b \mathbf z)\) within \(\rho_0\).
+
+Use these bounds, \(K_{\epsilon,j}(1+a_j^4)\), the singular-value bound
+\(\sigma_V\), and the fixed pivot lower bounds in the first
+finite correction.
+For the exponents \(\eta,\beta_f\) at \(\alpha_0\)
+in Section~\ref{app:schwartz}, take \(h_0\) small enough that
+\[
+\begin{gathered}
+ K\big(h_0^{\eta/8-(9n+1)\beta_f}+h_0^{\eta/(2n)-(9n+2)\beta_f}\big)<1/4,\\
+ C_{\rm cont}h_0^{\alpha_0/2-\beta_f-\eta}<c_{\rm margin},\qquad
+ 2C_{\rm neighborhood}h_0^{\alpha_0/2-\beta_f}<\text{least padding}.
+\end{gathered}
+\]
+Here the last two right sides are the fixed positive margins for
+continuation and for the neighborhoods.
+Include the positivity conditions
+\(C_Qd/\ell<1\) for both affine fits, using
+\eqref{eq:coarse-constant-bound} to bound the fine target,
+the initial error and derivative
+bounds for the next step, and the summability bound with \(\rho_{\rm coef}\)
+in Proposition~\ref{prop:one-history}.
+Each of the finitely many
+smallness tests holds for all sufficiently small \(h_0\), since its
+error is bounded by \(K h_0^\gamma(1+|\log h_0|)^b\) with
+\(\gamma>0\).
+This fixes \(h_0\) before the strength of the cancellation axes.
+
+Let \(b_{\rm in}\) be a positive lower bound for the finite error allowances,
+chosen no larger than \(h_0\), one and the reserved strict margins after
+including the norm-comparison constants.
+On a region where the row strength is \(C\) the
+actual forward entry is \(1/C\).
+This gives the second factor \(1/C\) in
+the rescaled Hessian of the measuring potential; the entire square in the metric has the same
+power.
+On a strength transition \(A_{C,i}\sigma_i=1\) identically.
+Let \(J_*\) be the maximum of \(J_{\rm init}\) and the derivative orders at the preliminary stages \(k_i\)
+used in these comparisons.
+Choose \(C\) so that
+\(K_{\epsilon,J_*}(1+a_{J_*}^4)C^{-2}
+      +K'_{J_*}C^{-1}<b_{\rm in}/8\),
+where \(K'_{J_*}\) bounds the forward comparison.
+Now freeze the constants
+depending on this \(C\).
+For a single \(0<t<1\) set
+\[
+ \kappa_i=t^{3^{m_*-i}},\qquad
+ p_i^{\rm tail}=\prod_{l>i}\kappa_l,\qquad \kappa_i=t(p_i^{\rm tail})^2 .
+\]
+Arrange \(E^{\rm sh}_0\le \kappa_1\) by the last radius choice.
+Since \(\mu_j\le \kappa_j\le \kappa_i\) for \(j\le i\), the estimate for the preliminary stages
+gives \(E^{\rm sh}_i\le K^i(1+2i)\kappa_i\) with \(K\ge1\) fixed.
+In terminal units its \(i\)th metric error has the additional factor
+\((\mu_i/\mu)^2=(p_i^{\rm tail})^{-2}\).
+Thus the sum of those errors, the
+last remainder after the normal correction term, and the positive ratio errors
+in the original arrays are \(O_C(t)\).
+
+All slopes are at most \(t\).
+The formula for \(H_{\rm av}\) gives
+\(\|H_{\rm av}\|_{\operatorname{op},h}\le L_Ct^2\), with \(L_C\)
+depending only on the fixed coefficients and strengths.
+Each physical-scale increment has the form
+\(r_j\mu_j(E f+\mu_j Jc)\) in the preceding normal frame and
+tangent lift.
+Its value and weighted first derivative are bounded
+by \(K_C\mu_j\) for \(r_0\le1\).
+Indeed on a fixed elliptic
+neighborhood the profile, rotations and projection polar have bounded
+derivatives in the variables of their own stage.
+For an older array
+each new differentiation has the additional factor
+\(r_j/r_{j-1}\le1\).
+The finite derivative reserves in
+Lemma~\ref{lem:preliminary-perturbations} give these bounds by induction
+once the positive slow derivatives at scale \(r_0\) are at most one.
+The sum costs \(K_{\rm inst}t\), independently of \(t,u,r_0\).
+Choose \(t\) small enough for the preceding error allowances, for
+\((L_C+1)t^2\le1/8\), and for
+\[
+ t(K_{\rm inst}+K_{\rm hist}\rho_0+\rho_0)
+       <\tfrac12\min(1,\delta_{\rm emb}),
+\]
+where \(K_{\rm hist}\) is the first-derivative comparison constant
+of the fixed low ball.
+Apply Proposition~\ref{prop:reference-fill} once with
+\(\eta\le c\mu^2h_0\), where \(0<c\le1\) is a sufficiently small
+fixed comparison constant, then freeze \(u,\mathcal N_{\rm init}\).
+Writing \(R=h_\iota-H_{\rm av}-\Gamma_\beta u\), one has
+\[
+ \Gamma_\beta(u,Z_\iota)=h-H_{\rm av}-R,\qquad
+ \|\Gamma_\beta(u,Z_\iota)-h\|_{\operatorname{op},h}\le (L_C+1)t^2,
+ \qquad \mathcal N_{\rm init}^*D_\beta(u,Z_\iota)=0 .
+\]
+The fixed dimension and chart comparison constants are included when
+using other tensor norms.
+Thus the zeroth first-array bound is known
+before the approximation, independent of its ambient orientation.
+More explicitly, with the polar isometries \(J_{\rm bg}\) of
+\((T_{\rm bg},0)\) and \(J_{\rm cur}\) of \(D_\beta(u,Z_\iota)\), and
+\(j_0(z,\zeta)=(\zeta,z)\), the map
+\(\mathcal O=J_{\rm cur}J_{\rm bg}^*+\mathcal N_{\rm init}j_0^*\)
+is orthogonal.
+This proves the same zeroth bounds from fixed coefficient
+models and the displayed Gram bound; no extra angular parameter point is introduced.
+This isometry depends only on the point of the source and preserves every frozen coefficient inner product.
+The finitely many positive slow errors
+\(s^j\|\partial^jR\|/\mu^2\) tend to zero with \(r_0\).
+In the initial frame the full second fundamental form with the prescribed scaling is
+\(r_0\mathcal N_{\rm init}^tH_\beta(u,Z_\iota)\);
+its order-\(j\) rescaled bound is \(O_j(r_0^{j+1})\).
+Positive slow frame derivatives have factors \(r_0^j\).
+Choose one \(r_0>0\) last to meet these bounds and the slow portions of
+the movement budgets.
+In particular, writing
+\(P_*=(u,Z_\iota)+R_{\rm inst}\), the formulas for the preliminary perturbations give
+\[
+ |R_{\rm inst}|+|D_\beta R_{\rm inst}|_h\le K_{\rm inst}t .
+\]
+The increment is measured from \((u,Z_\iota)\).
+Its terminal slope
+\(\mu=\prod_i \kappa_i\le t\) is independent of \(r_0\).
+The phases \(\phi_i/r_{\nu(i)}\) are global.
+
+In \(y=(x-x_i)/s\) one has \(\beta_y=s\beta_x\), \(D_{y,\beta_y}P_{\rm nat}=D_{x,\beta_x}P_*\) and \(a_{\rm
+nat}P_{\rm nat}=aP_*\).
+An \(s\)-scale net with uniformly bounded overlap and cutoffs gives enlarged rescaled charts.
+Rename the fixed rescaled data \(a,h,P_0,\mu\).
+The fixed reference belongs to the affine class
+\(P_0\in a^{-1}(F_{\rm pre},\iota)+\cb\); it need not have bounded values.
+Its first array \(T_0=D_\beta P_0\) and all its derivatives are bounded.
+All later comparisons lie in \(P_0+\mu\cb\), and every returned position
+is a bounded increment.
+\end{proof}
+
+\subsection{Verification of the five analytic hypotheses}
+\begin{proposition}[Analytic data supplied by the geometric construction]\label{prop:data-delivery}
+Given the tolerance for Proposition~\ref{prop:embedding-limit}, the reference of
+Proposition~\ref{lem:rescaled-estimates} meets the uniform reference hypotheses and the normalized initial
+defect bound of Proposition~\ref{prop:one-history}.
+At each step of its iteration the smoothed position and normalized demand satisfy (D1)--(D5) of
+Definition~\ref{def:finite-class} with the comparison bounds for that derivative level.
+\end{proposition}
+\begin{proof}
+\emph{(D1).} Proposition~\ref{prop:normalize} gives uniform extensions and finite coloring.
+The collars in Proposition~\ref{prop:signed-characteristics} and the Lipschitz bound for the actual angle
+graph allow one refinement in the rescaled charts.
+Each enlarged chart then has a bounded family of boxes and a subordinate square partition.
+
+\emph{(D2).} Proposition~\ref{row:scalar-kernel} supplies \(q\) independent rows;
+Proposition~\ref{prop:fixed-energy-section} supplies the surjection of their kernel onto \(E\).
+The successive right inverses following \eqref{eq:free-coefficient-jets} give the model lower bound.
+The measured shape estimate of Proposition~\ref{prop:app-terminal}, with the margins reserved in
+Proposition~\ref{lem:rescaled-estimates}, transfers it to the reference.
+The initial Gram bound gives \(J_0\), and Lemma~\ref{lem:history-tube} gives \(J_P,L_N\) at the smoothed positions.
+
+\emph{(D3).} Proposition~\ref{prop:signed-characteristics} gives (D3a)--(D3c) through the Schur pivots, simple
+polarizations, positive imaginary Hessians and regular levels from a finite list of quadratic irrationals.
+Proposition~\ref{lem:rescaled-estimates} compares the measured shape and its first spatial derivative on the
+actual graph.
+Smooth continuation on the smaller boxes in Lemma~\ref{lem:broad-detection} gives (D3d) and (D3e) by
+preserving the level and its fourth-order angular test, first at the reference and then in the \(C_b^3\)
+neighborhood of Lemma~\ref{lem:history-tube}.
+
+\emph{(D4).} The boxes cover each unit stress with both signs.
+The lower bound on the residual component of the physical normal speed in
+Proposition~\ref{prop:signed-characteristics} survives the forward-map comparison.
+Squaring this speed and integrating the positive Gaussian therefore preserves the strict sign of the projected
+mean column on its support.
+
+\emph{(D5).} The stage estimates and final radius choice in Proposition~\ref{lem:rescaled-estimates} supply
+the finite reference bounds through \(J_{\rm init}\); every higher derivative is bounded for the fixed reference.
+Step 2 of Proposition~\ref{prop:one-history} gives \(b^j\|\partial^j(H(S_b\mathbf z)/x)\|_\infty\le C_{r,j}\)
+and \(b^{j-1}\|\partial^j B\|_\infty\le C_{r,j}\) for \(j\ge1\), with the demand also bounded at order zero.
+Differentiating the pivot formulas gives the same principal bounds for the stress projection and symbol, as
+required by (D5a).
+The bounded lifts, lower coefficients and angular data satisfy (D5b) there.
+The fixed reference bounds and the low absolute bounds give (D5c).
+The normalized initial error meets the threshold by Proposition~\ref{lem:rescaled-estimates}.
+\end{proof}
+
+\subsection{Proof of the embedding theorem}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose the short embedding and weight by Lemma~\ref{lem:initial-embedding} and Proposition~\ref{prop:normalize}.
+Propositions~\ref{lem:rescaled-estimates} and~\ref{prop:data-delivery} give the reference and the initial
+error required by Proposition~\ref{prop:one-history}, including the two displacement inequalities in
+Proposition~\ref{prop:embedding-limit}.
+Apply that criterion to the single smooth iteration limit.
+Its pullback metric is the prescribed \(g\), and its reserved projection and properness in the punctured
+target give the asserted embedding.
+\end{proof}
+
+\section{The dimension estimates}\label{sec:dimension}
+The threshold \(2^{256}\) is a convenient common sufficient value.
+In the estimates below it gives \(S/n\le 2^{-127}\) and \(\log_2 n\ge256\); the proof uses both the resulting
+small relative errors and the logarithmic pencil bound.
+No sharp threshold is asserted.
+
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}X@{}}\toprule
+Requirement & Used in & Verification\\ \midrule
+Room for rows and samples & Lemmas~\ref{lem:joint-sampling}, \ref{row:specialization} & Count occupied
+entries, then project the samples; \eqref{eq:row-count-estimate}, \eqref{eq:sampling-count-estimate}.\\
+Inertia and spanning & Proposition~\ref{row:scalar-kernel} & Compare incidence codimension with \(n\);
+\eqref{eq:spanning-count-estimate}, \eqref{eq:two-plane-count-estimate}, \eqref{eq:inertia-count}.\\
+Integral detection & Lemma~\ref{row:integral} & Bound the finite-field failure probabilities and list sizes;
+\eqref{eq:integral-count}, \eqref{eq:integer-list-count}.\\
+Real directions and transversality & Lemmas~\ref{lem:high-corank}, \ref{lem:signed-groups} & Compare the plane
+dimension, exceptional loci and number of tuples; \eqref{eq:plane-budget}--\eqref{eq:group-budget}.\\
+\bottomrule\end{tabularx}\end{center}
+The first row counts available measurements and sample dimensions.
+The next two verify inertia and spanning, then detection at every prime.
+The fourth bounds the exceptional pencils and counts the independent signed groups.
+We give bounds for each integer \(n\) in Theorem~\ref{main}.
+Write \(N=s_n,\ S=\lceil\sqrt n\rceil,\ p=\lfloor n/20\rfloor,\ \ell=\lfloor p/5\rfloor\).
+Recall the bound \(\Delta_o=4S\) on old off-diagonal entries per row, the bound \(d=10\) on the number of
+perturbed rows, \(m=14\), and the formal off-diagonal bound \(\Delta=4S\).
+Use the allowances
+\[
+ T_*=40nS,\quad L_{\rm list}=10000(\Delta+1) .
+\]
+They count formal tests or entries.
+The ambient coordinates consist of \(2n-1\) horizontal and \(q+1=N-2n+1\) coordinates of the fixed vertical
+embedding; the named measurement axes belong to the coefficient bundle.
+
+\begin{center}\small\begin{tabularx}{.98\linewidth}{@{}p{.30\linewidth}X@{}}\toprule
+Choice & Reason for this value\\ \midrule
+\(d=10,\quad m=d+4=14\) & Two contributing blocks use at most ten indices; a relation in the original block
+alone uses at most six.
+Four additional omissions enter the rank tests.\\
+\(k_0=\lceil123n/40\rceil,\ k_1=\lceil31n/10\rceil\) & The gap absorbs the \(13\lceil\sqrt n\rceil\) labels
+affected by the cutoffs while retaining enough evaluations to span.\\
+\({r_{\rm hi}}=96,\quad N_{\rm grp}=\lfloor n/(17{r_{\rm hi}})\rfloor\) & The prescribed plane supplies corank
+\({r_{\rm hi}}\).
+There are \(N_{\rm grp}\) groups for the simultaneous sign tests; \(17{r_{\rm hi}}=1632\).\\
+\(c_{\rm cub}=({r_{\rm hi}}-8)({r_{\rm hi}}-7)/2=3916\) & Lower bound on the real codimension of failure in a
+group; \(c_{\rm cub}N_{\rm grp}\) exceeds the dimension of the parameters.\\
+\bottomrule\end{tabularx}\end{center}
+
+\begin{lemma}[Dimension bounds for sampling and row deletion]\label{lem:budget-jet}
+For \(n\ge2^{256}\), write \(a_{\rm sam}=p-2\ell-3\), \(b_{\rm ker}=2S\),
+\(k_0=\lceil123n/40\rceil\), \(k_1=\lceil31n/10\rceil\) and \(J_{\rm ker}=m+1+6(\Delta+1)+{b_{\rm ker}}\).
+Let \(r_{\rm sam}\) denote the rank of the formal array in the sampling test.
+The row counts, sampling dimensions and spanning conditions in Appendix~\ref{app:sparse} satisfy
+\begin{align}
+  T_*/n^2&<10^{-31},\qquad L_{\rm list}<n/100<p-2\ell, \label{eq:row-count-estimate}\\
+  \min\{{r_{\rm sam}}({a_{\rm sam}}/5-\Delta-1),{a_{\rm sam}}^2/5-T_*\}&>3n\quad({r_{\rm
+sam}}>10000),\label{eq:sampling-count-estimate}\\
+  k_0-3n-m-2\Delta-1&>0,\qquad k_1-k_0>13S,\label{eq:spanning-count-estimate}\\
+  {b_{\rm ker}}^2-2(n-2)&>n,\qquad J_{\rm ker}\le27S<n/1000. \label{eq:two-plane-count-estimate}
+\end{align}
+For the inertia test let \({t_{\rm I}}=\lfloor n/4\rfloor\), \(r_I=\lfloor n/8\rfloor\), \({t_{\rm I}}-2m-1\le
+u\le {t_{\rm I}}\), and \(c_I=(u-r_I+1)(n-u-r_I+1)\).
+For integer detection let \({L_{\rm sep}}=\lfloor7n/5\rfloor\) and \(A(s,\pi)=2^s\pi^p/(\pi+1)^{s-{L_{\rm sep}}}\).
+Then
+\begin{align}
+ c_I&\ge n^2/18,\qquad q-T_*-s_{t_{\rm I}}-m-(N-1-s_u-c_I)>n,\label{eq:inertia-count}\\
+ A(4n,\pi)&<1\quad(\pi\ge2),\qquad A(2n,\pi)<1\quad(\pi>16),\label{eq:integral-count}\\
+ 2n-p+1&>{L_{\rm sep}},\qquad 4n-p+1>k_1 .\label{eq:integer-list-count}
+\end{align}
+Here \(\pi\) ranges over primes.
+The auxiliary inequalities for the rectangular tests are
+\[
+ \begin{gathered}
+ \Delta+1<n/10^6,\qquad {a_{\rm sam}}>n/40,\qquad 2b_o\le4S,\\
+ j\le\max\{p,L_{\rm list},8S,2\ell,\ell+4S,\ell+2(\Delta+1)\}<n/2,
+ \qquad 2(n-j+2)>n,\\
+ N-(q-1)=2n+1,\qquad 2n+1-p>n,\qquad 13-4-2>2 .
+ \end{gathered}
+\]
+Here \(b_o=\lceil2\sqrt n\rceil\), and \(j\) is the length of a list in a joint rectangular test.
+The inertia and two-plane tests further use \(u-r_I+1\ge n/9,\ n-u-r_I+1\ge n/2,\ 2{b_{\rm ker}}-1<r_I\), and
+\(J_{\rm ker}<n/1000<q\).
+\end{lemma}
+\begin{proof}
+\emph{1.
+Number of available entries.} Write \(\delta=S/n\le2/\sqrt n\le2^{-127}<10^{-38}\).
+With a row-change allowance \(d\), use \(m=d+4\) classes and \(g_{\rm aux}=m+12\) groups per phase block.
+Each group contributes three characters, giving \(P_{\rm aux}=3g_{\rm aux}\) characters per block.
+In one copy of a block each class and character require one quintuple, and each unordered pair of characters
+requires one triple.
+There are two copies in each of two blocks.
+The numbers of positions and the resulting entry allowance are
+\[
+ N_{\rm pos}=4\left(5mP_{\rm aux}+3\binom{P_{\rm aux}}2\right),\qquad
+ N_{\rm ent}=17N_{\rm pos}+8g_{\rm aux}.
+\]
+The factor \(17\) allows sixteen entries on four elementary coordinates and a replacement diagonal.
+The shared coordinates require four further entries per group in each of the two blocks.
+Substituting \(d=10\) gives \(m=14\), \(g_{\rm aux}=26\) and \(P_{\rm aux}=78\).
+Thus \(N_{\rm pos}=4(5\cdot14\cdot78+3\binom{78}{2})=57{,}876\), and
+\(N_{\rm ent}=17\cdot57{,}876+8\cdot26=984{,}100<10^6\).
+In particular the
+matrices on the phase blocks have fewer than \(4S\) mixed entries per row.
+The old arrays have at most \(8nS\) shifted entries, as many
+possible replacement diagonals, at most \(3S^2\le12n\) point
+diagonals and \(4n\) label diagonals.
+Including the symmetric
+copies of the mixed entries and up to \(3n\) additional independent
+diagonals still gives fewer than \(T_*=40nS\) entries.
+This also
+bounds the number of measured indices outside the remaining independent indices.
+Thus \(\Delta=4S\), \(\Delta+1<n/10^6\),
+\(T_*/n^2<10^{-31}\) and
+\(L_{\rm list}<n/100<p-2\ell\).
+
+\emph{2.
+Rectangular rank and sampling.} Every old group list has length at most \(2b_o\le4S\).
+The lists in the joint rectangular tests have length
+\[
+ j\le\max\{p,L_{\rm list},8S,2\ell,\ell+4S,\ell+2(\Delta+1)\}<n/2.
+\]
+Their
+corank-two cost is \(2(n-j+2)>n\).
+The rectangular failure of
+\(2n\) independent differentials costs \(n+1\).
+A long baseline
+relation costs \(N-(q-1)=2n+1\), gaining \(|F_a|\) on the complement of the indices assigned to one block.
+The relation among the scalar measurements with large support costs \(2n+1-p>n\).
+At least \(13-4-2=7>2\) blocks on the shared coordinates survive the losses of rank on the phase blocks.
+
+In Lemma~\ref{lem:joint-sampling} the projected dimension is
+\({a_{\rm sam}}=p-2\ell-3>n/40\).
+For \({r_{\rm sam}}>10000\) both
+\({r_{\rm sam}}({a_{\rm sam}}/5-\Delta-1)\) and \({a_{\rm sam}}^2/5-T_*\) exceed \(3n\)
+by the preceding bounds.
+These bounds also leave relative
+codimension greater than \(\ell-1\) on a rank loss of a phase block of codimension
+\(n-\ell+1\).
+
+\emph{3.
+Inertia and spanning.} For the inertia test, \({t_{\rm I}}=\lfloor n/4\rfloor\), \({r_I}=\lfloor n/8\rfloor\)
+and \({t_{\rm I}}-2m-1\le u\le {t_{\rm I}}\).
+We have \(u-{r_I}+1\ge n/9\) and
+\(n-u-{r_I}+1\ge n/2\).
+The rank cost \(c_I\) is at least \(n^2/18\),
+whereas \(s_{t_{\rm I}}-s_u\le (2m+1){t_{\rm I}}\) and
+\(T_*+(2m+1){t_{\rm I}}+m+3n<n^2/100\), by the bound on \(S/n\).
+Since \(q=N-2n\), the net cost
+\(q-T_*-s_{t_{\rm I}}-m-(N-1-s_u-c_I)\) exceeds \(n\).
+The two list lengths for the real spanning estimate \(k_0=\lceil123n/40\rceil,\ k_1=\lceil31n/10\rceil\)
+satisfy \(k_0-3n-m-2\Delta-1\ge .075n-9S>0\), and \(k_1-k_0\ge n/40-1>13S\ge D_0\).
+
+For \({b_{\rm ker}}=2S\), \(2{b_{\rm ker}}-1<\lfloor n/8\rfloor\),
+\({b_{\rm ker}}^2-2(n-2)\ge2n+4>n\), and
+\(J_{\rm ker}=m+1+6(\Delta+1)+{b_{\rm ker}}\le27S<n/1000<q\).
+
+\emph{4.
+Detection over finite fields.} For integral detection put \({L_{\rm sep}}=\lfloor7n/5\rfloor\).
+The ratio
+\(2^s\pi^p/(\pi+1)^{s-{L_{\rm sep}}}\) in Lemma~\ref{row:integral} is less
+than one for \(s=4n,\ \pi\ge2\): its logarithmic derivative in
+\(\pi\) is negative, and at two it is at most
+\((16\cdot2^{1/20}/3^{13/5})^n<1\).
+For \(s=2n,\ \pi>16\) it is at most
+\((4/\pi^{11/20})^n<1\).
+Finally \(2n-p+1>{L_{\rm sep}}\) and \(4n-p+1>k_1\).
+\end{proof}
+
+\begin{lemma}[Energy, pencils and characteristic neighborhoods]\label{lem:budget-pencil}
+For \(n\ge2^{256}\), put \(c=n+1-p\), \(r_{\rm sep}=2n-k_1+\lfloor7n/5\rfloor\) and \(b_*=\min\{2c,n+1+r_{\rm
+sep}-2p,2c+1\}\).
+Then \(b_*>n+3\), \(b_*-c>p+2\) and \(c>2\).
+For the pencil let \({r_{\rm hi}}=96,\ {k_{\rm pl}}=\lfloor n/100\rfloor,\ {d_{\rm pl}}={k_{\rm
+pl}}-1,\ N_{\rm grp}=\lfloor n/(17{r_{\rm hi}})\rfloor,\ d_{\rm exc}=n-{k_{\rm pl}},\ R=\lfloor n/8\rfloor\).
+The dimension bounds for the pencil are
+\begin{align}
+ {k_{\rm pl}}&>{r_{\rm hi}}+{r_{\rm hi}}^2(1+\log_2 n),\label{eq:plane-budget}\\
+ \max\{2J_{\rm ker}+128S+2,n-R+128S-2\}&<d_{\rm exc},\label{eq:tuple-budget}\\
+ \min\{4S^2-(n-1),\,64(p-1-J_{\rm ker}-128S-{d_{\rm pl}})\}&>n+1+p,\notag\\
+ 2n-4p-2{r_{\rm hi}}^2-2{r_{\rm hi}}-2{d_{\rm pl}}&>n+1+p,\label{eq:pencil-budget}\\
+ {k_{\rm pl}}-1-{r_{\rm hi}}^2&>2J_{\rm ker}+2N_{\rm grp}+2,\qquad 3916N_{\rm grp}>2n+p .\label{eq:group-budget}
+\end{align}
+Also \(2S-2<d_{\rm exc},\ 128S<n-1,\ {r_{\rm hi}}<2S,\ p-1\ge {r_{\rm hi}}^2,\ {k_{\rm pl}}\le R\) and
+\(4n-(p-1)-13S\ge k_1\).
+The residual coefficient comparison uses \(2n>n+p\) and \(2n-n+1>n\).
+\end{lemma}
+\begin{proof}
+Write \(w=2n,\ h_E=n,\ c=n+1-p\), and
+\(r_{\rm sep}=w-k_1+\lfloor7n/5\rfloor\).
+The energy costs are
+\[
+ b_*=\min\{2c,n+1+r_{\rm sep}-2p,2c+1\},\qquad b_J=b_*-c .
+\]
+Since \(r_{\rm sep}\ge .3n-3\) and \(p\le n/20\),
+\(b_*\ge1.2n-2>n+3\), \(b_J>p+2\), and \(c>2\).
+For the endpoint construction,
+\(w>n+p\) and \(w-h_E+1=n+1>n\).
+
+Put \({r_{\rm hi}}=96\), \(R=\lfloor n/8\rfloor\), \({k_{\rm pl}}=\lfloor n/100\rfloor\),
+\({d_{\rm pl}}={k_{\rm pl}}-1\), \(d_{\rm exc}=n-{k_{\rm pl}}\), and \(N_{\rm grp}=\lfloor n/(17{r_{\rm
+hi}})\rfloor\).
+For \(v=\log_2 n\ge256\), the increasing ratio \(2^v/(1+v)\) is
+at least \(2^{256}/257>200{r_{\rm hi}}^2\).
+Thus
+\({d_{\rm pl}}+1={k_{\rm pl}}\ge n/100-1>{r_{\rm hi}}+{r_{\rm hi}}^2(1+v)\).
+For \(L\le64\), \(J_{\rm ker}\le27S\) and \(S/n<10^{-38}\) give
+\[
+ 2J_{\rm ker}+2LS+2<.001n,\qquad n-R+2LS-2<.876n<d_{\rm exc} .
+\]
+Thus both tuple selections apply.
+Also \(2S-2<d_{\rm exc}\), \(128S<n-1\), \({r_{\rm hi}}<2S\), \(p-1\ge {r_{\rm hi}}^2\) and
+\(4n-(p-1)-13S\ge k_1\).
+The Grassmannian costs
+\[
+ 4S^2-(n-1),\qquad64(p-1-J_{\rm ker}-128S-{d_{\rm pl}}),\qquad
+ 2n-4p-2{r_{\rm hi}}^2-2{r_{\rm hi}}-2{d_{\rm pl}}
+\]
+are at least \(3n+1\), \(2.5n\), and \(1.7n\), respectively.
+Each exceeds \(n+1+p\).
+
+The constant-rank submanifold in the definite plane has dimension \({k_{\rm pl}}-1-{r_{\rm hi}}^2>.009n\), while
+\(2J_{\rm ker}+2N_{\rm grp}+2<.002n\) and \({k_{\rm pl}}\le R\).
+The smaller of the two cubic
+failure costs \(({r_{\rm hi}}-8)({r_{\rm hi}}-7)/2\) and \(({r_{\rm hi}}-2)({r_{\rm hi}}-3)/2\) is
+\(\binom{r_{\rm hi}-7}{2}=\binom{89}{2}=3916\).
+Consequently
+\(3916N_{\rm grp}-(2n+p)\ge713n/2040-3916>0\), including the unit stress
+and every spatial and angular parameter.
+\end{proof}
+The horizontal argument uses \(n>1,\ n-1\ge2\), and the perturbation of the double root uses \({r_{\rm hi}}\ge9\).
+The reserved embedding fits because \((q+1)-(4n+1)=n(n-11)/2\ge0\).
+The explicit positive choice of \(\beta_f\) in Proposition~\ref{prop:fw-simultaneous} precedes the finite
+response, moment, grid, mean and cutoff orders.
+These orders affect constants only.
+For \(\alpha\le2^{-15}\) the common field bound uses \(50(\alpha+2\beta_f)<1/10\), and the higher brackets
+have exponent at least \(12/5\).
+Thus the countable passage through derivative levels costs no unbounded sequence of source dimension restrictions.
+The companion script \emph{check-dimension-bounds.py} checks rational bounds for every inequality from
+\eqref{eq:row-count-estimate} through \eqref{eq:group-budget}, uniformly for \(n\ge2^{256}\).

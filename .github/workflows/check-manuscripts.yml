@@ -1,0 +1,30 @@
+name: Check manuscripts
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y latexmk lmodern texlive-latex-extra texlive-fonts-recommended
+      - name: Check dimension estimates
+        run: python3 check-dimension-bounds.py
+      - name: Build manuscripts and check final logs
+        shell: bash
+        run: |
+          set -euo pipefail
+          for paper in global-smooth-isometric-embeddings-iteration high-minimum-rank-matrix-spaces; do
+            latexmk -pdf -interaction=nonstopmode -halt-on-error "$paper.tex"
+            if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined|multiply defined' "$paper.log"; then
+              exit 1
+            fi
+          done

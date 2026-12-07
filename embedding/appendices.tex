@@ -1,0 +1,1908 @@
+\clearpage
+\phantomsection\addcontentsline{toc}{part}{Technical appendices}
+\part*{Technical appendices}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.12\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.29\linewidth}@{}}\toprule
+Appendix & Purpose & Main application\\ \midrule
+\ref{app:sparse} & Construct the measurement rows, specialize their differentials, and estimate ranks after
+row deletions. & Proposition~\ref{row:scalar-kernel}; Lemmas~\ref{row:specialization} and~\ref{lem:row-deletion}.\\
+\ref{app:fiber} & Compare the spaces of surjective residual coefficient maps by estimating the exceptional
+incidences. & Proposition~\ref{prop:fixed-energy-section}; Lemma~\ref{lem:energy-incidences}.\\
+\ref{app:pencil} & Find real characteristic directions in definite planes, then perturb to corank two with the
+required sign and speed. & Proposition~\ref{prop:signed-characteristics}; Lemmas~\ref{lem:high-corank}
+and~\ref{lem:broad-detection}.\\
+\ref{app:perturbation-estimates} & Compute the metric, normal frame and transport covectors of the perturbed
+immersion. & Proposition~\ref{lem:rescaled-estimates}; Proposition~\ref{prop:app-terminal}.\\
+\bottomrule\end{tabularx}
+\end{center}
+\appendix
+
+\section{Verifying the rank conditions on the scalar measurements}\label{app:sparse}
+Section~\ref{sec:actual} requires simultaneous rank conditions on
+scalar first derivatives and their symmetric squares.
+Put
+\(V=T_xM,\ X=V^*\), and let \(P\) be the matrix of the elementary
+differentials.
+A formal symmetric matrix \(T\) evaluates to \(PTP^t\).
+An omission removes at most \(m=d+4\) measured indices.
+
+\subsection{Building the measurement arrays}
+\subsubsection{Pairs of groups of optional labels}
+\begin{lemma}\label{lem:plane-stock}
+Put \(S=\lceil\sqrt n\rceil\), \(b_o=\lceil2\sqrt n\rceil\) and
+\(\Delta_o=4S\).
+Divide the \(4n\) optional labels into \(b_o\)
+groups differing in size by at most one.
+For each unordered pair
+of group indices \(g,h\), including \(g=h\), use a point potential
+\(p_{gh}=p_{hg}\) with first \(e_{gh}\).
+For \(i\) in group \(g\)
+use one shifted measurement \((\beta_i-c_{i,gh}e_{gh})^2\) for
+each \(h\), and use each point square once.
+Any two labels in
+groups \(g,h\) have the two required shifts at \(e_{gh}\).
+There are at most \(b_o(b_o+1)/2\) points and \(4nb_o\) shifted
+measurements.
+At most \(\Delta_o\) shifts use any one label or
+point.
+\end{lemma}
+\begin{proof}
+Every group has size at most \(b_o\), since \(4n\le b_o^2\).
+A point belongs to at most two groups, and \(2b_o\le4S\).
+For two labels in the same group \(g\), use \(e_{gg}\).
+\end{proof}
+
+\begin{lemma}\label{lem:old-span}
+Use independent formal coordinates for the labels, points, and
+any isolated indices.
+The diagonals and the indicated label--point
+entries form a symmetric array space.
+The shifted and point
+squares, together with the isolated squares, form a basis of
+the common kernel of
+\[
+ I_i(D)=D_{ii}+\sum_{a}\frac{D_{ia}}{c_{ia}},
+\]
+where \(a\) runs through the points used by label \(i\).
+\end{lemma}
+\begin{proof}
+The mixed entry \(D_{ia}\) fixes its unique shifted coefficient
+to be \(-D_{ia}/c_{ia}\).
+After subtracting those shifted squares
+the remaining label diagonal is \(I_i(D)\), and every other
+diagonal has its own measured square.
+Adding the optional label
+diagonals spans the whole array.
+\end{proof}
+
+\subsubsection{Shared phase coordinates and two disjoint sets of auxiliary measurements}
+\begin{proposition}[Measurement counts for two phase blocks]\label{prop:inventory}
+Fix \(n\ge2^{256}\), let \(\Delta_o\) be the bound in Lemma~\ref{lem:plane-stock}, and put \(m=14,\ k=26,\ P=78\).
+Two disjoint phase blocks, each with two copies of the measurements, use \(57876\) prescribed positions.
+Each shared group has a nonzero angular Hessian at every angle.
+After the old measurements and these copies there remain \(q-O(n^{3/2})\) indices of the independent
+additional potentials with \(q=(n-1)(n-2)/2-1\).
+The implied constants are absolute.
+\end{proposition}
+\begin{proof}
+Let \(q=(n-1)(n-2)/2-1\), \(N=n(n+1)/2\) and \(p=\lfloor n/20\rfloor\).
+The \(4n\) old optional characters are carried by the residual bundle.
+The point and shifted squares of the paired groups remain among the
+\(q\) indices.
+A permitted rewrite replaces all shifted rows in as
+many as two old groups and suppresses their optional labels on
+larger neighborhoods.
+The construction of the neighborhoods appears in
+Section~\ref{sec:scalar-measurements}.
+All generic tests on the scalar jets below use the same
+fixed numerical phase blocks and genuine scalar jets.
+In particular
+a coefficient at the sum of two character differentials is never
+regarded as a new independently variable first derivative.
+
+Put \(d=10,\ m=14,\ k=26,\ P=78\).
+Use two
+disjoint parts of length \(\ell=\lfloor p/5\rfloor\) of the one basic
+map \(\Psi_{\rm tor}\).
+Each part, indexed by \(a=1,2\), carries \(k\)
+groups, and each group has three shared characters \(u_l,v_l,u_l+v_l\)
+built out of two elementary characters.
+Use the function
+\[
+ f_l=\cos u_l+\cos v_l+\cos(u_l+v_l)
+\]
+on a group.
+Its two-by-two Hessian \(S_l\) in the formal elementary
+coordinates is nonzero for every angle.
+Indeed vanishing of the mixed
+entry gives \(\cos(u_l+v_l)=0\), after which both diagonal entries
+would force \(\cos u_l=\cos v_l=0\), an impossibility.
+
+For each type reserve two disjoint copies of the following measuring
+indices, using previously additional independent coordinates.
+For each of \(m\) colors
+and each character \(\beta\), reserve the five squared differentials
+\[
+       (B+tD+t^3\beta)^2,\qquad t=0,1,2,3,4 .
+\]
+Here and below \(B,D,e,\beta\) in formulas for squares denote genuine
+differentials of scalar potentials.
+For every unordered pair of distinct
+characters \(\beta,\gamma\), reserve three measurements
+\(e^2,(\beta-ce)^2,(\gamma-de)^2\).
+Write \(j\in\{1,2\}\) for the copy and \(\nu\) for the color.
+Each quintuple \((a,j,\nu,\beta)\) has its own elementary indices \(B_{a,j,\nu,\beta},D_{a,j,\nu,\beta}\),
+shared by its five coordinates.
+Each triple \((a,j,H)\), indexed by an unordered pair \(H=\{\beta,\gamma\}\), has its own elementary index
+\(e_{a,j,H}\), shared by its three coordinates.
+Every auxiliary index occurs in exactly one such quintuple or triple.
+The shared character \(\beta\) has the same value at every occurrence within its type.
+All shared and auxiliary elementary template functions
+in one type are distinct coordinates of its phase block.
+The pairs of shared coordinates and two disjoint copies of the auxiliary measurements use
+\(2k+2(2mP+\binom P2)=10426<\ell\) such coordinates.
+The two copies
+share the shared coordinates.
+The cost in
+\emph{measured positions} for both types is
+\[
+        4\bigl(5mP+3\textstyle\binom P2\bigr)=57876.
+\]
+The original special measurements use \(O(n^{3/2})\), leaving
+\(q-O(n^{3/2})\) genuinely additional independent coordinates.
+The array after adding the
+two types has at most \(O(\sqrt n)\) mixed entries per row.
+An auxiliary coordinate
+meets at most four shared elementary indices, and a shared index sees
+\(O(m+P)\) partners and colors.
+These bounds have absolute constants.
+There are \(mP\) quintuples and \(\binom P2\) triples per copy.
+Counting the underlying coordinates once per copy proves the formula regardless of coincidences after
+evaluation in a spatial cotangent space.
+\end{proof}
+
+For \(i\in F_1\) the added wave uses characters from block 2.
+For \(i\in F_2\) or in the original family it uses characters from block 1.
+This defines \(a(i)\) for each row to be perturbed.
+On the support of that wave \(\sigma_i=1\).
+An axis used to cancel a nonconstant Fourier mode
+must have strength \(C\) on a neighborhood of the assigned coefficient
+support.
+We next achieve both requirements with the same finite coordinates.
+
+\subsubsection{Sparse symmetric coefficients}
+
+\begin{lemma}[Independence before substitution of the differentials on the source]\label{lem:formal-rows}
+In the formal list of measurements of Proposition~\ref{prop:inventory}, the unchanged special rows and the
+optional old label diagonals together form a linearly independent family of symmetric arrays.
+The same holds after a permitted rewrite in which the rewritten row is assigned its own isolated coordinate.
+Derived shared sums use their two elementary coordinates.
+\end{lemma}
+\begin{proof}
+For the old rows use Lemma~\ref{lem:old-span}; the remaining auxiliary blocks are those of
+Proposition~\ref{prop:inventory}.
+Let \(P\) have as columns the actual elementary differentials, restricted
+to a specified subspace of the source cotangent space when appropriate.
+A formal symmetric
+matrix \(D\), supported on the diagonal and the permitted mixed entries,
+represents \(PDP^t\).
+This is a symmetric transpose over both
+\(\mathbb R\) and \(\mathbb C\).
+The map from named unchanged
+special rows, together with any list of optional line diagonals, to
+these matrices is injective.
+For the old rows, each shifted square
+has its own mixed entry; after its coefficient vanishes the point and
+line diagonals are independent.
+Positive-auxiliary and rewritten
+isolated indices carry their own scalar indices.
+For a quintuple, vanishing
+of its auxiliary symmetric entries gives the moments of its five
+coefficients of orders \(0,1,2\); the two auxiliary-shared entries
+give orders \(3,4\).
+The five values of \(\tau\) are distinct.
+The determinant of their Vandermonde matrix is
+\(\prod_{i<j}(j-i)\ne0\).
+For a triple, vanishing of the
+auxiliary-shared entries kills the two shifted coefficients by
+independence of its formal characters and \(c_i c_j\ne0\).
+The diagonal on an auxiliary coordinate then kills the third.
+This computation includes
+a derived shared sum by expanding it in its two inputs.
+The
+three characters in a group use only those two elementary columns.
+For upper estimates on the dimension of a bad set, any permitted
+additional shared two-by-two block can be allowed arbitrary
+coefficients in its prescribed mixed positions.
+\end{proof}
+
+\begin{lemma}[Principal pivots of a sparse symmetric array]\label{lem:sparse-pivot}
+Over \(\mathbb R\) or \(\mathbb C\), fix a symmetric array pattern with at most \(\Delta\) allowed
+off-diagonal entries per row.
+A matrix of rank \(r\) in this pattern uses at most \(r(\Delta+1)\) nonzero columns and varies in pivot charts
+of dimension at most \(r(\Delta+1)\).
+A linear space of such matrices of maximum rank \(r\) has the same dimension bound.
+\end{lemma}
+\begin{proof}
+A symmetric matrix of rank \(r\) has an invertible principal
+\(r\)-minor.
+Indeed choose coordinate vectors giving a basis modulo
+the radical of its symmetric form; the induced form is nondegenerate.
+On such a pivot the Schur complement is zero.
+Thus \(r\) pivot
+rows determine the whole matrix, with at most \(r(\Delta+1)\)
+free entries.
+The matrix has no nonzero column outside the union
+of the supports of those rows.
+On a block with \(O(n)\) elementary
+coordinates the total entry bound is \(O(n(\Delta+1))\).
+Adding \(O(n^{3/2})\) additional diagonal entries adds only that many
+diagonals to this bound.
+
+In a linear family of maximum rank \(r\) the rank-\(r\) locus is
+nonempty and relatively open, so the same chart bound applies to
+the dimension of the family.
+\end{proof}
+
+\begin{lemma}[Orthogonal samples]\label{lem:sample-cost}
+Let \(a\) rows vary freely on the nondegenerate quotient of a
+symmetric form of rank \(r\).
+If \(h=\min(a,r)\ge5\), vanishing
+of their Gram matrix costs at least \(ah/5\) dimensions.
+\end{lemma}
+\begin{proof}
+Put \(c=\lfloor h/2\rfloor\).
+Samples of rank less than \(c\) have
+codimension at least \((a-c)(r-c)\ge ar/4\) by the rectangular
+rank formula.
+Otherwise fix \(c\) independent rows in the sample.
+Each of the other \(a-c\) rows must lie in their common orthogonal
+space, of codimension \(c\) by nondegeneracy.
+The cost is at least
+\(c(a-c)\ge ah/5\), since \(c\ge2h/5\).
+The finitely many choices
+of independent rows cover this case.
+\end{proof}
+\subsection{Specializing the rows and detecting integral directions}
+\subsubsection{Sampling on cotangent subspaces}
+
+\begin{lemma}[Sampling after projection]\label{lem:joint-sampling}
+In each allowed choice of rows use all special elementary vertices and at most
+\(3n\) additional independent diagonals.
+Allow arbitrary entries on the prescribed
+blocks on the shared coordinates.
+In the joint complex space of old numerical rows and first derivatives of the scalar functions, the existence
+of a subspace of the source cotangent space \(D\) of
+codimension at most two and a formal symmetric array \(T\) of rank
+\({r_{\rm sam}}>10000\) with \((P|_D)T(P|_D)^t=0\) has codimension greater
+than \(n\).
+\end{lemma}
+\begin{proof}
+Put \(j=p-2\ell\).
+Outside a set of first derivatives of codimension \(2(n-j+2)>n\)
+the unused phase block has rank at least \(j-1\), hence rank at least
+\({a_{\rm sam}}=j-3\) on \(D\).
+Fix its differentials, \(D,T\), and the old
+coefficients on both phase blocks.
+Choose an \({a_{\rm sam}}\)-plane in
+\(D\) on which the unused differentials span the dual.
+The distinct differentials of the phase coordinates prescribe their columns on
+this plane.
+Given them, each old row's unused numerical
+coefficients prescribe its column independently.
+The point and
+independent differentials vary separately, and each positive replacement
+has its own free supplementary jet.
+Thus all projected elementary
+columns vary freely after expanding the shared sums.
+Vanishing on \(D\) implies vanishing on the chosen plane.
+Lemma~\ref{lem:sample-cost} gives a fiber cost of at least
+\({a_{\rm sam}}\min({a_{\rm sam}},{r_{\rm sam}})/5\) for each fixed \(D,T\) and frozen differentials.
+The plane \(D\) and the witness cost at most
+\(2(n-2)+\min({r_{\rm sam}}(\Delta+1),T_*)\) by Lemma~\ref{lem:sparse-pivot}.
+For \({r_{\rm sam}}\le {a_{\rm sam}}\) and \({r_{\rm sam}}>{a_{\rm sam}}\), respectively, the two bounds in
+Lemma~\ref{lem:budget-jet} leave codimension greater than \(n\).
+\end{proof}
+\begin{lemma}[Dimensions of constructible fibers]\label{lem:project-fiber}
+Let \(I\subset B\times Z\) be complex constructible, with \(B,Z\)
+algebraic varieties, projection \(\pi\), and fibers \(I_b\).
+Set
+\(B_r=\{b:\dim I_b=r\}\), using complex dimension and
+\(\dim\varnothing=-\infty\).
+The sets \(B_r\), \(r\ge0\), are
+constructible, and for every constructible \(S\subset B\),
+\[
+ \dim(I\cap\pi^{-1}S)=
+   \max_{r\ge0}\bigl(\dim(S\cap B_r)+r\bigr).
+\]
+An empty maximum is \(-\infty\).
+Thus fibers of dimension at least
+\(d\) on \(S\) imply \(\dim S\le\dim I-d\), whereas fibers of
+dimension at most \(d\) imply
+\(\dim(I\cap\pi^{-1}S)\le\dim S+d\).
+If \(B\) is irreducible, outside a proper closed subset its fibers
+have dimension at most \(\dim I-\dim B\); a negative bound means
+empty fibers.
+Zariski closure preserves constructible dimension.
+\end{lemma}
+\begin{proof}
+Decompose the incidence and base into finitely many locally closed
+irreducible pieces.
+For a piece dominating an irreducible base, the
+dimension of the generic fiber is the difference of dimensions by the transcendence-degree formula \cite[Tag
+0A21(6)]{stacks-dimension}.
+Fiber dimension is constant on a nonempty open subset by \cite[Tag 05F7]{stacks-dimension}; Chevalley's
+theorem gives constructibility of the images \cite[Tag 054K]{stacks-dimension}.
+Remove the closures of nondominating images, intersect these finitely
+many opens, and repeat on the lower-dimensional closed remainder.
+Dimension induction gives a finite base stratification with constant
+fiber dimensions and total dimension equal to base plus fiber
+dimension on every nonempty stratum.
+Applying the same construction
+over a locally closed decomposition of \(S\) proves the formula.
+Its two bounds are immediate.
+A locally closed piece is open dense
+in its closure; taking maxima proves the closure assertion.
+For the generic assertion, the strata exceeding the stated fiber
+bound have base dimension less than \(\dim B\); remove their
+closures.
+The empty incidence is immediate.
+All fiber counts use
+the actual incidence after its open tests.
+\end{proof}
+
+\begin{lemma}[Specialization in the genuine differentials]\label{row:specialization}
+There is a nonempty open set of real numerical parameters with the
+following property for every allowed choice of rows, omission and list of
+at most \(3n\) additional independent nonzero diagonals.
+Outside a set of raw first
+derivatives of codimension greater than \(n\), if a formal array
+\(T\) vanishes after substitution of the differentials on the source on a complex plane of
+codimension \(t\in\{0,1,2\}\), then
+\(\operatorname{rank}T\le2(t+1)\).
+Free shared two-by-two blocks in
+the prescribed positions are allowed.
+\end{lemma}
+\begin{proof}
+Put \(L_{\rm list}=10000(\Delta+1)<p-2\ell\).
+Take every list of at most \(L_{\rm list}\) old rows independent on the
+unused phase block.
+These minor conditions hold on a dense open set.
+For any list of at most \(L_{\rm list}\) elementary differentials, vary the distinct
+differentials of the phase coordinates, offset their contributions to the old
+rows on the unused coordinates, and vary the point and
+independent differentials separately.
+An index with positive replacement cutoff
+\(\rho\) has its own freely variable first, since varying the
+supplementary first with its value fixed gives \(\rho\,d(\delta F)\).
+At a zero of \(\rho\), both \(\rho\) and \(d\rho\) vanish, so the
+original formula applies.
+These choices give finitely many polynomial
+models in the corresponding scalar jet coordinates.
+
+For \(j\le L_{\rm list}\), a freely variable \(n\)-by-\(j\) matrix has a kernel
+of dimension at least two in codimension \(2(n-j+2)>n\) if \(j\ge2\);
+for \(j=1\) the condition is empty.
+Impose this bound on the full
+spatial columns of every such list.
+If \({r_{\rm sam}}=\operatorname{rank}T\le
+10000\), Lemma~\ref{lem:sparse-pivot} bounds its support by
+\(j\le {r_{\rm sam}}(\Delta+1)\).
+The matrix of those columns has kernel dimension
+at most one.
+Restriction to any plane of codimension \(t\) increases
+this dimension by at most \(t\).
+Multiplication on each side by the
+restricted sample and its transpose therefore lowers rank by at most
+\(2(t+1)\) in total.
+Its vanishing implies \({r_{\rm sam}}\le2(t+1)\).
+The rectangular condition was imposed before choosing the plane.
+
+For \({r_{\rm sam}}>10000\) first let the numerical rows vary over their complex
+affine space \(B\), and write \(J_0\) for the complexified scalar differentials in
+one fixed model.
+The incidence of Lemma~\ref{lem:joint-sampling} is
+constructible on rank and plane charts.
+Project over the witness and
+plane, then take the Zariski closure in \(B\times J_0\).
+Its codimension is an integer \(c>n\).
+By
+Lemma~\ref{lem:project-fiber}, outside a proper closed subset of \(B\)
+each fiber has dimension at most \(\dim J_0-c\), with a negative
+bound giving the empty fiber.
+An empty incidence needs no exclusion.
+The models have real coefficients.
+For real numerical rows, the real
+points of each closed fiber have real dimension no greater than its
+complex dimension, by taking smooth loci and then their singular
+loci.
+A nonzero complex polynomial cannot vanish on a real open
+box.
+Thus the finitely many allowable choices of rows and ranks have a common
+dense open set of real numerical choices, also meeting the small
+minor conditions above and any prescribed open shift box.
+The plane has already been eliminated when the true real jets vary.
+\end{proof}
+\subsubsection{Integral directions with detection at every prime}
+\begin{lemma}[An integral representative of the numerical class]\label{row:integral}
+With the two sets of phase coordinates of Proposition~\ref{prop:inventory},
+the \(4n\) old rows can be integral with every \(p\) independent
+over \(\mathbb R\).
+At every prime \(\pi\), every nonzero \(v\in\mathbb F_\pi^p\) has
+at least \(\lfloor7n/5\rfloor\) nonzero old evaluations.
+The fiber
+codimensions of Lemma~\ref{row:specialization} hold for this fixed
+integral choice and its actual directed shifts.
+\end{lemma}
+
+\begin{proof}
+Take product boxes in the numerical class and put \({L_{\rm sep}}=\lfloor7n/5\rfloor\).
+Let \(B\subset\mathbb F_\pi^s\) consist of the vectors with fewer than
+\({L_{\rm sep}}\) nonzero coordinates.
+Counting by weight with \(t=1/(\pi+1)\) gives
+\[
+ |B|\le t^{-{L_{\rm sep}}}(1+(\pi-1)t)^s=\pi^s 2^s/(\pi+1)^{s-{L_{\rm sep}}}.
+\]
+If \(\pi^p|B|<\pi^s\), start with \(V=0\) and successively adjoin
+vectors outside \(V+B\) until \(\dim V=p\).
+Since nonzero scalars
+preserve \(B\), each enlarged space still meets \(B\) only at zero.
+A matrix for the inclusion \(\mathbb F_\pi^p\simeq V\hookrightarrow
+\mathbb F_\pi^s\) gives the required \(s\) rows.
+
+Use \(s=4n\) at every prime \(\pi\le16\), by Lemma~\ref{lem:budget-jet}.
+Lift the first \(2n\) rows in the cones through their boxes, avoiding
+all spans of fewer than \(p\) earlier rows.
+Each remaining open subcone
+meets the prescribed lattice translate by rounding a large multiple
+of an interior vector, using the Chinese remainder theorem.
+Let \(D\ne0\) be the product of the first batch's \(p\)-minors.
+At the finitely many primes \(\pi>16\) dividing \(D\), take \(s=2n\)
+for the second batch.
+Lift that batch by the same argument with
+all its congruences.
+At any remaining prime the first batch gives
+at least \(2n-p+1\ge {L_{\rm sep}}\) nonzero evaluations.
+
+Write each selected row \(b_i=\ell^{\rm lift}_i\widetilde b_i\) with \(\ell^{\rm lift}_i>0\)
+and \(\widetilde b_i\) in its box.
+Scale its incident shifts by
+the same \(\ell^{\rm lift}_i\), so every shifted first scales as a whole.
+Scale a replacement and its free supplementary jet together.
+In formal coordinates \(P\mapsto PS\),
+\(T\mapsto S^{-1}TS^{-1}\) for invertible diagonal \(S\)
+preserves rank, support and the spatial tensor.
+Each named square
+is multiplied by a nonzero scalar.
+Thus the fiber estimates
+carry over.
+The finitely many forbidden shift equations pull back
+to proper hyperplanes, which can be avoided in the shift box.
+
+A nonzero torus element of finite order has a multiple of prime
+order, and every evaluation detecting that multiple detects the element.
+If \(p\) independent integer rows annihilated an element of
+infinite order, their adjugate would give a nonzero integer
+multiple equal to zero.
+Hence at least \({L_{\rm sep}}\) labels distinguish
+any two angles.
+Likewise at most \(p-1\) labels annihilate a
+nonzero real tangent vector.
+These are the characters of the
+original phase torus throughout the coupling.
+\end{proof}
+
+\subsection{Excluding relations between rows}
+\subsubsection{Relations with large support}
+\begin{lemma}\label{lem:two-outputs}
+For each choice of rows a generic choice of the scalar fields
+excludes all baseline relations with more than \(3n\) nonzero
+additional independent coefficients.
+After fixing the cutoff functions, the functions
+\(z_i\), and the coefficient columns, the same conclusion holds for the rows of \(\Gamma_0\), simultaneously
+at all angles, under an arbitrarily small
+further scalar perturbation.
+\end{lemma}
+\begin{proof}
+First require every list of \(2n\) additional independent actual differentials to span
+\(X\).
+The lists are finite, and each failure costs \(n+1\).
+Use genuine independent differentials or independent supplementary differentials
+on positive replacement cutoff functions.
+At a flat zero use the original
+choice of rows.
+Shared and derived evaluations do not enter the list.
+
+For a relation with more than \(3n\) additional independent nonzero
+coefficients, choose \(2n\) of them outside the conditioned
+phase blocks and the shared evaluations.
+At fixed coefficients and
+angle their variation is
+\[
+       2\sum_i t_i\alpha_i\odot\dot\alpha_i .
+\]
+It fills \(\Sym^2 X\) since the \(t_i\alpha_i\) span \(X\)
+and the second factors vary independently.
+The angular Hessian terms are
+unchanged in this variation: the shared differentials are fixed, and
+the cutoff functions, \(z_i\) and coefficient columns are fixed functions through the
+perturbation.
+For the baseline simply use zero angular Hessian terms.
+Paying the projective relation costs at most \(q-1\);
+thus the baseline incidence has codimension at least
+\(N-(q-1)=2n+1\) before marking \(x\), with an extra unit for
+each omitted index.
+For the rows of \(\Gamma_0\), allowing the angle gives
+\(2n+1-p>n\).
+Applying Lemma~\ref{row:layout} on the finitely
+many support charts excludes all such relations.
+\end{proof}
+\subsubsection{Reduction to a single kernel vector supported on a short list of elementary coordinates}
+\begin{lemma}[A common kernel vector in elementary coordinates for short relations]\label{lem:short-null}
+At a point of the source for the chosen rows, all nonzero full-spatial
+baseline relations have the form \(D=u\odot v\) for one projective
+\(u\in\ker P\), supported on at most \(2(\Delta+1)\) elementary
+coordinates.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:two-outputs} on the baseline bounds the additional independent
+nonzero diagonals by \(3n\).
+Lemma~\ref{row:specialization} at \(t=0\)
+therefore gives rank at most two to every matrix in the linear space
+of relations.
+Let \(S\) be the union of their column supports.
+One
+relation has support exactly \(S\), since vanishing at any particular
+column of \(S\) defines a proper linear subspace.
+Hence
+\(|S|\le2(\Delta+1)\) by Lemma~\ref{lem:sparse-pivot}.
+The rectangular bound in Lemma~\ref{row:specialization} gives
+\(\dim\ker P_S\le1\).
+A nonzero relation forces equality.
+Write \(\ker P_S=\RR u\) and choose a complement \(H\).
+The map \(\Sym^2P_S\) is injective on \(\Sym^2H\) and has kernel
+\(u\odot\RR^S\).
+Each factor of a nonzero symmetric product belongs
+to its column space.
+Every null factor consequently lies in the
+same line \(\RR u\).
+\end{proof}
+\subsubsection{Relations among the initial rows}
+\begin{lemma}\label{row:flags}
+For each chosen baseline the old relations with a given elementary
+null \(u\) form a space of dimension at most one.
+Each is supported
+on at most six measured indices.
+\end{lemma}
+\begin{proof}
+Write \(D=u\odot v\) as in Lemma~\ref{lem:short-null}.
+Use only
+labels of groups with unchanged shifted rows; put every rewritten
+and isolated index among the point coordinates, with no mixed
+entries there.
+Any such active group \(g\) has
+\(P|_{\mathcal U_g}\) injective.
+
+If \(u_i\ne0\) at a label of group \(g\), choose a nonzero
+component \(u_z\) outside \(\mathcal U_g\), since \(Pu=0\).
+We claim that \(v_i\) determines \(v\).
+Indeed if \(v_i=0\), the
+permitted entries in row \(i\) force \(v\) to be supported on the
+points of \(g\).
+If \(z\) is a point, the vanishing off-diagonal
+point entries in row \(z\) give \(v=0\).
+If \(z\) is a label in
+another group \(h\), its row reduces this support to \(e_{gh}\).
+Then \(I_i(D)=u_i v_{gh}/(2c_{i,gh})=0\) gives the claim.
+If \(u\) has only point components, a nonzero label component
+\(v_i\) would put all of \(u\) in the corresponding
+\(\mathcal U_g\).
+Hence only point diagonals can occur.
+Their
+off-diagonal equations make any two ratios \(v_j/u_j\) on the
+support of \(u\) opposite, again giving at most one dimension.
+
+For the count, the same-side off-diagonal equations put \(v\)
+inside the support of \(u\) on each side where \(u\) is nonzero.
+There its ratios \(v_j/u_j\) are pairwise opposite, so three
+indices force \(v\) to vanish on that side.
+We have just proved
+that \(v_i\ne0\) at every supported label in a nonzero relation.
+Thus there are at most two supported labels.
+If there were at
+least three supported points, \(v\) would vanish on the point
+side.
+Each supported label would then use all those points.
+Distinct groups share only one point, so all supported labels
+belong to one group whose \(\mathcal U_g\) contains \(u\), a
+contradiction.
+A pure point relation already has at most two
+indices.
+Hence with both sides present at most four mixed entries
+occur.
+Subtracting their shifted squares leaves at most two point
+diagonals.
+With only labels present, they lie in different
+groups by injectivity, so at most their single shared point
+enters the shifted squares.
+With only points present there are
+no mixed entries.
+This proves the bound of six indices.
+\end{proof}
+\subsection{Verifying inertia, kernel dimensions and spanning}
+\subsubsection{Rank on cotangent subspaces}
+\begin{lemma}\label{lem:ordinary-inertia}
+The additional independent scalar potentials can be chosen so that, after at
+most \(m\) omissions, every real unit form annihilating their
+remaining squares has at least \(R=\lfloor n/8\rfloor\)
+eigenvalues of each sign, of absolute value at least a common
+positive constant.
+This conclusion holds on a uniform open
+\(C^1\) neighborhood of the chosen fields.
+\end{lemma}
+\begin{proof}
+Among the indices of the independent additional potentials use \({t_{\rm I}}=\lfloor n/4\rfloor\) functions
+and their pair sums, a total of \(s_{t_{\rm I}}\) indices.
+Use independent
+functions \(\psi_j\) on the other indices of the independent additional potentials.
+The differentials of the \({t_{\rm I}}\) generators span a space of dimension at
+least \({t_{\rm I}}-1\) off a locus of codimension \(2(n-{t_{\rm I}}+2)>n\).
+After any \(m\) omissions, discard both generating indices of every
+omitted pair and the index of every omitted singleton.
+The remaining
+differentials span a space \(U\) of dimension \(u\ge {t_{\rm I}}-2m-1\).
+A form killing the selected squares vanishes on \(U\times U\), by
+polarization.
+Hence it induces a pairing \(U\times(X/U)\to\RR\).
+If this pairing has rank at least \({r_I}=\lfloor n/8\rfloor\), both
+inertia indices are at least \({r_I}\): choose \({r_I}\) independent paired
+directions on each side.
+The resulting block is congruent to
+\(\left(\begin{smallmatrix}0&I_{r_I}\\I_{r_I}&0\end{smallmatrix}\right)\)
+by subtracting half the second diagonal block from the complementary
+vectors in this basis.
+
+Condition on the generator differentials in rank charts.
+Vanishing on
+\(U\times U\) costs \(s_u\) linear equations on a form, and rank
+at most \({r_I}-1\) of its free rectangular block costs another
+\(c=(u-{r_I}+1)(n-u-{r_I}+1)\).
+A projective witness therefore has dimension
+at most \(N-1-s_u-c\).
+Each of the at least \(q-T_*-s_{t_{\rm I}}-m\)
+independent remaining differentials lies on its own proper quadric.
+Their
+cost less the witness dimension exceeds \(n\) by
+Lemma~\ref{lem:budget-jet}.
+This works in every deletion list.
+Apply Lemma~\ref{row:layout} to the closed failure for a unit form
+of either inertia index less than \({r_I}\).
+Compactness gives a common
+lower bound for the \({r_I}\) eigenvalues of each sign.
+After shrinking the eigenvalue lower bound, the same compact unit
+tests give a uniform \(C^1\) neighborhood in which all the
+pair-sum indices can vary independently.
+\end{proof}
+\begin{lemma}\label{lem:complex-rank}
+After any \(m\) omissions of independent scalar indices, every nonzero complex
+form annihilating the remaining squares of independent differentials has rank at least
+\(R=\lfloor n/8\rfloor\).
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:ordinary-inertia} applies to each such deletion.
+One of \(\Re Q,\Im Q\) is nonzero and annihilates the same real
+squares.
+It has at least \(R\) eigenvalues of each sign, hence rank
+at least \(2R\).
+Both real and imaginary parts have rank at most
+\(\operatorname{rank}Q+\operatorname{rank}\bar Q=2\operatorname{rank}Q\).
+\end{proof}
+\begin{lemma}[Squares of independent differentials on a varying complex plane]\label{row:independent-squares}
+After any \(m\) omissions in an allowed choice of rows, the selected squares
+on every complex subspace of the source cotangent space of codimension one or two have rank
+at least \(q+1-J_{\rm ker}\), where \(J_{\rm ker}=m+1+6(\Delta+1)+2\lceil\sqrt n\rceil\).
+One common choice of the genuine scalar fields works on \(M\).
+\end{lemma}
+\begin{proof}
+Fix the omissions and a plane \(D\) of codimension \(t=1,2\).
+Write
+\(a=n-t\), \(U=\Sym^2D^*\).
+Let \(U_0\) be the span of the
+\(q_0\) selected special squares on \(D\), and write \(s\) for the
+number of selected independent squares of independent differentials.
+The original list has
+\(q\) indices, so \(q-m\le q_0+s\le q\le\dim U\).
+A positively replaced special index is counted in its original
+position.
+The formal map on the special rows is injective by
+Lemma~\ref{lem:formal-rows}.
+Lemma~\ref{row:specialization} bounds
+the formal rank of every relation on \(D\) by six.
+The last assertion
+of Lemma~\ref{lem:sparse-pivot} now gives
+\(\dim U_0\ge q_0-6(\Delta+1)\).
+
+Set \(b_{\rm ker}=2\lceil\sqrt n\rceil\).
+Only the case where the rank
+increases by at most \(s-b_{\rm ker}\) needs an exclusion.
+Choose
+\(I\subset\{1,\ldots,s\}\) of size \(s-b_{\rm ker}\) containing the indices of
+a basis of the added squares modulo \(U_0\).
+Then
+\[
+ U_I=U_0+\operatorname{span}\{h_i^2:i\in I\}
+\]
+is the final span.
+Its annihilator \(L_I\subset\Sym^2D\) has
+dimension at least \(b_{\rm ker}\).
+Every nonzero form in \(L_I\) extends
+along \(X_{\CC}\to D^*\) to a form of the same rank annihilating
+all the selected squares of independent differentials.
+Lemma~\ref{lem:complex-rank}
+therefore gives minimum rank at least \(\lfloor n/8\rfloor\)
+on this bad locus.
+This is now a condition on \(U_I\) alone.
+
+Fix the special data, \(D\), and the differentials in \(I\) for which
+\(L_I\) has this dimension and minimum rank.
+Choose independent
+\(Q_1,\ldots,Q_{b_{\rm ker}}\in L_I\).
+Their common quadric zero set in
+\(D^*\) has codimension at least \(b_{\rm ker}\).
+Indeed, its regular part
+has this codimension wherever the gradients are independent.
+The
+remaining points lie in the radicals of nonzero projective
+combinations of the \(Q_i\).
+These radicals have dimension at most
+\(a-(2b_{\rm ker}-1)\), since every such combination has rank at least
+\(2b_{\rm ker}-1\).
+Allowing \(b_{\rm ker}-1\) projective parameters gives dimension at
+most \(a-b_{\rm ker}\).
+The remaining \(b_{\rm ker}\) differentials still vary independently.
+Each of their squares lies in \(U_I\), so their joint cost is at least
+\(b_{\rm ker}^2\) in this fixed fiber.
+This dimension bound is uniform in the
+conditioning data and the finitely many choices of \(I\).
+The plane costs at most \(2(n-2)\), and
+\(b_{\rm ker}^2-2(n-2)\ge2n+4>n\).
+The resulting complex incidence has real
+jet codimension greater than \(n\) after projection, as in
+Lemma~\ref{row:specialization}.
+More explicitly, the dimension estimate is taken on the constructible complex locus on which \(L_I\) has the
+specified dimension and minimum rank; failure of that minimum rank has a projective determinantal witness.
+Every bad plane over the real jets selected in Lemma~\ref{lem:complex-rank} is on the estimated locus, because
+the extension of every nonzero form in \(L_I\) annihilates all the remaining real squares.
+The projection to the raw jet coordinates precedes passage to real jets.
+Lemma~\ref{row:layout} applies to the closed rank failure with its
+compact Grassmann witness.
+If \(s<b_{\rm ker}\), the initial rank alone gives
+the claimed bound.
+Otherwise the rank is at least
+\(q_0-6(\Delta+1)+s-b_{\rm ker}\), as required.
+\end{proof}
+\subsubsection{Excluding a witness for a fixed list of evaluations of the quadratic forms}
+
+\begin{lemma}[Injectivity after deleting rows from a prescribed list]\label{lem:row-deletion}
+On the two families of measurements of Proposition~\ref{prop:inventory}, take \(n\ge2^{256}\), \(m=14\), and
+\(k_0=\lceil123n/40\rceil\).
+For generic full-source differentials as in Lemma~\ref{row:specialization}, every list of \(k_0\) optional
+line diagonals together with the baseline evaluations of the quadratic forms after at most \(m\) specified
+omissions annihilates only the zero real stress.
+The lists are chosen from the physical list of measurements, before choosing the auxiliary coefficients.
+\end{lemma}
+\begin{proof}
+Fix the \(k_0\) optional labels and delete \(a\) special and \(b\)
+independent scalar indices, with \(a+b\le m\).
+If the choice of rows has \(j\) special
+indices, the \(j-a+k_0\) selected special and optional arrays are
+formally independent by Lemma~\ref{lem:formal-rows}.
+Their true relation space consists of arrays of rank at most two
+by Lemma~\ref{row:specialization} on the full spatial space,
+so has dimension at most \(2(\Delta+1)\) by
+Lemma~\ref{lem:sparse-pivot}.
+
+Condition on these special differentials.
+The projective forms killing
+their evaluations of the quadratic forms have dimension at most
+\(N-1-j+a-k_0+2(\Delta+1)\).
+For each such form the remaining
+\(q-j-b\) independent differentials lie on independent proper quadrics,
+one in each input, after release of the provisional pair sums.
+The real algebraic incidence therefore has codimension at least
+\[
+ q+k_0-N+1-a-b-2(\Delta+1)>n
+\]
+after projection, by Lemma~\ref{lem:budget-jet}.
+Lemma~\ref{row:layout}
+excludes it simultaneously for the finite deletion and optional
+lists.
+At any angle an actual tensor in \(\ker\Gamma_0\) kills all baseline
+squares except at the changed indices, whose number is at most \(m\).
+\end{proof}
+
+\section{Extending the residual coefficient map}\label{app:fiber}
+Subsection~\ref{sec:energy} requires a global choice of coefficients for the residual measurements.
+We compare the spaces of surjective coefficient maps in the two Fourier spaces, first at one point of the
+source and then through the relative homotopy groups.
+\subsection{Comparison at one point of the source}
+Fix \(x\), put \(h=n\), \(k=\lceil31n/10\rceil\) and
+\(L_{\rm sep}=\lfloor7n/5\rfloor\), and write
+\[
+\begin{gathered}
+ H_0=\mathcal P=\bigoplus_j\operatorname{Hom}(\RR^4,E_x),\qquad
+ H_1=\mathcal P\oplus U,\\
+ B=\TT^p\times\mathbb P(E_x^*),\qquad
+ m=p+h-1,\qquad c=w-m=n+1-p .
+\end{gathered}
+\]
+Here \(U\) is any fixed finite unreduced ambient Fourier space.
+For the tautological line \(\mathcal L\) pulled back from \(\mathbb P(E_x^*)\) to \(B\), put
+\(\xi=\operatorname{Hom}(\mathcal L,W^*)\to B\).
+The equation at \(z=(\theta,[\lambda])\) is
+\(\mathcal S_i(\mathcal A,u,z)=\lambda(C_{\mathcal A}+u)|_{W_{x,\theta}}=0\)
+in \(\xi_z\), with \(u=0\) on the small side.
+Let \(J_i=\mathcal S_i^{-1}(0)\) and let \(G_i\subset H_i\) require
+surjectivity for every angle.
+
+\begin{lemma}[The exceptional incidences]\label{lem:energy-incidences}
+The complete \(J_i\) are smooth of dimension \(\dim H_i-c\).
+There are closed \(T_i\subset H_i\) such that outside \(T_i\)
+every zero is unique with injective derivative in the parameter variables.
+The sets
+\(T_i\) and \(J_i|_{T_i}\) have countable smooth-image covers
+of codimensions at least \(b_*\) and \(b_J\), respectively, where
+\[
+ r_{\rm sep}=w-k+L_{\rm sep},\qquad
+ b_*=\min\{2c,n+1+r_{\rm sep}-2p,2c+1\},\quad b_J=b_*-c .
+\]
+Cover codimension refers to the domain dimension.
+The small slice restricts the values and derivatives in the parameter variables,
+and \(T_0=T_1\cap H_0\).
+\end{lemma}
+\begin{proof}
+Free coefficient variations prescribe all scalar heights at
+any parameter point.
+Proposition~\ref{row:scalar-kernel} makes their weighted sum
+onto \(W^*\), so \(J_i\) is smooth of the stated dimension.
+We bound bad incidences while keeping a specified first root.
+
+Two distinct left lines allow both scalar evaluations independently
+at every label; the two spans of the evaluations give rank \(2w\), and the
+parameters cost \(2m\).
+For the same left line and two different angles,
+Lemma~\ref{row:integral} gives \(L_{\rm sep}\) distinguishing labels.
+Their columns \(r(t),r(t')\) are independent: the first harmonic
+would force either equal phases or a shift by \(\pi\) with
+multiplier \(-1\), which the second harmonic excludes.
+Keep all first values fixed.
+At the second parameter point, the
+distinguishing evaluations of the quadratic forms span at least
+\(w-(k-L_{\rm sep})=r_{\rm sep}\) dimensions, by completing
+them to a spanning \(k\)-list.
+Joint rank is at least
+\(w+r_{\rm sep}\), and the parameters cost \(2p+h-1\).
+
+For a nonzero projective tangent in \(\ker d_z\mathcal S_i\), a pure
+left-line tangent gives a second annihilating line at the
+same angle.
+Otherwise its torus component \(\omega\) is nonzero.
+The choice of the integer coefficients gives \(k\) labels with \(b_j\omega\ne0\).
+Formula~\eqref{eq:free-coefficient-jets} fixes all complete
+values and varies their derivatives freely.
+The derivative
+equation therefore adds \(w\) independent equations to the
+first \(w\).
+Terms differentiating \(W,t_j,\lambda\), or the
+auxiliary polynomial stay fixed.
+The parameter point and direction cost
+is \(2m-1\).
+These give the three stated codimensions.
+
+Define \(T_i\) by the existence of two distinct roots or a
+noninjective derivative in the parameter variables.
+Compactness of \(B\) gives limiting
+roots.
+If two roots merge, in a common chart and target
+trivialization their zero-value difference is the integral of
+the derivative along the joining segment.
+A normalized limiting
+difference is a nonzero kernel tangent.
+Noninjective derivatives
+also pass to limits using unit tangent witnesses.
+Thus \(T_i\)
+and its full inverse image in \(J_i\) are closed.
+
+Near each witness, impose the independent components counted
+above.
+The implicit function theorem gives a smooth containing
+domain, regardless of the remaining equations.
+Second countability
+gives countably many such domains.
+Forgetting all parameters gives
+the \(b_*\) estimate.
+Keeping the first parameter point gives dimension
+at most \(\dim H_i-b_*\), hence codimension \(b_J\) in \(J_i\).
+Every specified root over \(T_i\) either has another root or
+is itself the unique nonsimple root, so this covers the entire
+inverse image.
+Projective signs are identified throughout.
+At \(u=0\), both value equations and all parameter point derivatives agree.
+\end{proof}
+
+\begin{lemma}[Deletion of high-codimension smooth images]\label{lem:deletion}
+Suppose a closed subset \(T\) of a smooth manifold \(H\) is covered
+by countably many smooth images of manifolds of dimension at most
+\(\dim H-b\).
+Deleting \(T\) preserves homology with any local
+coefficients on \(H\) in degrees \(j+1<b\), and preserves components
+and fundamental groups when \(b>2\).
+\end{lemma}
+\begin{proof}
+Smooth a finite cycle or bounding chain compatibly on its faces.
+On a simplex of dimension less than \(b\), relative transversality
+to each covering map makes the free part miss its image.
+Indeed a
+finite family of chart vector fields spanning the tangent on the
+compact image gives a parameter perturbation, fixed on a collar of
+any prescribed boundary in the open complement.
+Testing against
+each covering map uses the diagonal and Sard's theorem
+\cite[Ch.~3]{hirsch-transversality}.
+Countably many null parameter
+sets have null union.
+Perturb faces first and extend through the
+simplices, transporting the coefficients along the homotopies.
+This applies through dimension \(j+1\), and the same argument on
+paths and disks proves the last assertion.
+\end{proof}
+
+\subsection{The normal orientation and the relative groups}
+\begin{lemma}[Connectivity of the coefficient comparison]
+\label{lem:energy-connectivity}
+For each point of the source and every finite auxiliary Fourier space
+\(U\), the homotopy fiber of \(G_0\to G_1\) is nonempty and
+\(n\)-connected.
+\end{lemma}
+\begin{proof}
+The specified spaces \(J_i\to B\) are vector bundles.
+Indeed the
+coefficient evaluation \(\Lambda_z:\mathcal P\to\xi_z\) is onto,
+and the evaluation including \(U\) is onto for the same reason.
+Both bundles retract by scalar contraction to their common zero
+section over \(B\).
+
+Put \(H_i'=H_i\setminus T_i\), \(J_i'=J_i|_{H_i'}\).
+The projection of \(J_i'\) into \(H_i'\) has one point per
+nonempty fiber and injective differential, and is proper because
+the parameter point space is compact.
+Its image \(\Delta_i\) is a closed
+submanifold of codimension \(c\) with complement \(G_i\).
+At the
+unique parameter point its normal is the quotient in
+\[
+ 0\longrightarrow T_z B\xrightarrow{d_z\mathcal S_i}\xi_z
+             \longrightarrow\nu\Delta_i\longrightarrow0 .
+\]
+In fact a coefficient tangent maps to its evaluation in the
+quotient, and its kernel comprises precisely the tangents admitting
+a compensating parameter point variation.
+Surjectivity of \(\Lambda_z\) makes
+the small coefficient space transverse to \(\Delta_1\), with inverse
+image \(\Delta_0\) and the same normal quotient.
+The orientation
+system on both is thus pulled back from
+\(\mathcal O=\operatorname{or}(\det\xi\otimes(\det TB)^*)\).
+
+Lemma~\ref{lem:budget-pencil} gives \(b_*>n+3\),
+\(b_J>p+2\), \(c=n+1-p>2\).
+The deletion lemma applied in
+\(H_i\) makes \(H_i'\) acyclic through degree \(n+2\) in reduced
+homology.
+For \(1\le j\le n+1\), the boundary isomorphism,
+excision and the Thom isomorphism give
+\[
+ H_j(G_i;\mathbb Z)\simeq H_{j+1}(H_i',G_i;\mathbb Z)
+ \simeq H_{j+1-c}(J_i';\mathcal O)
+ \simeq H_{j+1-c}(B;\mathcal O).
+\]
+The last step uses deletion in \(J_i\) since \(j+1-c\le p+1\),
+then its vector bundle contraction.
+These identifications commute
+with the small inclusion, by transversality and its isomorphism
+on normals in the Thom map.
+Both complements are nonempty and
+simply connected by general position on points, paths and disks,
+first for \(T_i\) and then for \(\Delta_i\).
+The mapping cylinder
+pair therefore has zero relative homology through \(n+1\).
+The pair is simply connected, so the relative Hurewicz theorem
+\cite[Theorem~4.32]{hatcher}, applied successively in the first possible nonzero degree, gives zero relative
+homotopy through \(n+1\).
+For each basepoint of \(G_1\) the long exact sequence identifies these relative groups in degrees \(j+1\) with
+the homotopy groups of the homotopy fiber in degrees \(j\ge1\).
+Nonemptiness and path connectivity follow from connectivity of both spaces and simple connectivity of \(G_1\).
+This gives the claimed \(n\)-connectivity.
+\end{proof}
+
+\section{Producing real characteristic directions of prescribed sign}\label{app:pencil}
+We construct the signed real characteristic directions used in Subsection~\ref{sec:characteristic-directions}.
+The dimension estimates first exclude exceptional complex directions.
+We then find real directions in definite planes and perturb the coefficients near them to obtain transverse
+directions of corank two.
+Here \(W\) is the kernel of \(\Gamma_0\), \(K=\ker(C:W\to E)\), \(X=T_x^*M\), \(h=w-n=n\), and \(W_u=\{Q\in
+W_{\mathbb C}:Qu=0\}\).
+Write \(R_u=\ker \mathsf{M}(u)\subset X_{\mathbb C}\) for the right kernel and \(K_u=K_{\mathbb C}\cap W_u\)
+for the left kernel.
+Fix a compact subset of the spatial chart \(D\) inside an open enlarged chart.
+Throughout this appendix \(Z_D=D\times\TT^p\) is the compact base of parameters for a local coefficient
+selection; directions and stress choices are in fibers over these parameters.
+Work first at one fixed background.
+All formal exceptional estimates below are fiberwise; their application on the varying smooth data is
+Lemma~\ref{lem:parameter-selection}.
+\subsection{The exceptional directions of a fixed pencil}
+\label{subsec:energy-incidences}
+With \({r_{\rm hi}}=96\), put
+\begin{equation}\label{eq:fixed-pencil-sizes}
+ {k_{\rm pl}}=\lfloor n/100\rfloor,\qquad {d_{\rm pl}}={k_{\rm pl}}-1,\qquad
+ d_{\rm exc}=n-{k_{\rm pl}},\qquad S=\lceil\sqrt n\rceil .
+\end{equation}
+Write \(k_{\rm list}=\lceil31n/10\rceil\) for the fixed-list length.
+Here direction means a point of the complex projectivization of \(X\).
+All complex dimensions below refer to complex algebraic sets or to
+locally closed pieces of them.
+The dimension of an empty set is
+understood to be smaller than every integer.
+
+For a basis \(Q_1,\ldots,Q_{r_{\rm hi}}\) of a left kernel at an exact-corank-\({r_{\rm hi}}\) direction and a
+right pair \(\upsilon_1,\upsilon_2\), define the active cubic columns by
+\begin{equation}\label{eq:cubic-columns}
+ \big(Q_a(\beta_j,\beta_j)\big)_{a}
+   \otimes \big(Q_c(\upsilon_\nu,\beta_j)\big)_{c,\nu}
+ \quad(m_j\ne0)
+\end{equation}
+\begin{proposition}[Exceptional directions]\label{prop:pencil-exceptions}
+In every sufficiently small additive coefficient ball about the
+section of Proposition~\ref{prop:fixed-energy-section} the supported perturbations failing any of
+the following properties somewhere on \(Z_D\) form a null set in
+the finite parameter family of Lemma~\ref{lem:sphere-jets}.
+There is a projective algebraic set
+\(A\subset\mathbb P X_{\CC}\) of dimension less than \(d_{\rm exc}\).
+Outside \(A\), \(W_{\CC}u=X_{\CC}^*\), \(u\notin R_u\), the
+corank is less than \(2S\), and the Schur differential at positive
+corank maps both \(P_{\CC}\) and \(X_{\CC}\) onto the normal space.
+At exact corank \({r_{\rm hi}}\) outside \(A\), some right pair makes the active
+columns in \eqref{eq:cubic-columns} span
+\(\CC^{r_{\rm hi}}\otimes\CC^{2{r_{\rm hi}}}\).
+\end{proposition}
+\begin{proof}
+Apply Lemmas~\ref{lem:sphere-jets}, \ref{lem:initial-pencil}, \ref{lem:schur-exclude} and
+\ref{lem:four-tuples} to the Grassmannian at a parameter point.
+Lemma~\ref{lem:parameter-selection} turns their fiber codimensions into one coefficient choice for all
+parameters in \(Z_D\).
+The dimension inequalities used there are verified in Section~\ref{sec:dimension}.
+\end{proof}
+
+\begin{lemma}[Value and derivative variations]\label{lem:sphere-jets}
+The free four-column coefficients admit arbitrary joint
+variations of their values and angular derivatives at every parameter point.
+On \(Z_D\), one finite family of supported slow additive
+perturbations varies \(K\) submersively in \({\rm Gr}(n,W)\).
+\end{lemma}
+\begin{proof}
+Formula~\eqref{eq:free-coefficient-jets} solves the two evaluations.
+Let \(H_j\) range over independent constant ambient
+four-column matrices and let \(\zeta\) be one near \(D\),
+supported in the spatial neighborhood.
+Use
+\(\mathcal A_j+\zeta\Pi_xH_j\).
+At every core parameter point these parameters span the whole coefficient
+fiber and are independent of the fast angle.
+The weighted right inverse for the weighted evaluations gives every
+\(\dot C\in\operatorname{Hom}(W,E)\), including when some
+cutoff functions vanish.
+Differentiating \(CQ=0\) gives
+\(\dot K=-C^\dagger\dot C|_K\) in \(K^\perp\subset W\).
+This is onto the Grassmann tangent space.
+Compactness of the parameter set and the current onto lower bound fix a common small
+parameter radius.
+\end{proof}
+
+\begin{lemma}[One direction and a prescribed span]\label{lem:ordinary-direction}
+Let \(X\) be an \(n\)-dimensional real space and \(W\subset\operatorname{Sym}^2X^*\) have dimension \(2n\).
+Suppose \(\dim W_u\le n-1+J_{\rm ker}\) and \(\dim(W_u\cap W_v)\le J_{\rm ker}\) over \(\mathbb C\) for all
+nonzero \(u\) and independent \(u,v\), where \(W_u=\{Q\in W_{\mathbb C}:Q(u,\cdot)=0\}\).
+Put \(H=W_{\mathbb C}^*\), denote by \([u\upsilon]\in H\) the functional
+\(Q\mapsto Q(u,\upsilon)\), and write \(A_u=[uX_{\mathbb C}]\).
+For each linear \(D_0\subset H\), the projective \(u\)'s for which
+\([u\upsilon]\in D_0\) for some nonzero \(\upsilon\) have dimension
+\(\le 2J_{\rm ker}+\dim D_0+2\).
+This bound includes \([u\upsilon]=0\).
+\end{lemma}
+\begin{proof}
+At independent affine \(u,\upsilon\), the derivative of \([u\upsilon]\) has image
+\(A_u+A_{\upsilon}\), whose annihilator is \(W_u\cap W_{\upsilon}\).
+Its rank is
+at least \(w-J_{\rm ker}\).
+Modulo \(D_0\), independent differentials give
+at least \(w-J_{\rm ker}-\dim D_0\) equations.
+On minor neighborhoods take
+these independent components to obtain local containing manifolds.
+The affine incidence on this branch therefore has dimension
+\(\le 2n-w+J_{\rm ker}+\dim D_0\).
+Projection to \([u]\) only decreases it.
+On the proportional branch the test reduces to \([u^2]\in D_0\).
+Its derivative \(2[uX_{\mathbb C}]\) has rank
+\(w-\dim W_u\ge n-J_{\rm ker}\).
+The affine bound is
+\(J_{\rm ker}+\dim D_0\).
+Both bounds imply the claimed estimate.
+At \(D_0=0\) this also bounds the directions in which evaluation
+\(W\to X^*\) fails to be onto, because its transpose is
+\(\upsilon \mapsto[u\upsilon]\).
+\end{proof}
+
+\begin{lemma}\label{lem:initial-pencil}
+Under \eqref{eq:fixed-parameter-ranks}, outside a locus of
+\(K\in\Gr(n,W_{\CC})\) of codimension greater than \(n+1+p\),
+all directions with \(W_{\CC}u=X_{\CC}^*\) have corank less than
+\(2S\).
+Among them the directions satisfying \(Q(u,u)=0\) for all \(Q\in K\) have dimension less than
+\(d_{\rm exc}\).
+\end{lemma}
+\begin{proof}
+At any such \([u]\), evaluation of ordered \(n\)-frames in
+\(W_{\CC}\) has surjective differential onto the square matrices,
+since each row can vary independently.
+Corank at least \(2S\)
+costs at least \(4S^2\).
+Passing to frame spans preserves codimension,
+and varying \([u]\) costs at most \(n-1\).
+Thus the bad locus has codimension at least \(4S^2-(n-1)>n+1+p\).
+The equations \(Q(u,u)=0\), \(Q\in K\), have differential
+\(2\mathsf{M}(u)\) of rank at least \(n-2S+1\).
+At a nonzero solution its
+kernel contains the radial line.
+The projective solution set on this
+open locus has dimension at most \(2S-2<d_{\rm exc}\).
+\end{proof}
+\begin{lemma}[The \(L\)-direction count]\label{lem:selected-points}
+Suppose an angular failure at exact positive corank has a constructible
+piece of dimension \(t\) after these initial direction exclusions.
+If \(L\) is fixed, \(j_i=\dim R_{u_i}<2S\), and
+\[
+ t>\max\{2J_{\rm ker}+2LS+2,\ n-\lfloor n/8\rfloor+2LS-2\},
+\]
+there are \(L t\) dimensions of ordered direction tuples on a
+\(t\)-dimensional irreducible piece such that the spaces
+\(F_i=[u_i R_{u_i}]\) are in direct sum and the spaces
+\(U_i=K_{u_i}\) are in direct sum.
+On this open set, for fixed directions the joint
+exact-corank locus in \(\Gr(n,W_{\CC})\) is smooth of codimension \(\sum_i j_i^2\).
+If at every one of
+these directions the Schur derivative on the same subspace
+\(P'\subset X_{\mathbb C}\) of dimension \(l'\) fails, the locus
+of \(K\)'s having such a piece has codimension at least
+\[
+ L\big(l'-J_{\rm ker}-2LS-((n-1)-t)\big).
+\]
+\end{lemma}
+\begin{proof}
+Work on a dense constant-rank open subset of an irreducible piece
+of dimension \(t\).
+After each choice the previous sums of \(F_i\)
+and \(U_i\) have dimensions at most \(2LS\).
+By
+Lemma~\ref{lem:ordinary-direction}, directions with any nonzero
+\(\upsilon\) such that \([u\upsilon]\) lies in the first sum form a set of
+dimension at most \(2J_{\rm ker}+2LS+2<t\).
+The projective radicals of
+nonzero forms in the second sum have union of dimension at most
+\(2LS-1+n-\lfloor n/8\rfloor-1<t\), by the minimum rank bound.
+Successive choices off both sets give the two direct sums on a
+nonempty open set of tuples, of dimension \(Lt\).
+
+Fix such directions, writing \(R_i=R_{u_i}\).
+The normal derivative of the \(i\)-th rank condition on a Grassmann
+tangent \(T:K\to W/K\) is
+\[
+ (Q,\upsilon)\longmapsto [u_i \upsilon](TQ),\qquad Q\in U_i,\ \upsilon \in R_i.
+\]
+Indeed a varying row differentiates to \(TQ\), and \([u_i \upsilon]\)
+annihilates \(K\).
+These \(j_i\) evaluations are independent on \(W/K\),
+since \(W u_i=X_{\CC}^*\).
+Prescribe \(T\) on the independent
+\(U_i\) separately and extend to \(K\).
+The joint normal
+map is therefore onto, giving codimension \(\sum_i j_i^2\).
+
+Put \(j_*=\sum_i j_i\), \(X_0=(\sum_iF_i)^\perp\).
+Since
+\(A_{u_i}\cap\operatorname{Ann}K=F_i\), directness gives
+\(\dim(X_0\cap W_{u_i})=w-(n+j_*-j_i)=h-j_*+j_i\).
+A failed angular derivative has a projective witness
+\([\sum_a Q_a\otimes z_a]\in\mathbb P(U_i\otimes R_i)\) satisfying
+\(\sum_a Q_a(z_a,\cdot)|_{P'}=0\), with \(Q_a\) a basis of \(U_i\).
+Extend the bases of all \(U_i\) to one basis of \(K\).
+At an index with \(z_a\ne0\), vary its row to \(Q_a+tD\),
+\(D\in X_0\cap W_{u_i}\), in the basis and witness together.
+All \(R_j\) remain in the right kernels and the other left spaces
+keep their original basis rows.
+The open minor tests keep every
+corank exact, so all other witnesses stay fixed.
+The differential of this witness equation sends
+\(D\) to \(D(z_a,\cdot)|_{P'}\), of rank at least
+\(h-j_*+j_i-J_{\rm ker}-(n-l')\): the full kernel lies in
+\(W_{u_i}\cap W_{z_a}\), since \(u_i\notin R_i\).
+Projective normalization contributes zero at a solution.
+
+The equations thus cost these ranks independently.
+Subtracting the
+\(j_i^2-1\) witness parameters from the rank and derivative conditions
+leaves at least \(l'-(j_*-j_i)-J_{\rm ker}\) conditions per direction.
+Allow \(L(n-1)\) parameters for the directions and subtract at least
+\(Lt\) when projecting to \(K\), by
+Lemma~\ref{lem:project-fiber}.
+Since \(j_*<2LS\), this gives the claim.
+\end{proof}
+
+\begin{lemma}[Elimination of the bad Schur directions]\label{lem:schur-exclude}
+Under the hypotheses at a fixed parameter point of Lemmas~\ref{lem:initial-pencil}
+and~\ref{lem:selected-points}, outside a locus of \(K\)'s of codimension
+greater than \(n+1+p\) there is a set \(A\) of dimension less than
+\(d_{\rm exc}\) off which the full and restricted Schur differentials are onto
+at positive corank.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:selected-points} with \(L=64\),
+\(P'=P_{\CC}\), \(\dim P'\ge p-1\), and \(t\ge d_{\rm exc}\).
+The codimension is at least \(64(p-1-J_{\rm ker}-128S-{d_{\rm pl}})>n+1+p\).
+After this exclusion take \(A\) to be the union of the fiberwise
+closures of the failed restricted Schur directions, the directions
+where \(W_{\CC}u\ne X_{\CC}^*\), and the directions satisfying \(Q(u,u)=0\) for all \(Q\in K\)
+with \(W_{\CC}u=X_{\CC}^*\).
+Their dimensions are less than \(d_{\rm exc}\) by the tuple estimate and
+Lemmas~\ref{lem:ordinary-direction} and~\ref{lem:initial-pencil}.
+Surjectivity from \(P_{\CC}\) implies surjectivity from
+\(X_{\CC}\) at the same direction.
+\end{proof}
+\begin{lemma}[Two-direction count for the cubic columns]\label{lem:four-tuples}
+After the exclusions of Lemma~\ref{lem:schur-exclude}, the locus of
+\(K\)'s with a \(d_{\rm exc}\)-dimensional or larger piece of exact-corank-\({r_{\rm hi}}\)
+directions off its exceptional set on which every right pair fails
+\eqref{eq:cubic-columns} has codimension at least
+\(2n-4p-2{r_{\rm hi}}^2-2{r_{\rm hi}}-2{d_{\rm pl}}>n+1+p\).
+\end{lemma}
+\begin{proof}
+All-pairs failure is constructible: write each cubic minor in coordinates
+of the right pair in a kernel frame and set all its coefficients to zero.
+For a failure piece of dimension \(t\ge d_{\rm exc}\), apply the directness
+and joint rank count of Lemma~\ref{lem:selected-points} with \(L=2\)
+and \(j_1=j_2={r_{\rm hi}}\).
+For fixed eligible directions their two coranks
+cost \(2{r_{\rm hi}}^2\).
+Choose one pair from each selected right frame.
+At one direction write
+\[
+ u'_j=(Q_a(\beta_j,\beta_j))_a,\qquad
+ v_j=(Q_c(\upsilon_\nu,\beta_j))_{c,\nu}.
+\]
+The row variations in this basis allow each left row to move independently in
+\(X_0\cap W_u\), of dimension \(h-{r_{\rm hi}}\).
+Freeze its two linear
+evaluations \(Q(\upsilon_\nu,\cdot)|_P\).
+The resulting row variations form a
+space \(V_0\) of dimension at least \(h-{r_{\rm hi}}-2p\).
+The full collection
+of frozen evaluations maps \(P\) onto \(\CC^{2{r_{\rm hi}}}\), since these
+coordinate forms are part of the surjective restricted Schur
+differential.
+
+If the selected pair fails, there is a nonzero projective
+\({r_{\rm hi}}\)-by-\(2{r_{\rm hi}}\) matrix \(\Lambda\) with
+\((\Lambda v_j)\cdot u'_j=0\) on every active label.
+At most \(p-1\) labels have \(\Lambda v_j=0\), since any \(p\)
+of the \(\beta_j\) span \(P\).
+After also dropping the zero cutoff functions
+at least \(k_{\rm list}\) labels remain.
+Their squares span
+\(V_0^*\), by Proposition~\ref{row:scalar-kernel}.
+Pick a basis there.
+Each of the selected equations is a nonzero functional of its own
+\({r_{\rm hi}}\) freely variable scalar evaluations of the left rows.
+The
+equations therefore cost at least \(\dim V_0\), and the projective
+witness uses \(2{r_{\rm hi}}^2-1\) dimensions.
+This bound holds on every
+nonempty fiber of the frozen evaluations and is unchanged on passing
+from left frames to planes.
+
+For the two independent row choices the total cost is at least
+\[
+   2{r_{\rm hi}}^2+2(h-{r_{\rm hi}}-2p-2{r_{\rm hi}}^2+1)-2(n-1)+2t
+   \ge 2n-4p-2{r_{\rm hi}}^2-2{r_{\rm hi}}-2{d_{\rm pl}} .
+\]
+Here the ordered tuples over every such \(K\) have dimension at
+least \(2t\).
+After the Grassmannian exclusion, take the closure
+of the remaining all-pairs-failure directions of exact corank \({r_{\rm hi}}\)
+and adjoin it to the exceptional set of Lemma~\ref{lem:schur-exclude}.
+The resulting set \(A\) still has dimension less than \(d_{\rm exc}\).
+The cubic assertion is used only at exact corank \({r_{\rm hi}}\).
+\end{proof}
+\subsection{Real high corank on a prescribed subspace}
+
+\begin{lemma}[A real high-corank direction]\label{lem:high-corank}
+At a fixed parameter point, every real \(({d_{\rm pl}}+1)\)-plane \(D\subset X\) of
+\eqref{eq:fixed-pencil-sizes} contains a nonzero \(u\) for which
+\(\mathsf{M}(u)\) has corank at least \(96\).
+\end{lemma}
+\begin{proof}
+The symbol \(\mathsf{M}(u):X\to K^*\) is given by \((\mathsf{M}(u)\upsilon)(Q)=Q(u,\upsilon)\).
+Since \(\dim X=\dim K=n\), real bases identify \(u\mapsto \mathsf{M}(u)\)
+with a linear pencil of real \(n\times n\) matrices.
+Write \(M(n,{r_{\rm hi}})\) for the greatest dimension of a real matrix space of
+this size whose nonzero elements have corank less than \({r_{\rm hi}}\).
+For the even threshold \({r_{\rm hi}}=96\), Theorem~3.1 and its bound (3.1) in \cite{yang-wang-matrix} give
+\[
+ M(n,{r_{\rm hi}})\le {r_{\rm hi}}+{r_{\rm hi}}^2\log_2(n+{r_{\rm hi}}-1).
+\]
+Indeed, at most \({r_{\rm hi}}\) of the \(2{r_{\rm hi}}-1\) integers \(n+j\), \(|j|<{r_{\rm hi}}\), are even,
+and their valuation coefficients are at most \({r_{\rm hi}}\).
+Since \(n+95<2n\), Lemma~\ref{lem:budget-pencil} gives
+\(\dim D={d_{\rm pl}}+1>M(n,{r_{\rm hi}})\) throughout \(n\ge2^{256}\).
+
+Apply the prescribed-subspace corollary
+\cite[Corollary~3.4]{yang-wang-matrix} to this pencil on \(D\).
+If the restricted map \(u\mapsto \mathsf{M}(u)\) has a nonzero kernel vector,
+its matrix is zero and has corank \(n\).
+Otherwise the image has
+dimension \(\dim D>M(n,{r_{\rm hi}})\), so some nonzero matrix in it has
+corank at least \({r_{\rm hi}}\) and its preimage is nonzero.
+\end{proof}
+
+\subsection{The quadratic test on definite planes and real constant-rank submanifolds}
+
+\begin{lemma}[Tuples of characteristic directions of prescribed sign]\label{lem:signed-groups}
+At a parameter point of Proposition~\ref{prop:pencil-exceptions} fix a unit
+stress \(\tau\in K\) and a sign.
+On a real \({k_{\rm pl}}\)-plane of that
+strict sign there are \(N_{\rm grp}=\lfloor n/(17{r_{\rm hi}})\rfloor\) exact-corank-\({r_{\rm hi}}\)
+directions, each transverse on the plane and carrying a right pair
+as in \eqref{eq:cubic-columns}.
+The \(2N_{\rm grp}\) physical covectors on the residual space
+are independent in \(E^*\).
+\end{lemma}
+\begin{proof}
+The inertia bound gives a nonempty open set of real \({k_{\rm pl}}\)-planes of
+the prescribed definite sign.
+The real locus of \(A\) has dimension
+at most \(\dim_{\CC} A<n-{k_{\rm pl}}\); planes through one point have dimension
+\(({k_{\rm pl}}-1)(n-{k_{\rm pl}})\).
+Hence the planes meeting that locus form a null set
+in the real Grassmannian.
+Off \(A\), each positive-corank stratum of
+real directions is smooth by the Schur submersion.
+The incidence of
+its points and the real planes through them is a smooth Grassmann
+bundle.
+Regular values of its plane projection give transverse
+intersections, since plane variations give all directions normal
+to the plane.
+Sard's theorem excludes a null set for each of the
+finitely many ranks.
+Choose a definite plane \(D_\tau\) outside them.
+
+Lemma~\ref{lem:high-corank} gives a real direction there of corank
+\(j\ge {r_{\rm hi}}\).
+At that point the Schur differential on
+\(\mathbb P D_\tau\) is onto by transversality.
+In its real submersion coordinates small Schur
+matrices of rank \(j-{r_{\rm hi}}\) give exact-corank-\({r_{\rm hi}}\) directions.
+They lie on a smooth real submanifold of dimension \({k_{\rm pl}}-1-{r_{\rm hi}}^2\), disjoint
+from \(A\) and still of the prescribed sign.
+
+Keep the parameter point and \(C:W\to E\) fixed.
+If previous covectors on the residual space span
+\(S_0\subset E^*\), set \(D_0=C_{\CC}^*S_{0,\CC}\subset W_{\CC}^*\).
+For \(\upsilon \in R_u\) one has \(C^*\lambda_u(\upsilon)=[u\upsilon]\) by the defining
+identity \(\lambda_u(\upsilon)(CQ)=Q(u,\upsilon)\).
+Lemma~\ref{lem:ordinary-direction}
+bounds by \(2J_{\rm ker}+2N_{\rm grp}+2\) the dimension of the directions for which
+\([u\upsilon]\in D_0\) for some \(\upsilon \ne0\).
+This is smaller than
+\({k_{\rm pl}}-1-{r_{\rm hi}}^2\).
+Choose the next point on the constant-rank submanifold outside their
+closure.
+Its whole right kernel maps injectively modulo
+\(S_{0,\CC}\).
+At this real point one cubic minor is a nonzero
+polynomial in the right pair.
+In real frames it is nonzero for
+some real pair, whose covectors on the residual space are therefore independent
+modulo \(S_0\).
+Induct and normalize each pair in its positive
+physical normal Gram.
+A change of real pair basis preserves the
+column span and all tests of independence in the dual of the residual space.
+\end{proof}
+
+\subsection{The derivative of the symbol and the Gaussian phase}
+
+\begin{lemma}[The cubic derivative and its parameter image]\label{lem:cubic-jets}
+At a parameter point with a specified unit stress use the direction tuples of prescribed sign of
+Lemma~\ref{lem:signed-groups}.
+If the coefficient values at that parameter point are fixed, variations of their first angular derivatives
+prescribe, simultaneously in all groups, the real and imaginary parts of \(f_a(X_c)\) and \(f_a(\bar X_c)\),
+where \(X_c=Q_c(\upsilon_1+i \upsilon_2)\) and \(f_a\) is the spatial transport covector.
+The failed array test in any one group has real codimension at least \(3916\).
+\end{lemma}
+\begin{proof}
+Use the independent evaluations of Lemma~\ref{lem:signed-groups} and the value-frozen coefficient variations
+of Lemma~\ref{lem:sphere-jets}.
+Write \(\widehat B\) for the full measured second fundamental form divided by the stage slope, with stress
+kernel \(K\).
+At a fixed \(\xi\) on one such constant-rank submanifold and \(\upsilon \in R_\xi\) let \(e_{\upsilon}\) be
+the unique normal coefficient with \(\widehat B^t e_{\upsilon}=\xi\mathbin{\odot}\upsilon\), where \(\odot\)
+is symmetric product.
+For fixed \(\xi,\upsilon\) and any actual local continuation of a left stress \(Q\), differentiation of
+\(\widehat B Q=0\) gives the covector
+\[
+ f_Q(v)=- (D_vQ)(\xi,\upsilon)=\langle e_{\upsilon},(D_{\upsilon_{\rm
+der}}\widehat B)Q\rangle .
+\]
+Derivative terms from changing the normal row basis multiply \(\widehat B Q=0\).
+Use the same source chart for the phase and this derivative.
+In rescaled coordinates the leading operator differentiating the terminal angle is \(D_{\upsilon_{\rm
+der}}^{\rm fast}=\sum_a d\Psi_{{\rm tor},a}(v)\partial_{\theta_a}\).
+The slowly varying measuring potentials \(\Phi_{\rm meas}\) enter the rows of \(\Gamma_0\) with their actual
+derivatives from their coupled scalar system.
+Consequently the leading value of \(f_Q\) is
+\[
+ \langle e_{\upsilon,H},(D_v^{\rm fast}B_H)Q\rangle+
+ \sum_j m_j\,\lambda(\upsilon)(G'_j)\,Q(\beta_j,\beta_j)\,\beta_j(v).
+\]
+The first term includes the angular terms in the scalar rows from both phase blocks.
+Under variation of the residual coefficients fixing every \(G_j\) at the specified angle it is fixed, as are
+the entire second table, right and left spaces and physical lifts.
+Only the displayed \(G'_j\)'s vary.
+Slow derivatives carry the terminal radius, earlier rotations carry the ratio to their own radius.
+The comparison with the realized physical graph uses the differentiated normalized shape estimates of the
+initial construction.
+
+
+For an orthogonal stress projection \(\Pi=1-\widehat B^\dagger\widehat B\) in a fixed fiber pairing,
+differentiation of \(\widehat B\Pi=0\) and \(\Pi^2=\Pi\) gives \((D_v\Pi)Q=-\widehat
+B^\dagger(D_v\widehat B)Q\) for \(Q\in K\).
+In a coordinate change \(x=\varphi(y)\), \(L=D\varphi\), the covector becomes \(L^t\xi\) and \(X'_a=L^{-1}X_a\).
+Differentiating the contravariant tensor transformation and contracting with the two kernel vectors gives
+\(f'_a(v)=f_a(Lv)+\xi(D^2\varphi[v,X'_a])\): the
+additional term on the other tensor index contains \(Q_a\xi=0\).
+Thus the phase Hessian transforms as \(H'=L^tHL+\xi D^2\varphi\), with \(H'X'_a=f'_a\) and positive imaginary part.
+This is the coordinate rule for the physical phase at the chosen parameter point.
+
+For each label \(j\) the \(2N_{\rm grp}\) evaluations of its single
+\(\delta G'_j\in E\) can be prescribed independently by
+Lemma~\ref{lem:signed-groups}.
+Fix a group and one of its two real
+components in the residual space.
+The resulting scalar inputs map to the contractions
+on \(Q_c\upsilon_\nu\) by the columns \eqref{eq:cubic-columns} multiplied
+by \(m_j\).
+The active columns span, so this map is onto.
+The groups and components in the residual space have independent inputs, all realized
+at fixed coefficient values by \eqref{eq:free-coefficient-jets}.
+For \(\upsilon =\upsilon_1+i \upsilon_2\) write \(f_a=f_{Q_a}\).
+Evaluation on \(Q_c\upsilon\) and \(Q_c\bar \upsilon\)
+is an invertible change of the four resulting real contractions.
+
+On the real \({r_{\rm hi}}\)-dimensional left space put
+\[
+ \Omega_{ac}=f_c(X_a)-f_a(X_c),\qquad
+ T_{ac}=\frac{f_c(\overline X_a)-\overline{f_a(\overline X_c)}}{2i}.
+\]
+The three real alternating matrices \(A=\Re\Omega\), \(B'=\Im\Omega\),
+\(J'=\Im T\) and the real symmetric matrix \(S'=\Re T\) can all
+be varied independently.
+Require \(\operatorname{rank}S'\ge9\)
+and some \(a\) for which the three covectors
+\(A(a,\cdot),B'(a,\cdot),J'(a,\cdot)\) are independent.
+Symmetric rank at most eight costs \(({r_{\rm hi}}-8)({r_{\rm hi}}-7)/2=3916\), by
+choosing the kernel and the nonsingular form on its quotient.
+If the three covectors are dependent for every \(a\), take a
+basis \(e_1,\ldots,e_{r_{\rm hi}}\) and put \(a=e_i\).
+Their values on \(e_{i+1},\ldots,e_{r_{\rm hi}}\) give a
+\(3\)-by-\(({r_{\rm hi}}-i)\) matrix of rank at most two, of codimension
+\({r_{\rm hi}}-i-2\) for \(i\le {r_{\rm hi}}-3\).
+These matrices use disjoint sets
+of independent upper triangular entries, so the total cost is at
+least \(\sum_{i=1}^{{r_{\rm hi}}-3}({r_{\rm hi}}-i-2)=({r_{\rm hi}}-2)({r_{\rm hi}}-3)/2=4371\).
+The two failures thus have union of codimension at least \(3916\).
+\end{proof}
+
+\subsection{Continuing one chart of parameter points with a prescribed sign}
+\begin{lemma}\label{lem:cubic-continued}
+On a compact subset of the chart, one sufficiently small additive coefficient perturbation gives groups of
+directions satisfying the cubic rank conditions for each sign and each unit stress.
+\end{lemma}
+\begin{proof}
+Use the finite additive coefficient ball of
+Lemma~\ref{lem:sphere-jets}, with parameter \(h\).
+By
+Proposition~\ref{prop:pencil-exceptions} the parameters with a
+failed pencil estimate somewhere on the compact parameter set form a null set.
+We bound the derivative failures in the same ball.
+
+Consider the actual tuples \((h,y,\tau,\sigma)\), where
+\(y\in Z_D\), \(\tau\) is a unit vector of \(K_h(y)\), and
+\(\sigma\) is the sign.
+In a local orthonormal frame of the stress
+kernel the spatial, torus and stress variables have total
+dimension \(2n+p-1\).
+At any tuple with good pencil estimates take
+the \(N_{\rm grp}\) groups from Lemma~\ref{lem:signed-groups}.
+Fix their
+definite plane in a spatial trivialization.
+In each Schur chart
+keep the unused angular coordinates constant and solve the \({r_{\rm hi}}^2\)
+entries for the remaining coordinates.
+The implicit function
+theorem gives the directions as smooth functions of the second
+table.
+Choose the continued kernel frames in the same pivots and
+compute their lifts to the residual space and Gram normalizations from that table.
+The signs, cubic minors and independence of the residual covectors persist on an open
+neighborhood of the tuple.
+
+At fixed \(y\), the affine parameter slice fixing all
+\(\mathcal A_j{r_{\rm hi}}(b_j\cdot\theta)\) fixes the second table and hence
+all these choices.
+On that slice \eqref{eq:free-coefficient-jets}
+varies every angular derivative independently.
+Lemma~\ref{lem:cubic-jets} thus makes the continued map to the
+\(N_{\rm grp}\) cubic array factors a submersion in \(h\): at the fixed tuple the value-frozen slice holds
+every chosen kernel frame fixed, and a single independent \(\delta G'_j\) has independently prescribed
+evaluations against all \(2N_{\rm grp}\) residual covectors.
+The cubic-column minor in each group then fills its own array coordinates.
+Stratify the failure in one factor into smooth semialgebraic pieces.
+A tuple at which every group fails belongs to a product of \(N_{\rm grp}\) such pieces, of codimension at
+least \(3916N_{\rm grp}\).
+The parameter submersion preserves this codimension.
+Projection over \(y\) and the unit stress costs \(2n+p-1\) dimensions; the sign is discrete.
+Thus the projected sets in the coefficient ball are null by Sard's theorem and \eqref{eq:group-budget}.
+
+The open neighborhoods just constructed cover all tuples with
+good pencil estimates.
+This subspace is second countable, so a
+countable subcover suffices.
+Choose one \(h\) outside its countably
+many exceptional images and the pencil failure set.
+At each parameter point
+and either sign, every actual unit stress then has at least one
+successful group in a chart of this cover.
+\end{proof}
+\begin{lemma}[A simple right root on a varying pair of left rows]\label{lem:root-pair}
+In a successful group of Lemma~\ref{lem:cubic-continued} there is an interval \(I'\), an oriented real left
+two-plane \(L(t)\), and a fixed complex polarization \(\upsilon =\upsilon_1+i \upsilon_2\) of a real right
+two-plane \(V\).
+The real binary compatibility quadratic \(P_t\) vanishes simply at \([\upsilon]\), its Hermitian matrix \(T\)
+is positive definite, and \(2\Im T_{12}/\sqrt{\det T}\) has a nonzero derivative on \(I'\).
+\end{lemma}
+\begin{proof}
+At a successful group conjugate \(\upsilon\) if necessary so \(S'\) has a positive subspace of dimension at
+least five.
+Conjugation conjugates \(\Omega\) and sends \(T\) to \(-\overline T\).
+In the positive cone choose \(a\) where the three rows are independent, using openness and polynomial density.
+In a maximal \(S'\)-positive subspace containing \(a\) choose \(c_0\) annihilated by the four covectors
+\(A(a,\cdot), B'(a,\cdot), J'(a,\cdot), S'(a,\cdot)\).
+A nonzero \(c_0\) exists by dimension and is independent of \(a\).
+Pick \(c_1\) with \(A(a,c_1)=B'(a,c_1)=0\) and \(J'(a,c_1)\ne0\).
+On the two-plane with ordered basis \(a,c_0+t c_1\), \(\Omega=0\), \(T>0\) for small \(t\), and \(2\Im
+T_{12}/\sqrt{\det T}\) crosses zero transversely.
+Write \(Q_1,Q_2\) for the left stresses with coordinates \(a,c_0+tc_1\) respectively.
+For \(z\) in the complexification of the selected real right plane let
+\[
+ \widehat B^t e_z=\xi\odot z,\qquad
+ f_i^{(z)}(v)=\langle e_z,(D_v\widehat B)Q_i\rangle,\qquad
+ P_t(z)=f_2^{(z)}(Q_1z)-f_1^{(z)}(Q_2z).
+\]
+The map \(z\mapsto e_z\) is complex linear and commutes with conjugation, so \(P_t\) is a homogeneous
+quadratic with real coefficients.
+If \(H Q_i z=f_i^{(z)}\), symmetry of \(H\) on the two specified vectors requires precisely \(P_t(z)=0\).
+At \(z=\upsilon =\upsilon_1+i \upsilon_2\) one has \(P_t(\upsilon)=\Omega_{12}=0\).
+Differentiating both factors and using the reality of \(Q_i\) gives
+\[
+ (dP_t)_{\upsilon}(\bar \upsilon)=2\Re\bigl(f_2^{(\upsilon)}(\overline X_1)-f_1^{(\upsilon)}(\overline
+X_2)\bigr)=-4\Im T_{12}.
+\]
+Since \(\upsilon,\bar \upsilon\) are independent, \(\upsilon +z\bar \upsilon\) parametrizes an affine
+projective chart about \([\upsilon]\).
+Fix a short closed interval \(I'\) of small positive \(t\) on which \(\Im T_{12}\ne0\), \(T>0\), and the
+derivative of \(2\Im T_{12}/\sqrt{\det T}\) is bounded away from zero.
+The projective root is simple throughout \(I'\).
+\end{proof}
+
+\begin{lemma}[A transverse corank-two neighborhood at a fixed ratio of the curl eigenvalue
+magnitudes]\label{lem:broad-detection}
+At a high-corank direction of the prescribed sign from Lemma~\ref{lem:root-pair} there is a
+transverse corank-two neighborhood with a simple nonreal polarization, positive Gaussian
+completion and the prescribed strict sign and speed.
+The ratio \(R\)
+of the positive curl eigenvalue to the absolute negative one has a
+regular level \(R=\rho\) for a positive quadratic irrational \(\rho\).
+On a compact box of its free angular coordinates \(\theta\), the unit
+direction \(u(\theta)\) satisfies, for every unit ambient quadratic form \(q\),
+\[
+       \max_{|\gamma|\le4}|\partial_\theta^\gamma(q\circ u)(\theta)|
+       \ge c>0 .
+\]
+The box at the prescribed level continues smoothly for nearby values of the
+measured shape and its first spatial array.
+Its margins persist for nearby
+choices of stress and of the map on normal coefficients.
+\end{lemma}
+\begin{proof}
+In an affine projective chart write the pencil as
+\(\left(\begin{smallmatrix}A&B\\ C&D\end{smallmatrix}\right)\) at
+the invertible \((n-{r_{\rm hi}})\)-minor \(A\).
+Its Schur differential is onto
+already in the signed slice.
+Thus the full chart has coordinates
+\(\xi=\Xi(Z,y)\), \(Z=D-CA^{-1}B\), with high-corank direction \(\xi_0=\Xi(0,y_0)\).
+Put \({k_{\rm fac}}={r_{\rm hi}}-2\) and use the directions
+\[
+ \xi_\delta(P,Q,y)=\Xi(\delta P Q,y_0+\delta y),
+ \qquad P\in\RR^{{r_{\rm hi}}\times {k_{\rm fac}}},\quad Q\in\RR^{{k_{\rm fac}}\times {r_{\rm hi}}}
+\]
+near full-rank factors.
+At positive \(\delta\) these directions have
+corank two and the full pencil is transverse there by the Schur coordinates.
+Right and left frames in \(\ker Q,\ker P^t\) lift by
+\(v\mapsto(-A^{-1}Bv,v)\), \(\ell\mapsto(-\ell CA^{-1},\ell)\),
+smoothly through \(\delta=0\).
+Choose the limiting planes on the curve
+of Lemma~\ref{lem:root-pair}.
+In these frames its simple root continues
+by the implicit function theorem.
+The Gram inequality \(T>0\), the covectors on the residual space and the prescribed sign persist by continuity.
+
+Compatibility makes the two-dimensional span of \((X_i,f_i)\)
+isotropic, with positive Hermitian matrix \(T\).
+Its sum with its
+conjugate is the complexification of a real symplectic subspace,
+since the two planes pair nondegenerately.
+Choose smooth local
+Darboux pairs in its real symplectic complement and add their
+positive imaginary lines.
+The resulting positive Lagrangian
+projects injectively to the position variables, since a pure
+covector has zero Hermitian norm.
+Its graph gives a smooth
+symmetric \(H\) with \(HX_i=f_i\) and \(\Im H>0\).
+
+For \(U=(\Im H)^{1/2}[X_1,X_2]\) one has \(U^*U=T\).
+The nonzero
+eigenvalues of the curl \(UJU^*\), \(J=\left(\begin{smallmatrix}0&2i\\-2i&0\end{smallmatrix}\right)\),
+are those of \(JT\) with determinant \(-4\det T\) and trace
+\(4\Im T_{12}\).
+Consequently
+\[
+ \sqrt R-1/\sqrt R=2\Im T_{12}/\sqrt{\det T}.
+\]
+This is intrinsic on the oriented simple-root patch: a positive
+left basis change multiplies numerator and denominator by its
+determinant, and root rescaling multiplies both by the same positive
+factor.
+At \(\delta=0\) the ratio depends only on the two kernel
+planes, since all pencil and spatial coefficients are evaluated at
+\(\xi_0\).
+Along the curve the right plane is fixed and the ratio
+has nonzero derivative.
+Choose a positive quadratic irrational \(\rho\) inside its image.
+Some entry
+of a column \(a\) of \(P\) varies the ratio transversely at its
+preimage.
+Solve \(R_0=\rho\) there for this entry on a compact box of
+the remaining variables.
+Multiply row \(a\) of \(Q\) by a scalar
+\(e>0\), writing \(Q_e\) for the result.
+Its kernel is unchanged, so
+the solved entry is independent of \(e\).
+For fixed \(e>0\) the
+solutions for positive perturbation parameter converge smoothly to this one, and
+\[
+ (\Xi(\delta P Q_e,y_0+\delta y)-\xi_0)/\delta
+        \longrightarrow L(PQ_e,y),\qquad L=D\Xi(0,y_0)
+\]
+with \(L\) invertible.
+
+Set \(e=0\) only in \(L(PQ_e,y)\).
+The solved column disappears.
+For every nonzero affine quadratic polynomial \(q\) of degree at most
+two, \(q(L(PQ_0,y))\) is a nonzero polynomial of degree at most four in
+the remaining free entries.
+Indeed the unrestricted column-row products
+represent every matrix of rank at most two.
+Together with \(y\) their
+values contain all coordinate two-planes, which determine an affine
+quadratic after the invertible change \(L\).
+A polynomial identity on
+an open box would hold for all the entries.
+At a fixed interior point its
+derivatives through order four thus distinguish all such \(q\).
+Compactness of the unit coefficient sphere gives a uniform positive lower
+bound.
+It persists first at small fixed \(e>0\), then at small fixed
+\(\delta>0\), by the smooth convergence.
+Returning to homogeneous
+quadratics on unit directions preserves the bound: affine translation
+and dilation induce an invertible map on the polynomials, and radial
+normalization multiplies the evaluations by a positive smooth factor.
+At these fixed openings the intrinsic ratio is regular in the chart of transverse corank-two directions, since
+its pullback has nonzero differential.
+At an invertible \((n-2)\)-minor the four
+corank-two Schur entries have angular differential of rank four.
+Solve
+them for nearby numerical data, leaving \(n-5\) angular coordinates.
+Continue the kernel frames, simple root
+and positive phase by the same pivots and local symplectic completion.
+Choose a remaining coordinate \(s\) with \(\partial_s R>0\).
+On a smaller box its endpoints bracket \(\rho\) with positive gaps,
+so \(R=\rho\) solves for \(s\).
+The other \(n-6\) angular coordinates
+parametrize this level.
+If all derivatives through order four vanished
+there, they would vanish upon composition with the preceding factor
+parameters.
+Hence their lower bound persists on a smaller compact box,
+by compactness of the unit sphere of quadratics.
+The same implicit
+coordinates and their derivatives depend smoothly on the measured shape
+and its first spatial array.
+Shrinking the data neighborhood preserves
+the angular test and the sign, root, phase, speed and curl margins.
+\end{proof}
+
+\subsection{Perturbation to corank two with prescribed sign}
+\begin{proposition}\label{prop:local-characteristics}
+At each point of the compact set \(Z_D\), use the groups of directions from Lemma~\ref{lem:cubic-continued}.
+The local perturbation gives transverse corank-two directions of the prescribed sign.
+The ratio of the curl eigenvalue magnitudes varies, and the quadratic and speed estimates hold with uniform
+strict margins.
+\end{proposition}
+\begin{proof}
+At each signed parameter point apply Lemma~\ref{lem:broad-detection} to a
+successful group of Lemma~\ref{lem:cubic-continued}.
+Hold the
+torus angle fixed as the slow coupling \(\epsilon\) varies from
+zero.
+The finite inverse in \eqref{eq:coupled-potentials}
+makes the matrix of scalar measurements and its true
+first derivatives smooth in the point of the source, angle and coupling.
+Identify nearby unit stress spheres by the polar of orthogonal
+projection.
+The continued boxes thus give the same ratio and
+angular tests at neighboring parameters.
+The compact signed unit
+stress bundle over \(Z_D\) has a finite cover by smaller such
+neighborhoods.
+Their margins and coupling tolerances have positive
+minima, with one fixed box and irrational per entry.
+Section~\ref{sec:initial-immersion}
+chooses the coupling after these bounds for the fixed coefficient field.
+\end{proof}
+
+\section{Estimating the metric and normal data after a perturbation}
+\label{app:terminal-block-formulas}\label{app:perturbation-estimates}
+For the preliminary perturbations in Section~\ref{sec:initial-immersion}, we compute the new metric, its
+normal frame and the change in the second fundamental form.
+Subsection~\ref{sec:coefficient-extension} extends the resulting coefficients on a larger chart.
+
+\begin{lemma}[A perturbation in the preceding normal frame]
+\label{lem:terminal-block-identity}
+In coordinates at the new scale put \(T=D_\beta P\),
+\(g=T^tT\), \(J=Tg^{-1}\), and let \(E\) be an isometric frame
+of \(\ker T^t\).
+Suppose \(g\) is uniformly elliptic, \(T,E,J\) are
+bounded with positive derivatives \(O(\tau)\), and the coefficients
+of \(\beta\) and the Christoffel symbols of \(h\) are \(O(\tau)\)
+through the required orders.
+In stage \(j\) the latter bounds
+follow by scaling the fixed chart by \(r_j\le r_j/r_{j-1}\).
+Write \(E^tH_\beta P/\mu=B_{\rm old}+O(e)\).
+For bounded profiles \(f,c\) let \(D\) differentiate the angles
+with the spatial covectors frozen, and assume
+\(df=Df+O(\tau),\ d^2f=D^2f+O(\tau),\ dc=Dc+O(\tau)\).
+Set \(P'=P+\mu Ef+\mu^2Jc\), and let \(E'\) be the isometric polar
+of the projection of \(E\) to \(\ker(D_\beta P')^t\).
+Then
+\begin{align}
+ \frac{\Gamma_\beta(P')-g}{\mu^2}
+ &=-2\langle B_{\rm old},f\rangle+2\operatorname{sym}Dc
+                  +G(Df,Df)+O(e+\tau+\mu),\label{eq:terminal-block-gram}\\
+ \frac{(E')^tH_\beta P'}{\mu}
+ &= B_{\rm old}+D^2f+O(e+\tau+\mu).\label{eq:terminal-block-shape}
+\end{align}
+Bounds of order \(j\) use at most \(j+2\) derivatives of the
+profiles, frames and incoming first array.
+\end{lemma}
+\begin{proof}
+Since \(H_\beta P=(\nabla^h+\beta)T\), its absolute size is
+\(O(\tau)\) in the prescribed norms.
+Differentiating
+\(T^tEf=0\) gives \(G(T,D_\beta(Ef))=-\langle H_\beta P,Ef\rangle\).
+Differentiating \(T^tJc=c\) similarly gives
+\(G(T,D_\beta(Jc))=\operatorname{sym}Dc+O(\tau)\).
+The quadratic term of the divided metric difference is the Gram
+tensor of \(D_\beta(Ef)+\mu D_\beta(Jc)=E Df+O(\tau+\mu)\).
+These identities prove the first formula.
+
+The first arrays differ by \(O(\mu)\), hence \(E'-E=O(\mu)\) by
+smoothness of the Gram projection and polar, also after the
+prescribed derivatives.
+Against \(H_\beta P/\mu\) this error is
+\(O(\tau)\).
+On the bounded increment \(Ef\) the product rule gives
+\(H_\beta(Ef)=E D^2f+O(\tau)\), and \(H_\beta(Jc)=O(1)\).
+Apply \((E')^t\) to
+\(H_\beta P'/\mu=H_\beta P/\mu+H_\beta(Ef)+\mu H_\beta(Jc)\)
+to obtain the second formula.
+\end{proof}
+
+\begin{proposition}[Estimates for the last perturbation]
+\label{prop:app-terminal}
+At the final stage take \(f=U+d_N/C\) and
+\(\tau=s/r_{m_*-1}\).
+Through order \(J_{\rm init}\) the error of the divided
+metric increment and of the measured second form is at most
+\[
+ K_{\epsilon,J_{\rm init}} C^{-2}
+      +K_{\epsilon,C,J_{\rm init}}(E^{\rm sh}_{m_*-1}+\tau+\mu).
+\]
+\end{proposition}
+\begin{proof}
+In the new coordinates every earlier phase derivative carries
+\(s/r_i\le\tau\), and every slow derivative carries \(s\).
+Consequently the angular derivative assumptions of
+Lemma~\ref{lem:terminal-block-identity} follow from the chain rule
+at every fixed order.
+The metric formula and
+\eqref{eq:final-oscillation} leave exactly
+\(C^{-2}G(Dd_N,Dd_N)\) after subtraction of the prescribed mean.
+In the second form, the multiplier \(A_C\) on the support of
+each component of \(d_N\) is \(1/C\), giving the same factor
+\(C^{-2}\) on its measured acceleration.
+The coefficients and
+angular derivatives of \(d_N\) are bounded independently of
+\(C\) by Lemma~\ref{prop:mean-increment}.
+Other errors follow from
+the two estimates of the lemma, with the preceding bounds of
+Lemma~\ref{lem:preliminary-perturbations}.
+\end{proof}
+
+\subsection{The transport covectors}
+In a chart with an invertible \((n-2)\)-minor write \(\mathsf{M}(\xi)\upsilon=\Pi(\xi\odot\upsilon)\) in stress
+coordinates, continue a left row as \(Q=\ell\Pi\) and take
+\(\widehat B^te_{\upsilon}=\xi\odot\upsilon\).
+Differentiating \(\widehat BQ=0\) gives
+\[
+ -\ell(D_v\mathsf{M})(\xi)\upsilon=\langle e_{\upsilon},(D_v\widehat B)Q\rangle .
+\]
+This identity holds for the true measured shape, including all its
+coefficient and phase derivatives.
+An invertible normal row change
+\(T\widehat B\) replaces the lift by \(T^{-t}e_{\upsilon}\), and the term with
+\(D_vT\) vanishes against \(\widehat BQ=0\).
+The coordinate rule in
+Lemma~\ref{lem:cubic-jets} pulls back \(\Im H\) as a positive form;
+the additional Hessian of the coordinate change is real.
+The limiting map on normal coefficients is the identity on \(E\), so the
+independent covectors on the residual space bound the normal speed below.
+Simplicity
+of the nonreal root keeps its polarization and its conjugate independent.
+These strict tests on smaller compact pivots and the regular ratio
+level of Lemma~\ref{lem:broad-detection} persist for the resulting
+arrays by the preceding comparison.
+Live minors are used only
+where their own cutoff functions are nonzero.

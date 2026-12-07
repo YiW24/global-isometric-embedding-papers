@@ -1,0 +1,175 @@
+\clearpage
+\section*{Notation by part}
+\phantomsection\label{guide:notation}\addcontentsline{toc}{section}{Notation by part}
+\subsection*{Common notation and Part I}
+\begingroup
+\small
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt plus 1fill}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}@{\hspace{.03\linewidth}}>{\raggedright\arraybackslash}p{.70\linewidth}@{}}
+\toprule Symbol & Meaning \\ \midrule
+\endfirsthead
+\toprule Symbol & Meaning (continued) \\ \midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{2}{@{}l}{\textbf{The metric equation and its reference}\quad (Sections~\ref{sec:statement}
+and~\ref{sec:initial-data})}\\*
+\(M,n,g,\delta\) & Source manifold, its dimension, prescribed Riemannian metric, and Euclidean metric on the target.\\
+\(s_j,N,q\) & \(s_j=j(j+1)/2\), \(N=s_n\), \(q=s_{n-2}-1\).
+The \(2n-1\) horizontal and \(q+1\) vertical coordinates give \(N\) ambient coordinates.\\
+\(a,h,\beta\) & Positive conformal weight with compact positive superlevel sets, complete auxiliary metric
+\(h=a^{-2}g\), and one-form \(\beta=d\log a\).\\
+\(F,P,D_\beta P\) & Physical map \(F=aP\), its position in weighted coordinates \(P\), and \(D_\beta
+P=dP+\beta P=a^{-1}dF\).\\
+\(G(A,B),\Gamma_\beta(P)\) & Symmetric pairing \((A^tB+B^tA)/2\), and weighted metric \(G(D_\beta P,D_\beta
+P)=a^{-2}F^*\delta\).\\
+\(\cb,\ |T|_{v,k}\) & Fields with all chart derivatives bounded, including order zero.
+In the scaled norm the order-\(j\) derivative carries weight \(v^j\), \(0\le j\le k\).\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{Finite correction}\quad (Section~\ref{sec:finite})}\\*
+\(J_P,L_N,\mathcal L\) & A right inverse of \((D_\beta P)^t\), a lift to its kernel and the linear strain
+\(\mathcal L V=2G(D_\beta P,D_\beta V)/\mu\).\\
+\(\Pi,P_K,(\cdot)^\dagger\) & In the reduced equation \(P_K\) is the orthogonal stress projection.
+The symbol \(\Pi\) denotes that projection or its components in a chosen stress frame.
+A dagger denotes the Moore--Penrose inverse in the specified metrics.\\
+\(\varepsilon,b,\alpha\) & Defect amplitude, comparison scale for the coefficients and demand, and first
+wavelength exponent.\\
+\(w_1,w_2,v,d_i\) & Wavelengths \(w_1=\varepsilon^\alpha,\ w_2=\varepsilon^{\alpha+2\beta_f}=v\), outgoing
+derivative scale \(v\), and envelope widths \(d_i=\sqrt{w_i}\).\\
+\(\eta,\beta_f\) & Mixed determinant exponent \(\eta=\alpha/4\) and common auxiliary exponent
+\(\beta_f=\eta/(100n^3)\) for the width separation, mesh, neighborhoods and angular contraction.\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{Iteration and the embedding limit}\quad (Section~\ref{sec:history})}\\*
+\(\mathbf z,W(\mathbf z),V,H(\mathbf z)\) & Coefficient pair \(\mathbf z=(c,e)\), displacement \(W(\mathbf
+z)=\mu J_0c+A_*e\), correction at the smoothed state, and defect \(H(\mathbf
+z)=\mu^{-2}(h-\Gamma_\beta(P_0+\mu W(\mathbf z)))\).
+The demand is \(H(S_b\mathbf z)/x\).\\
+\(S_b,\rho_{\rm coef},\rho_0\) & Smoother at scale \(b\), radius for the coefficient pair, and tolerance for
+the physical displacement in rescaled coordinates.\\
+\(J_{\rm init},J_*,h_0\) & Finite input order of Proposition~\ref{prop:one-history}, largest order reserved
+for initial installation, and initial defect threshold uniform for the prescribed class.\\
+\(r,M_r,K_r,t_r\) & Index of derivative order, incoming derivative order, order in which that derivative
+level's displacements are summable, and threshold for increasing the derivative order.
+\(x_0=h_0=t_0\) is the first amplitude.\\
+\(\lambda,u\) & At level \(r\), \(\lambda=x^{1/M_r}\), \(u=\lambda^{14}\) and \(b=\lambda^{15}\).
+The outgoing scale \(v=x^{\alpha_r+2\beta_f}\) satisfies \(u_+\le v\) at \(x_+=x^{7/3}\).\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{Local wave calculations}\quad (Sections~\ref{app:schwartz},
+\ref{app:local-waves} and \ref{app:quadratic-products})}\\*
+\(t\) & Expansion parameter \(t=\sqrt{\varepsilon}\).
+A coarse-wave factor has weight one and a fine-wave factor has weight two.\\
+\(X_{\rm o},X_{\rm f},E_{40}\) & Coarse and fine single-phase wave sums, and the constant Fourier coefficient
+from the coarse fields at fourth order.\\
+\(Y_{\rm o},Z_{\rm o},V_{\rm sp}\) & Second- and third-order coarse corrections in
+Section~\ref{app:quadratic-products}, and one wave position in Lemma~\ref{lem:single-phase-wave}.\\
+\(z,Y,H,m_{\rm osc}\) & Wave center, local variable \(Y=(x-z)/d\), complex quadratic phase matrix with
+positive imaginary part, and signed carrier multiplicity \(1\le |m_{\rm osc}|\le4\).\\
+\(\rho,p_j,L\) & Fixed quadratic irrational curl ratio, weighted Schwartz norm through total order \(j\), and
+response depth.\\
+\(j_{\rm in},N_{\rm node},R_i^{\rm pkt}\) & Input order for a pure response, node count in one cubature box,
+and support radius \(R_i^{\rm pkt}=d_i\varepsilon^{-\beta_f}\) for a label of width \(i\).\\
+\end{longtable}
+\endgroup
+\medskip
+\subsection*{Part II and the geometric appendices}
+\begingroup
+\small
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt plus 1fill}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}@{\hspace{.03\linewidth}}>{\raggedright\arraybackslash}p{.70\linewidth}@{}}
+\toprule Symbol & Meaning \\ \midrule
+\endfirsthead
+\toprule Symbol & Meaning (continued) \\ \midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{2}{@{}l}{\textbf{The reference embedding}\quad (Section~\ref{sec:initial-data})}\\*
+\(U_{\rm bg},T_{\rm bg},E\) & Fixed horizontal background \(a^{-1}F_{\rm pre}\), its bounded weighted first
+array, and the rank-\(n\) bundle \(E=\RR\oplus(\im T_{\rm bg})^\perp\).\\
+\(\iota,Z_\iota,h_\iota\) & Fixed short physical embedding, its possibly unbounded weighted position
+\(Z_\iota=a^{-1}\iota\), and horizontal target \(h-\Gamma_\beta Z_\iota\).\\
+\(\eta_{\rm emb},\delta_{\rm emb},\mathcal N_{\rm init}\) & Pointwise value tolerance, uniform derivative
+tolerance, and common initial isometry of all normal coordinates.\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{Measurements, energy and characteristic neighborhoods}\quad
+(Sections~\ref{sec:actual} and~\ref{sec:residual-pencils}; Section~\ref{sec:dimension})}\\*
+\(X,V_x,Q\) & Cotangent space \(X=T_x^*M\), space of contravariant symmetric tensors \(V_x=\Sym^2(T_xM)\), and
+a tensor tested against the measurement rows.\\
+\(p,\ell,\Psi,\TT^p\) & \(p=\lfloor n/20\rfloor\), \(\ell=\lfloor p/5\rfloor\).
+The scalar potentials \(\Psi=(\Psi^0,\Psi^1,\Psi^2)\) have widths \(p-2\ell,\ell,\ell\).
+The angle lies in the \(p\)-torus.\\
+\(\theta,\theta_j,\omega_{ilb}\) & Model torus angle, original character angle \(b_j\cdot\theta\), and a
+shared character on the terminal wave axis \(i\).
+The preliminary rotation angle is \(\varphi^{\rm pre}_i=\phi_i/r_{\nu(i)}\).\\
+\(b_j,\beta_j,m_j\) & Integral character row, its covector on the source \(\beta_j=d(b_j\cdot\Psi)\), and cutoff.
+The evaluation on a stress \(Q\) is \(m_j Q(\beta_j,\beta_j)\).\\
+\(\rho^{\rm grp}_g,\rho^{\rm blk}_a,\tau_o,\tau_R\) & Replacement cutoffs for old group \(g\) and auxiliary
+phase block \(a\), with their respective determinant thresholds.\\
+\(\vartheta_a,\gamma_i,\widehat\gamma_i,\lambda_i,t_H\) & Block availability, diagonal projector weight,
+truncated weight, normalized weight, and gap selecting a set of indices \(H\).\\
+\(\mathbf v_i,C_{\rm mix},\sigma_V\) & Vandermonde column, fixed mixing matrix and lower singular-value bound
+for any selected family of columns.\\
+\(\Gamma_0,W\) & The \(q\) independent scalar measurements and their common kernel \(W=\ker\Gamma_0\), of
+dimension \(2n\).\\
+\(Z\) & Full model parameter space \(M\times\TT^p\); the coefficient fields depend on the slow base point
+\(x\in M\).\\
+\(\mathcal A_j,C_{\mathcal A},\mathcal B,K\) & Free residual coefficient \(\mathcal
+A_j:M\to\operatorname{Hom}(\RR^4,E)\), induced surjection \(C_{\mathcal A}:W\to E\), full normal measurement
+\(\mathcal B\), and stress space \(K=\ker\mathcal B=\ker C_{\mathcal A}\) of dimension \(n\).\\
+\(\mathsf{M}(\xi),p(\xi)\) & The square symbol \(\upsilon \mapsto[Q\mapsto Q(\xi,\upsilon)]\) on covectors for
+\(Q\in K\), and its determinant in the chosen frames.\\
+\(S,\Delta_o,d,m,\Delta\) & \(S=\lceil\sqrt n\rceil\), bound \(\Delta_o=4S\) on old mixed entries per row,
+upper bound on the number of perturbed rows \(d=10\), omission allowance \(m=14\), and bound on mixed entries
+per formal row.\\
+\(L_{\rm list},J_{\rm ker}\) & Maximum short-list length \(10000(\Delta+1)\) in Appendix~\ref{app:sparse}, and
+kernel-dimension allowance in \eqref{eq:fixed-parameter-ranks}.\\
+\(N_{\rm grp},d_{\rm exc}\) & Number \(\lfloor n/1632\rfloor\) of groups at corank \(96\), and exceptional-set
+dimension threshold \(n-\lfloor n/100\rfloor\) in Appendix~\ref{app:pencil}.\\
+\(a_{\rm sam},r_{\rm sam},b_{\rm ker}\) & Dimension after projection in the sampling test, rank of the tested
+array, and number of independent annihilating forms used in the kernel estimate.\\
+\(t_{\rm I},r_I,L_{\rm sep}\) & Number of generators in the inertia test, required inertia index, and minimum
+count of distinguishing integral labels.\\
+\(r_{\rm hi},k_{\rm pl},d_{\rm pl}\) & Prescribed high corank \(96\), dimension of a definite plane, and its
+projective dimension \(k_{\rm pl}-1\).\\
+\(b_{\rm cut},\upsilon\) & Truncation scale for the selector weights and right covector in the pencil
+calculation, respectively.\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{Supports and coupled potentials}\quad (Sections~\ref{sec:actual}
+and~\ref{sec:initial-immersion})}\\*
+\(\mathcal K_A,O_A,O'_A\) & Closed core for index set \(A\) and its two successive open enlargements.
+The selected row \(i_A\) belongs to \(A\); its color is \(\operatorname{col}(A)=|A|\).\\
+\(\zeta_A,\chi_A,z_i\) & Wave selector, coupling cutoff equal to one near its support, and total wave
+amplitude cutoff \(\sum_{i_A=i}\zeta_A\).\\
+\(D_G,F_{G,j},\omega^{\rm copy}_{G,j}\) & Cancellation support for template group \(G\), protected wave
+support in its copy \(j\), and weight allocating a Fourier coefficient to that copy.\\
+\(\tau_i,\sigma_i,A_{C,i}\) & Strength cutoff, axis strength \(\sigma_i=[\tau_i+(1-\tau_i)/C]^{-1}\), and
+forward multiplier \(A_{C,i}=1/\sigma_i\).\\
+\(\Phi^0,\Phi^\epsilon,\mathcal C_\nu,L_{\rm pot}\) & Uncoupled and coupled potentials, selector sum for color
+\(\nu\), and linear coupling operator in \eqref{eq:coupled-potentials}.\\
+\(D_t,\alpha_i^\epsilon,\beta_\gamma\) & Actual differential in slot \(t\) of a quintuple, differential of the
+target potential, and source differential of its specified character.\\
+\(c_t^{(4)},\mathcal M^{(4)}_j\) & Five finite-difference weights and their moments in
+Lemma~\ref{prop:mean-increment}.\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{Initial immersion}\quad
+(Section~\ref{sec:initial-immersion}; Section~\ref{sec:finite})}\\*
+\(I_j,\nu(i),m_*\) & Indices of the preliminary scalar measurements placed together at stage \(j\), stage of
+row \(i\), and total number \(m_*=\lceil\log_2(q+1)\rceil+1\) of stages.\\
+\(\kappa_i,r_i,\mu_i,\Lambda_{\rm sh}\) & Stage ratio (distinct from the iteration threshold \(t_r\)), radius
+\(r_i=r_0\mu_i\), slope \(\mu_i=\prod_{l\le i}\kappa_l\), and common shape scale \(\Lambda_{\rm
+sh}=\mu_i/r_i=1/r_0\).\\
+\(B_{\rm sq},B_{\rm old},B_0\) & Baseline matrix of scalar squares in Section~\ref{sec:actual}, incoming model
+second form in Section~\ref{sec:initial-immersion}, and full measured second form at the rescaled reference
+for Section~\ref{sec:history}.\\
+\(E^{\rm sh}_i,e_i\) & Scalar error in the normalized shape at stage \(i\), and a transported unit normal
+vector in the index-\(i\) coordinate.\\
+\(s,\mu,P_*,P_0\) & Terminal radius and slope, initial position, and reference position in rescaled coordinates.
+The rescaling \((a,h,P_*)\mapsto(sa,s^{-2}h,P_*/s)\) preserves the physical map.\\
+\(\epsilon,H_{\rm av},C,A_C\) & Fixed potential-coupling parameter, mean metric increment from the initial
+perturbations, strength of the cancellation axes, and the associated map on normal coefficients.
+The running defect amplitude is written \(\varepsilon\).\\
+\end{longtable}
+\endgroup

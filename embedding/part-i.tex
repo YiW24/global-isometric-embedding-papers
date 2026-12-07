@@ -1,0 +1,1608 @@
+\part{From normal data to an isometric embedding}\label{part:analysis}
+\section{The finite correction and its hypotheses}\label{sec:finite}\label{sec:correction-estimates}
+In this part the reference, measurement bounds and signed characteristic neighborhoods are given.
+We first state the correction at one scale, prove it in
+Sections~\ref{app:schwartz}--\ref{app:quadratic-products}, and then iterate it in Section~\ref{sec:history}.
+Part~\ref{part:geometry} constructs a reference satisfying the hypotheses.
+The five inputs of Definition~\ref{def:finite-class} control, in order, the chart cover (D1), the tangent and
+normal lifts (D2), real characteristic neighborhoods (D3), both signs of the wave response (D4), and scaled
+derivatives (D5).
+At a current position \(P=P_0+\mu W\), write
+\[
+ T=D_\beta P,\qquad H=H_\beta P=(\nabla^h+\beta)T,\qquad
+ \mathcal L V=L_{\beta,P}V=2\mu^{-1}G(T,D_\beta V).
+\]
+The tensor \(H=a^{-1}\operatorname{Hess}^h(aP)\) is symmetric.
+Choose a right inverse \(J_P\) of \(T^t\) and an isomorphism
+\(L_N:\mathcal E\to\ker T^t\) from a Euclidean coefficient bundle.
+Regard \(B=\mu^{-1}L_N^tH\) as a map to \(\mathcal E\).
+
+\begin{lemma}[Normal reconstruction]\label{prop:finite-normal-recovery}
+Suppose \(B\) is onto.
+For a covector \(c\) put
+\[
+ \mathcal D_Pc=G(T,D_\beta(J_Pc))
+ =\operatorname{sym}\nabla^h c+2\beta\odot c-\langle H,J_Pc\rangle .
+\]
+The position \(V=\mu J_Pc+L_Ne\) satisfies
+\(\mathcal L V=2\mathcal D_Pc-2B^te\).
+For a target \(S\), taking
+\(e=(B^t)^\dagger(\mathcal D_Pc-S/2)\) gives
+\[
+ \mathcal L V-S=2\Pi(\mathcal D_Pc-S/2),\qquad
+ \Pi=P_{\ker B}.
+\]
+Here the projection uses the spatial pairing.
+\end{lemma}
+\begin{proof}
+Differentiate \(T^tJ_Pc=c\) and \(T^tL_Ne=0\).
+Since
+\(H=(\nabla^h+\beta)T\), their symmetrized derivatives give the
+displayed tangential term and \(G(T,D_\beta(L_Ne))=-\mu B^te\).
+The residual formula follows from \(B^t(B^t)^\dagger=I-\Pi\).
+\end{proof}
+
+In particular any tensor \(w\) with \(\Pi w=0\) has the pointwise
+normal correction
+\begin{equation}\label{eq:normal-lift-chart}
+ \mathcal N(w)=\tfrac12 L_N(B^t)^\dagger w,\qquad
+ \mathcal L\mathcal N(w)=-w .
+\end{equation}
+It vanishes off \(\operatorname{supp} w\); its scaled derivative
+bounds follow from the measured lower singular-value bound for the row matrix and the bounds on \(L_N\).
+
+\begin{definition}[Data for the finite correction]\label{def:finite-class}
+Fix \(0<b\le1\).
+The comparison constants consist of the bounds in the following five conditions.
+Bounds on a family of charts or parameters are uniform over that family.
+\begin{enumerate}
+\item[(D1)] \textit{Charts and cutoffs.} Use a cover by smaller chart domains with uniform extensions, bounded
+changes of coordinates and a partition by squares of smooth functions.
+The enlarged domains are disjoint within each of finitely many classes.
+Each chart has a uniformly bounded number of characteristic neighborhoods.
+See Propositions~\ref{prop:normalize} and~\ref{prop:signed-characteristics}.
+\item[(D2)] \textit{Tangent and normal maps.} The Gram matrices are uniformly elliptic.
+Use the lifts \(J_P,L_N\) and the surjection \(B\) of Lemma~\ref{prop:finite-normal-recovery}, with a uniform
+lower bound on its nonzero singular values.
+The initial bounds are obtained in Proposition~\ref{lem:rescaled-estimates}; Lemma~\ref{lem:history-tube}
+controls their persistence.
+\item[(D3)] \textit{Characteristic neighborhoods.}
+\begin{description}\setlength{\itemsep}{1pt}
+\item[(D3a)] The selected corank-two directions have the Schur transversality, normal speed and positive
+Gaussian bounds of Proposition~\ref{prop:signed-characteristics}.
+The full neighborhoods lie inside their pivot domains.
+\item[(D3b)] The phase coefficients are bounded there.
+The right polarization is simple and nonreal, and the complex phase matrix \(H\) has uniformly positive \(\Im H\).
+\item[(D3c)] The ratio of the positive curl eigenvalue to the absolute value of the negative one has a regular
+level at a member of a fixed finite list of positive quadratic irrationals.
+\item[(D3d)] This level has \(n-6\) free angular coordinates.
+Its box continues smoothly when the measured shape and its first spatial derivative vary near their given
+values, with uniform margins on the selected compact sets.
+\item[(D3e)] On the box of directions \(u(\theta)\), every unit ambient quadratic form \(q'\) satisfies
+\(\max_{|\gamma|\le4}|\partial_\theta^\gamma(q'\circ u)|\ge c>0\).
+See Lemma~\ref{lem:broad-detection} and Proposition~\ref{prop:local-characteristics}.
+\end{description}
+\item[(D4)] \textit{Both signs.} In each chart and for every unit stress, two of the parameter neighborhoods
+from (D3) give opposite signs.
+Each signed evaluation has magnitude bounded below on its selected parameter support by a common positive constant.
+Proposition~\ref{prop:signed-characteristics} gives the supports and lower bounds.
+\item[(D5)] \textit{Derivative and demand bounds.}
+\begin{description}\setlength{\itemsep}{1pt}
+\item[(D5a)] For \(A_{\rm pr}\in\{B,P_K,\mathsf M\}\), one has \(\|A_{\rm pr}\|_\infty\le C_0\) and
+\(\|\partial^j A_{\rm pr}\|_\infty\le C_jb^{1-j}\) for \(j\ge1\).
+\item[(D5b)] For \(DB,J_P,L_N\), the zeroth-order coefficients of \(\mathcal D_P\), the demand \(D\) and the
+other smooth coefficients, the bound is \(b^j\|\partial^j A_{\rm low}\|_\infty\le C_j\).
+These coefficient estimates include the mixed angular derivatives used in the formulas.
+\item[(D5c)] The absolute arrays through derivative orders one, two and three and the lifts have common
+low-order bounds.
+The fixed coefficient arrays, \(\beta\) and the scalar measuring potentials have global bounds at every order.
+Proposition~\ref{lem:rescaled-estimates} gives the reference estimates; Proposition~\ref{prop:one-history}
+gives the estimates after smoothing.
+\end{description}
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Finite correction]\label{thm:finite}
+Fix \(0<\alpha\le2^{-15}\), an integer output order \(k\ge0\), and the numerical comparison bounds in (D1)--(D5).
+These determine finite input orders and, from the bounds through those orders, constants \(C_k>0\) and
+\(\varepsilon_*>0\).
+Choose the inputs as follows.
+\begin{enumerate}
+\item take data satisfying (D1)--(D5) with the prescribed comparison bounds;
+\item choose \(0<\varepsilon\le\varepsilon_*\), set
+\[
+ \beta_f=\alpha/(400n^3),\quad w_1=\varepsilon^\alpha,\quad
+ w_2=v=\varepsilon^{\alpha+2\beta_f},\quad d_i=\sqrt{w_i},
+\]
+and assume \(d_1/b\le\varepsilon^{g_0}\), where \(g_0=\alpha/32\);
+\item take a global weighted tensor \(D\in\cb\) satisfying the demand bounds in (D5).
+\end{enumerate}
+For every such choice there exists \(V\in\cb\) such that
+\[
+ \|V\|_\infty+|D_\beta V|_{v,k+2}\le C_k\varepsilon^{2/5},\qquad
+ |\varepsilon D-L_{\beta,P}V-\Gamma_\beta(V)|_{v,k}\le C_k\varepsilon^{12/5}.
+\]
+The same \(V\) has the form \(V=\mu J_Pc+L_Ne\), with
+\(|c|_{v,k}+|e|_{v,k}\le C_k\varepsilon^{2/5}\).
+
+\emph{Uniformity.} The input orders and constants do not depend separately on \(\mu^{-1}\), a positive lower
+bound for \(a\), or the total number of charts.
+\end{theorem}
+
+The local equations, the choice of phases and the expansion of the strain are proved next.
+The proof of Theorem~\ref{thm:finite} is completed at the end of Section~\ref{app:quadratic-products}.
+
+\section{Local equations at a corank-two characteristic}
+\label{app:schwartz-site}\label{app:schwartz}
+We solve the local equations at a selected corank-two direction and estimate the effect of spatially varying
+coefficients.
+Section~\ref{app:local-waves} uses these estimates for a single oscillatory phase.
+
+Write \(\mathcal B=\mu^{-1}L_N^tH_\beta P\) for the current measured
+shape.
+In coordinates \(\mathcal D_P\) is \(\operatorname{sym}\partial\)
+plus a zeroth-order term.
+Projecting this term onto the stress rows
+gives the lower coefficient \(A_{\rm low}\) in the Taylor estimate below, with the scaled
+bounds of Definition~\ref{def:finite-class}.
+For a scalar carrier
+\(\mathsf a\) and a covector \(c\),
+\[
+ \mathcal D_P(\mathsf a c)
+       =d\mathsf a\odot c+\mathsf a\mathcal D_Pc .
+\]
+The velocity of a full ambient position is \(D_\beta V\), with
+\(D_\beta(\mathsf a V)=d\mathsf a\,V+\mathsf a D_\beta V\).
+
+In Sections~\ref{app:schwartz}--\ref{app:quadratic-products}, take \(0<\varepsilon<1\) and set
+\[
+ \eta=\frac{\alpha}{4},\qquad \beta_f=\frac{\eta}{100n^3},\qquad
+ w_1=\varepsilon^{\alpha},\quad w_2=v=\varepsilon^{\alpha+2\beta_f},\quad d_i=\sqrt{w_i}.
+\]
+The coefficient scale \(b\le1\) satisfies \(d_1/b\le \varepsilon^{g_0}\),
+where \(g_0=\alpha/32\).
+The spatial mesh is \(d_i \varepsilon^{\beta_f}\),
+the angular and radial parameters contract by \(c_0\varepsilon^{\beta_f}\),
+and the radius of the enlarged neighborhood is a fixed multiple of \(d_i \varepsilon^{-\beta_f}\).
+All finite orders are chosen before the upper threshold on \(\varepsilon\).
+In the local wave formulas \(B\) denotes the complex right
+polarization of the right kernel, and \(H\) is the symmetric
+phase matrix with \(\Im H>0\).
+
+Here are the data in the two projected equations.
+Choose smooth left kernel rows \(Q_1,Q_2\) of the reduced symbol, and take the polarization \(B\) just defined.
+Put \(X_i=Q_i B\).
+For the normal coefficient \(e_B\) determined by \(\mathcal B^t e_B=\xi\odot B\), the transport covector is
+\(f_i(v)=\langle e_B,(D_v\mathcal B)Q_i\rangle\).
+The phase matrix solves \(HX_i=f_i\) and has positive imaginary part.
+These are the quantities controlled in (D3); their construction from the measurements is in Appendix~\ref{app:pencil}.
+
+In each characteristic neighborhood use the \(n-6\) angular coordinates of the fixed-ratio
+level in (D3) and one positive radius.
+The level ratios \(\rho\) form a finite set of positive quadratic
+irrationals.
+Along each ray keep the kernel frames fixed and scale
+\(f_i,H\) with \(\xi\); both curl eigenvalues scale together.
+Contract the parameter box about a fixed interior point by
+\(c_0\varepsilon^{\beta_f}\).
+The ratio stays equal to \(\rho\) as the point of the source, angles and radius vary.
+
+\subsection{Extending the coefficients from a chart}\label{sec:coefficient-extension}
+For the calculation of Lemma~\ref{lem:schwartz-placement}, choose a smooth cutoff \(\chi\) in the chart, equal
+to one on a neighborhood of every allowed center and the whole final neighborhood.
+At a center \(z\) set
+\[
+ \overline{\mathsf{M}}^j=\mathsf{M}^j(z)+\chi(\mathsf{M}^j-\mathsf{M}^j(z)),\qquad
+ \overline{A}_{\rm low}=\chi A_{\rm low} .
+\]
+The product terms extend smoothly by zero.
+Derivatives of order \(s\ge1\) of the extended principal array cost \(C_s b^{1-s}\), those of the lower array
+cost \(C_s b^{-s}\), by the fixed cutoff and the finite tables.
+Put \(Y=(x-z)/d,\ \delta=d/b\).
+Taylor's integral formula on all of \(\RR^n\) gives the estimates
+\[
+\begin{array}{c|ccc}
+ &\text{value}&D_Y&D_Y^s,\ s\ge2\\ \hline
+ \frac{im_{\rm osc}}{d}(\overline{\mathsf{M}}_{z+dY}(\xi)-\mathsf{M}_z(\xi)-d D\mathsf{M}_z(\xi)[Y])
+       &C\delta|Y|^2&C\delta |Y|&C_s\delta^{s-1}\\
+ \overline{\mathsf{M}}^j_{z+dY}-\mathsf{M}^j_z& Cd|Y|&Cd&C_s d\delta^{s-1}\\
+ d\overline{A}_{\rm low}(z+dY)&Cd&Cd\delta&C_s d\delta^s
+\end{array}
+\]
+For the physical Schwartz norms
+\[
+ p_j(f)=\sum_{|\alpha|+|\gamma|\le j}
+              \|Y^\gamma\partial_Y^\alpha f\|_{L^2(\RR^n)},
+\]
+the product rule bounds the difference from the frozen operators
+by \(C_j\delta p_{j+2}(f)\): the multiplication coefficient grows
+at most quadratically and the first-order coefficient at most linearly.
+These are the coefficient estimates for the finite iteration, single
+outer cutoff and normal reconstruction with the original forcing in
+Lemma~\ref{lem:schwartz-placement}.
+This one extension agrees with the actual arrays on the whole final neighborhood.
+
+
+\subsection{Solving the two projected equations}
+\begin{lemma}[The two left equations on an irrational ratio level]
+\label{lem:schwartz-grades}
+Let \(1\le |m_{\rm osc}|\le4\),
+\(T_{1,\xi}=im_{\rm osc}(D_x\mathsf{M}_z)(\xi)[Y]+\mathsf{M}_z(\partial_Y)\), and let
+\(\Lambda_\xi\) be the two left rows in a smooth pivot frame.
+With the physical norms \(p_k\) of Subsection~\ref{sec:coefficient-extension},
+there is a complex-linear map from Schwartz pairs \(\phi\) to
+Schwartz fields \(C\) valued in \(\ker \mathsf{M}_z(\xi)_{\mathbb C}\) such that
+\[
+ \Lambda_\xi T_{1,\xi}C=\phi,\qquad p_k(C)\le C_kp_{k+3}(\phi).
+\]
+\end{lemma}
+\begin{proof}
+For each allowed \(\rho\), its integral quadratic equation at
+\(p/q\) has absolute value at least \(q^{-2}\).
+The mean value
+theorem near \(\rho\), and separation elsewhere, give
+\(|q\rho-p|\ge c/q\) for \(q\ge1\), uniformly on the finite list.
+For \(m_{\rm osc}>0\) put \(V=(\Im H)^{1/2}\), \(y=VY\), and write
+\[
+ C(Y)=e^{im_{\rm osc}\Re H[Y,Y]/2}\big(B A(y)+\bar B D(y)\big).
+\]
+Remove the same phase and change coordinates on the data, calling the
+result \(g\).
+Since \(\Re H\,X_i-f_i=-i\Im H\,X_i\), the first
+column gives \(D_iA\) with \(D_i=(VX_i)\cdot(\partial_y+m_{\rm osc}y)\).
+The conjugate relation gives \(-D_i^*D\) for the second, with
+adjoint in ordinary \(L^2(dy)\).
+Write \(X_i\) for \(VX_i\) below.
+
+The operators \(a_j=(\partial_j+m_{\rm osc}y_j)/\sqrt{2m_{\rm osc}}\) satisfy
+\([a_j,a_k^*]=\delta_{jk}\) and annihilate the unit Gaussian
+\(\psi_0=(m_{\rm osc}/\pi)^{n/4}e^{-m_{\rm osc}|y|^2/2}\).
+The functions
+\(\psi_\alpha=(a^*)^\alpha\psi_0/\sqrt{\alpha!}\) are orthonormal
+by these identities.
+Their polynomial factors span all polynomials
+by their leading monomials.
+A function orthogonal to them has
+\(f\psi_0\) with entire Fourier transform vanishing to all orders at
+zero, hence vanishing identically.
+
+Write \(\|f\|_{[l]}^2=\sum_\alpha(1+|\alpha|)^{2l}
+|\langle f,\psi_\alpha\rangle|^2\).
+Then \(p_k(f)\asymp_k\|f\|_{[k/2]}\).
+Indeed coordinates and derivatives are linear combinations of the creation and annihilation operators, so a
+product of length \(k\) increases the Hermite weight by at most \(k/2\).
+Conversely, summing the squared norms of all ordered \(k\)-fold
+creation operators on Hermite degree \(j\) gives the factor
+\((j+n)\cdots(j+n+k-1)\), by the next raising weights.
+Commutation
+puts each such operator product in coordinate-derivative order.
+For Schwartz
+inputs the coefficient identities follow by integration by parts.
+Let \(H_j\) be total Hermite degree \(j\), with \(H_{-1}=0\).
+The two-row map at that degree is
+\(F_j:H_{j+1}\oplus H_{j-1}\longrightarrow H_j^2\).
+Apply the real row change \((\Re [D_i,D_j^*])^{-1/2}\) to both
+equations; its norm and inverse norm are bounded by the Gram
+bounds.
+Denote the changed operators again by \(D_i\).
+Now
+\([D_1,D_2^*]=i\kappa\) and the diagonal commutators are one.
+The combinations \((D_1\pm iD_2)/\sqrt2\) are orthogonal
+annihilation modes of lengths \(s_\pm=\sqrt{1\pm\kappa}\), both
+bounded below.
+Their coefficient vectors are
+\(v_\pm=\sqrt{m_{\rm osc}}(X_1\pm iX_2)\) in the changed frame.
+Here
+\(v_-v_-^*-v_+v_+^*=2im_{\rm osc}(X_1\bar X_2^t-X_2\bar X_1^t)\);
+the real row change multiplies this curl matrix by its positive
+determinant.
+Its nonzero eigenvalues are therefore \(s_-^2,-s_+^2\)
+and \(s_-^2/s_+^2=\rho\).
+
+Complete the normalized modes to a unitary frame of annihilations.
+Their adjoints give an orthonormal basis in each \(H_j\) by the
+same commutators.
+In the two combined equations, the coefficients
+of \(A_{p,q}\) and \(D_{p-1,q-1}\) at the first two occupations
+\(p,q\ge1\) have matrix
+\[
+ \begin{pmatrix}s_+\sqrt p&-s_-\sqrt q\\
+                 s_-\sqrt q&-s_+\sqrt p\end{pmatrix}.
+\]
+The right sides have occupations \((p-1,q)\), \((p,q-1)\), with
+all other occupations fixed.
+The determinant is \(s_+^2(q\rho-p)\),
+so the inverse costs \(C(1+j)^{3/2}\).
+If exactly one of \(p,q\)
+is zero, the single equation determines \(A_{p,q}\) by a coefficient
+bounded below.
+Take \(A_{0,0}=0\) at every remaining occupation.
+These blocks cover every right side.
+Applying an invertible row
+change to both equations and data leaves their solution set unchanged.
+The least-norm right inverse of the original \(F_j\),
+\(F_j^*(F_jF_j^*)^{-1}\), therefore obeys the same bound.
+Summing the degrees gives
+\(\|(A,D)\|_{[l]}\le C_l\|g\|_{[l+3/2]}\).
+The physical comparison at \(l=k/2\) gives the three-order
+bound.
+Finite Hermite sums are Cauchy in every \(p_k\); weighted
+Sobolev embedding gives a Schwartz limit.
+For \(m_{\rm osc}<0\) conjugate
+on input and output.
+\end{proof}
+
+\begin{lemma}[Variable coefficients and localization]
+\label{lem:schwartz-placement}
+Put \(w=d^2\), \(v\le w\), \(d\le b\le1\), and
+\(\mathsf a=e^{im_{\rm osc}\xi\cdot(x-z)/w}\), \(Y=(x-z)/d\).
+Suppose \(T_{\rm phys}=\mathsf aT(Y)\) is supported in the smaller neighborhood of its single surviving label.
+Given a depth \(L\) and tail
+order \(P\), a position \(V'\) supported in its
+larger neighborhood satisfies
+\[
+ \|V'\|_\infty+ d^2|D_\beta V'|_{v,k}\le C d^{-1}p_{j_{\rm in}}(T),\qquad
+ |\mathcal L V'-T_{\rm phys}|_{v,k}
+ \le C\big((d/b)^L+\varepsilon^{P\beta_f}\big)p_{j_{\rm in}}(T).
+\]
+Put \(s=\lfloor n/2\rfloor+1\).
+The order \(j_{\rm in}=k+s+P+6L+2\)
+suffices, also for the envelopes with a total of \(k\) derivatives
+and polynomial weights.
+\end{lemma}
+\begin{proof}
+With \(c=d\mathsf a C(Y)\), the projected equation after removal of
+the carrier has right side \(f=\Pi_{z+dY}T/2\) and operator
+\[
+ P_d=(im_{\rm osc}/d)\mathsf{M}_0+T_1+\mathcal R_d,\qquad \mathsf{M}_0=\mathsf{M}_z(\xi).
+\]
+The cutoff extension in Subsection~\ref{sec:coefficient-extension} agrees with the
+true arrays on the larger neighborhood.
+Taylor's theorem there gives on
+\(\mathbb R^n\)
+\[
+ p_j(\mathcal R_d C)\le C_j(d/b)p_{j+2}(C),\qquad
+ p_j(T_1 C)\le C_jp_{j+1}(C).
+\]
+Use Lemma~\ref{lem:schwartz-grades} for the two left rows of \(f\),
+obtaining \(C_0\) in the kernel.
+With the bounded complementary
+inverse put
+\[
+ C_1=(im_{\rm osc}\mathsf{M}_0)^\dagger(f-T_1C_0),\qquad Jf=C_0+dC_1 .
+\]
+The exact left equations give \(f-T_1C_0\in\operatorname{im}\mathsf{M}_0\).
+The kernel inverse costs three orders and \(C_1\) costs four, so
+\[
+ \begin{split}
+ P_dJf-f&=\mathcal R_d C_0+d(T_1+\mathcal R_d)C_1,\\
+ p_j((I-P_dJ)f)&\le C_j(d/b)p_{j+6}(f),\qquad
+ p_j(Jf)\le C_jp_{j+4}(f).
+ \end{split}
+\]
+Put \(D_0=I-P_dJ\), \(C=\sum_{i=0}^{L-1}JD_0^i f\), and \(\delta=d/b\).
+Since \(P_dC-f=-D_0^L f\), the preceding bounds give
+\[
+ p_j(C)+\delta^{-L}p_j(P_dC-f)\le C_j p_{j+6L}(f).
+\]
+Take an outer cutoff \(\chi(\varepsilon^{\beta_f} Y)\) equal to one on the forcing
+support.
+Its commutator \(\mathsf{M}_{z+dY}(\partial_Y\chi)C\) lies at
+\(|Y|\ge c \varepsilon^{-\beta_f}\).
+Giving it \(P\) additional polynomial weights
+bounds the cut residual by
+\[
+ p_j(P_d(\chi C)-f)\le C_j(\delta^L+\varepsilon^{P\beta_f})p_{j+P+6L}(f).
+\]
+Use \(c=d\mathsf a\chi C\) and
+\[
+ e=(\mathcal B^t)^\dagger(\mathcal D_Pc-
+                                          T_{\rm phys}/2),\qquad
+ V'=\mu J_Pc+L_Ne .
+\]
+Lemma~\ref{prop:finite-normal-recovery} transfers the projected
+error to the full tensor with the uniform row bounds.
+The covector
+envelope costs \(d\), its first derivative costs \(d/w=d^{-1}\),
+and one further derivative in the reconstructed normal costs
+\(d^{-1}/w=d^{-3}\).
+Additional \(v\)-weighted derivatives cost at
+most one on the carrier, envelope and coefficients.
+The phase left
+after a change of evaluation chart and removal of the affine phase has first derivative
+\(O(1+|Y|)\) and bounded higher derivatives by Taylor's formula.
+Multiplication by its exponential preserves \(p_j\), since each
+derivative falling on it costs at most one power of \(1+|Y|\).
+The coordinate change and its inverse are uniformly
+Lipschitz with bounded higher derivatives and Jacobians on the enlarged neighborhood, so their pullbacks also
+preserve \(p_j\).
+Let \(p_j^\infty\) be the same total-order seminorm with
+\(L^\infty\) in place of \(L^2\).
+Applying Sobolev embedding to
+each weighted derivative and, conversely, integrating against
+\((1+|Y|)^{-2s}\), gives
+\[
+ p_j^\infty\le C_jp_{j+s},\qquad p_j\le C_jp_{j+s}^\infty .
+\]
+Here multiplication by \((1+|Y|)^s\) costs at most \(s\)
+powers of the coordinates.
+The two reconstruction derivatives above
+and the cut residual therefore fit the stated order \(j_{\rm in}\).
+At both widths \(d/b\le \varepsilon^{g_0}\), so the error is
+\(O(\varepsilon^{Lg_0}+\varepsilon^{P\beta_f})\).
+The stated position and velocity powers
+hold at every fixed depth.
+\end{proof}
+\paragraph{Parameter derivatives.}
+The real coordinate change and quadratic phase above preserve each
+\(p_k\).
+A parameter derivative costs at most two orders, from
+\(y_a\partial_{y_b}\) or multiplication by a quadratic.
+In the whitened rows the level ratio fixes \(s_+,s_-\), since
+\(s_+^2+s_-^2=2\) and \(s_-^2/s_+^2=\rho\).
+Complete the two
+normalized modes smoothly to a unitary basis on smaller patches
+by orthogonal projection and its polar.
+These patches have uniform
+derivative bounds by compactness.
+In that basis the least-norm
+occupation blocks at each degree are constant.
+Their conjugation
+back to the Cartesian basis uses the action of this unitary matrix
+on symmetric tensors of degree \(j\), whose derivatives through
+order \(r\) cost \(C_r(1+j)^r\) by the tensor product rule.
+Consequently \(r\) parameter derivatives of the physical inverse
+cost at most \(3+2r\) orders in total, with \(b^{-1}\) for each
+derivative on the source.
+The least-norm inverse is independent of the
+completing basis.
+Rapid Hermite decay justifies differentiation
+of the sum.
+
+At fixed \(Y\), the Taylor integral for \(\mathcal R_d\) preserves
+its \(d/b\) factor under the same differentiations, with one
+\(b^{-1}\) per derivative on the source.
+The exact formula for \(P_dJ-I\)
+therefore gives those scale bounds through every finite composition.
+
+\section{Choosing the waves and fitting their mean}\label{app:local-waves}
+We now construct the local solutions and choose their parameters and intensities at both widths.
+Section~\ref{app:quadratic-products} combines these fields in the correction of Theorem~\ref{thm:finite}.
+Each local position is an ambient field.
+Under a chart transition \(\varphi\) its velocity transforms by
+\(D_{\varphi^*\beta}(V\circ\varphi)=\varphi^*(D_\beta V)\), so its Gram tensor has the usual covariant change
+of coordinates.
+In a product with distinct surviving labels pull all phases and coefficients to the evaluation point before
+differentiating.
+For a single surviving label apply Lemma~\ref{lem:schwartz-placement}
+in its own chart with its signed multiplicity.
+The outer cutoff precedes
+normal reconstruction and equals one on the forcing support.
+
+\subsection{Solutions for single phases and for products of distinct phases}
+
+\begin{lemma}[Smooth waves for a single phase]\label{lem:single-phase-wave}
+At every parameter of the contracted ratio level there is a
+smoothly parametrized single-phase wave of position \(O(w)\) and velocity
+\(O(1)\).
+Its reconstructed linear strain \(\mathcal L V_{\rm sp}\), where \(V_{\rm sp}\) is the wave position, is
+\(O(w\varepsilon^{Lg_0}+\varepsilon^{P\beta_f})\) in each
+assigned \(v\)-weighted norm in the evaluation chart, for any fixed outer tail
+order \(P\).
+After the complete real scalar is removed, the leading
+complex velocity is
+\[
+ -L_N(\mathcal B^t)^\dagger(\xi\odot B)\otimes\xi\,
+       e^{-\Im H[Y,Y]/2},
+\]
+with coefficients at the center.
+The difference is \(O(d/b)\) in
+every assigned Schwartz seminorm.
+At fixed \(Y\) any \(r\)
+center derivatives and any fixed number of angular derivatives of this
+difference have the same bound times \(C b^{-r}\).
+\end{lemma}
+\begin{proof}
+Use the projected operator \(P_d=(i/d)\mathsf{M}_0+T_1+\mathcal R_d\) and
+the affine carrier \(\mathsf a\) of Lemma~\ref{lem:schwartz-placement}
+at multiplicity one.
+Write \(u=e^{iH[Y,Y]/2}B\).
+Then
+\(\mathsf{M}_0u=0\) and \(\Lambda T_1u=0\); the latter identity is
+exactly \(HX_i=f_i\) in the two left rows.
+Hence
+\[
+ u_1=-(i\mathsf{M}_0)^\dagger T_1u,\qquad C_0=d^3(u+d u_1)
+\]
+give
+\[
+ f=P_d C_0=d^3\{\mathcal R_d u+
+                     d(T_1+\mathcal R_d)u_1\}.
+\]
+The bounded complementary inverse and the Taylor estimate on
+\(\mathcal R_d\) give \(p_j(f)\le C_j d^3(d/b)\) at every prescribed
+order.
+The same is true after \(r\) center derivatives and any fixed
+number of angular derivatives with factor \(C b^{-r}\).
+Take the uncut solution
+\[
+ C=C_0-\sum_{i=0}^{L-1}J(I-P_dJ)^i f .
+\]
+At a fixed center its residual is \((I-P_dJ)^L f\), of size
+\(O(d^3(d/b)\varepsilon^{Lg_0})\) in the required physical seminorms.
+The parameter estimates of Section~\ref{app:schwartz} give
+\[
+ d^{-3}C=u+O(d/b)
+\]
+in the same center and angular norms.
+Only boundedness of the
+finite operator products is needed for this comparison.
+At the larger neighborhood cut once and use \(c=d\mathsf a\chi C\) and
+\(e=(\mathcal B^t)^\dagger\mathcal D_Pc\).
+The cutoff commutator has any assigned gain by Schwartz weights.
+Outside the smaller neighborhood the omitted leading Gaussian has the same
+\(O(d/b)\) envelope bound, since \(d/b\ge d\ge \varepsilon^{\alpha/2+\beta_f}\)
+and the Gaussian gains every power of \(\varepsilon\) there.
+Normal reconstruction gives the projected residual as the complete
+linear strain \(\mathcal L V_{\rm sp}\) with a bounded frame factor.
+Since \(d^3\le w\), it has the
+asserted size.
+
+The leading covector is \(w^2\mathsf a u\).
+Differentiating its
+affine phase once for the normal position and once for velocity
+gives the displayed leading term after removal of the real
+quadratic chirp.
+Replacing a fast derivative by an envelope
+derivative costs \(w/d=d\), and a derivative on a slow coefficient
+gives a factor at most \(w/b\).
+Replacing slow reconstruction
+coefficients at \(z+dY\) by their values at the center costs
+\(O((d/b)|Y|)\), absorbed by one additional weight.
+The corrections
+in \(d^{-3}C\) cost \(O(d/b)\) under the same operations.
+The
+position is \(O(w)\); the term \(\mu J_Pc\) obeys these
+bounds since \(\mu\le1\).
+The additional velocity \(\beta V\) costs
+\(O(w)\), within the stated \(O(d/b)\) remainder, also after the
+scaled envelope and center differentiations.
+All angular and center differentiations
+here are made after stripping the full scalar.
+\end{proof}
+
+\begin{lemma}[Solution of the forced equation for distinct phases]\label{lem:finite-mixed}
+Let \(\mathsf a\) be a product of at most four signed individual oscillatory factors
+with at least two surviving labels, and let \(w=d^2\) be its shortest
+surviving wavelength.
+Suppose throughout an enlarged neighborhood of the forcing support that
+\[
+ |\det \mathsf{M}_x(\kappa)|\ge c \varepsilon^\eta,\qquad
+ \kappa=(w/i)\mathsf a^{-1}d\mathsf a .
+\]
+At unit envelope size at scale \(d\), its response has
+position \(O(\varepsilon^{-\eta})\), velocity \(O(w^{-1}\varepsilon^{-\eta})\) and
+strain error \(O(\varepsilon^{Lg_0})\).
+Its support lies in the forcing support.
+\end{lemma}
+\begin{proof}
+In the reference chart read the stress projection \(\pi_x\) in
+an orthonormal frame, obtained by projecting the center frame and
+taking its polar.
+Put
+\[
+ \mathsf{M}_x(\kappa)c=\pi_x(\kappa\odot c),\qquad S(x)=(i\mathsf{M}_x(\kappa))^{-1}.
+\]
+The determinant hypothesis and cofactors give
+\(\|S(x)\|\le C\varepsilon^{-\eta}\) throughout the neighborhood.
+For \(r\ge1\), order-\(r\)
+derivatives of \(\mathsf{M}_x(\kappa)\) cost \(C_rb^{1-r}\) by the
+principal array bounds and the bounded derivatives of the phases
+at their centers.
+Each term in its differentiated inverse has \(l\le r\)
+differentiated matrix factors and \(l+1\) inverses.
+Hence
+\[
+ d^r|\partial^r S|\le C_r \varepsilon^{-\eta}
+   \max_{1\le l\le r}(d/b)^{r-l}(d \varepsilon^{-\eta})^l
+   \le C_r \varepsilon^{-\eta}.
+\]
+For tensor forcing \(\mathsf a T\) put \(f=\pi_x T/2\).
+With covector \(w\mathsf a C\) its projected equation is
+\(\mathcal PC=f\), where \(\mathcal P=i\mathsf{M}_x(\kappa)+w\pi_x\mathcal D_P\).
+Thus \((I-\mathcal PS)f=-w\pi_x\mathcal D_P(Sf)\) and
+\[
+ \|(I-\mathcal PS)f\|_{d,j}\le C_j d \varepsilon^{-\eta}\|f\|_{d,j+1}
+                  \le C_j \varepsilon^{g_0}\|f\|_{d,j+1},
+\]
+since \(d\le \varepsilon^{\alpha/2}\) and \(\alpha/2-\eta>g_0\).
+Take \(C=S\sum_{i=0}^{L-1}(I-\mathcal PS)^i f\).
+Each operation preserves
+support in the neighborhood, so the result extends by zero.
+With
+\(c=w\mathsf a C\) and
+\(e=(\mathcal B^t)^\dagger(\mathcal D_Pc-\mathsf a T/2)\),
+Lemma~\ref{prop:finite-normal-recovery} bounds the reconstructed linear strain error
+by the projected residual \((I-\mathcal PS)^L f\).
+The covector and normal envelopes cost \(O(w\varepsilon^{-\eta})\) and
+\(O(\varepsilon^{-\eta})\).
+A fast derivative in the velocity costs
+\(w^{-1}\).
+Further \(v\)-weighted derivatives in the evaluation variable and
+\(d\)-scaled envelope derivatives preserve these bounds, also
+with any of the input's center weights.
+\end{proof}
+\subsection{Simultaneous choice at the two widths}
+\label{sec:two-width-selection}
+\begin{lemma}[Positive weights for a fixed finite mean]\label{lem:finite-cubature}
+In each normalized parameter box in \(\RR^{n-5}\) there is a finite mean on \(N_{\rm node}=\binom{P+n-5}{n-5}\) nodes
+\(\langle f\rangle=N_{\rm node}^{-1}\sum_s f(y_s)\) whose moments through
+degree \(P\) hold with smooth positive weights at every choice
+of nodes in small balls about the \(y_s\).
+\end{lemma}
+\begin{proof}
+Evaluations on the interior span the dual polynomial space, since
+a polynomial vanishing on an open ball is zero.
+Choose a basis of
+evaluations at \(y_1,\ldots,y_{N_{\rm node}}\), and let \(A(y)\) be its
+matrix with evaluations as columns.
+At nearby distinct nodes
+\(\widetilde y_s\) the moment weights are
+\(A(\widetilde y)^{-1}A(y)\mathbf1/N_{\rm node}\).
+On sufficiently small
+disjoint closed balls all exceed \(1/(2N_{\rm node})\).
+They sum to one by
+evaluation on the constant polynomial.
+\end{proof}
+In each chart use the points of its coordinate lattice of mesh \(d_i \varepsilon^{\beta_f}\) on the prescribed
+center support.
+
+At each center give each cubature ball its own label.
+Take a closed
+box with interior in each ball and contract these boxes
+and the reference nodes about the same characteristic neighborhood center by \(c_0\varepsilon^{\beta_f}\).
+Every choice admits the weights of Lemma~\ref{lem:finite-cubature}.
+
+An phase label at the first wavelength has weight one, a fine label weight two.
+A global normal correction to the mean carries no label.
+At a product add the signed
+multiplicities, with opposite occurrences canceling the same pulled-back
+scalar, including its quadratic phase.
+A derivative or linear
+response preserves the resulting character.
+By the recursion in
+Proposition~\ref{prop:fw-all-terms}, through weight four there are
+at most four original factors.
+Testing all products with distinct surviving labels with up to
+four such occurrences includes all forcings, even when the same
+label appears several times.
+
+\begin{lemma}[Supports and local label counts]\label{lem:fw-local-count}
+Put \(R^{\rm pkt}_i=d_i \varepsilon^{-\beta_f}\).
+Neighborhoods can be fixed before selection
+so that, at any point of a response through weight four, each
+surviving label of width \(i\) has its center within \(CR^{\rm pkt}_i\).
+Every original oscillatory factor, including canceled occurrences,
+has its center within \(CR^{\rm pkt}_1\).
+A ball of radius \(C'R^{\rm pkt}_1\) contains at most
+\(\mathcal N=C_P \varepsilon^{-3n\beta_f}\) labels.
+\end{lemma}
+\begin{proof}
+Use the cutoffs of the individual waves as the allowed supports, intersect at products
+and keep that intersection when solving for a product of distinct phases, as permitted by
+Lemma~\ref{lem:finite-mixed} whenever its determinant test holds.
+Normals have no oscillating label.
+For a pure forcing
+with surviving center \(z\) of width \(i\), the first bound puts
+its support inside \(B(z,AR^{\rm pkt}_i)\).
+Cut the response in the
+larger ball \(B(z,2AR^{\rm pkt}_i)\).
+Each point of the latter is within
+\(3AR^{\rm pkt}_i\le3AR^{\rm pkt}_1\) of any point of the forcing support.
+The second
+bound for all its ancestors follows by the triangle inequality;
+a zero forcing has zero response.
+This proves both assertions
+by induction with constants depending only on the number of products and linear solutions in a term.
+There
+are at most four original factors before cancellation and three responses,
+so the radii are fixed by finitely many such enlargements.
+
+For small \(\varepsilon\), every chart contributing a grid point to
+\(B(x,C'R^{\rm pkt}_1)\) contains \(x\) in its enlarged chart.
+Bounded overlap
+therefore bounds the number of charts.
+Its grids have spacing at least \(d_2\varepsilon^{\beta_f}\).
+Thus there are at most \(C(1+R^{\rm pkt}_1/(d_2\varepsilon^{\beta_f}))^n\) centers per chart.
+Since \(d_2=d_1 \varepsilon^{\beta_f}\) and the characteristic neighborhood and stratum counts are
+fixed, this gives \(\mathcal N\).
+\end{proof}
+
+
+\begin{lemma}[Simultaneous selection at two widths]\label{lem:finite-joint}
+Fix the response depth and the cubature orders.
+In the grids and
+neighborhoods of Lemma~\ref{lem:fw-local-count}, every finite or countable
+family of complete groups of parameters at a center admits one choice for which
+\[
+ |p_x((w/i)\mathsf a^{-1}d\mathsf a)|\ge c \varepsilon^\eta,
+ \qquad p_x=\det \mathsf{M}_x ,
+\]
+throughout the enlarged neighborhood assigned to each product with distinct surviving labels through
+weight four.
+Here \(w\) is its shortest surviving wavelength.
+Each block
+admits positive weights reproducing its fixed polynomial moments.
+The upper threshold on \(\varepsilon\) is uniform in the number of centers.
+\end{lemma}
+\begin{proof}
+Choose each parameter coordinate independently and uniformly
+in its allowed interval of length comparable to \(\varepsilon^{\beta_f}\).
+Index the tests by nonzero net multiplicities.
+In each test fix a
+shortest-wavelength label \(j\) and another
+label \(i\).
+Pull each center direction \(u_\gamma\) to the center
+\(z\) of \(j\) by the chart differential there.
+Write \(\varrho_\gamma\) for the radial parameter of label \(\gamma\).
+With
+\(c_\gamma=m_\gamma w/w_\gamma\) the nominal covector is
+\[
+ \widehat\kappa_z=k+c_i \varrho_i u_i+c_j \varrho_j u_j,
+ \qquad |c_j|\ge1,\quad |c_i|\ge \varepsilon^{2\beta_f}.
+\]
+Condition on the remaining labels and the angles of \(j\), fixing
+\(k,u_j\).
+The quadratic form \(q=D^2p_z(u_j)\) has a norm lower bound:
+the Schur differential sends a bounded vector to \(I_2\), where the
+Hessian reads twice the absolute complementary minor.
+By (D3), one angular derivative through order four
+of \(q(u_i,u_i)\) has a uniform lower bound at the center of its box.
+By polarization, finitely many unit directions detect each symmetric
+derivative tensor of these orders.
+A corresponding directional
+derivative of order \(\ell\le4\) has a lower bound throughout the
+contracted box, by the next derivative bound.
+On every parallel
+line a sublevel set \(|f|<\lambda\) of length \(s\) contains
+\(\ell+1\) points separated by \(s/(2\ell+2)\).
+Their divided difference
+gives \(s\le C\lambda^{1/\ell}\); for \(\ell=0\) the sublevel set is empty.
+The transverse projection of the angular box has volume
+\(O(\varepsilon^{(n-7)\beta_f})\), while the box has volume comparable to
+\(\varepsilon^{(n-6)\beta_f}\).
+Integration gives
+\[
+ \Pr\{|q(u_i,u_i)|<\varepsilon^{\eta/2}\}\le C\varepsilon^{\eta/8-\beta_f}.
+\]
+
+Normalize \(\varrho_i,\varrho_j\) to \(y_1,y_2\in[0,1]\), with interval
+lengths \(\ell_i,\ell_j\).
+The degree-\(n\) part of
+\(p_z(\widehat\kappa_z)\) has coefficient
+\((c_i\ell_i)^2(c_j\ell_j)^{n-2}q(u_i,u_i)/2\) on \(y_1^2y_2^{n-2}\).
+Off the preceding event it has magnitude at least
+\(c\varepsilon^{\eta/2+(n+4)\beta_f}\).
+Equivalence of norms on homogeneous
+binary forms gives the same lower bound up to a constant in some unit
+direction.
+On every parallel line the polynomial has this leading
+coefficient.
+Where its magnitude is below \(2\varepsilon^\eta\), the
+coordinate lies within \(C \varepsilon^{\eta/(2n)-(1+4/n)\beta_f}\) of the
+real part of a root.
+Integration across the square bounds the
+failure probability of each product by
+\[
+ p=C\bigl(\varepsilon^{\eta/8-\beta_f}+\varepsilon^{\eta/(2n)-2\beta_f}\bigr).
+\]
+
+A product uses at most four labels with centers within \(CR^{\rm pkt}_1\), so
+at most \(D=C\mathcal N^3\le C\varepsilon^{-9n\beta_f}\) other products share a
+label, by Lemma~\ref{lem:fw-local-count}.
+The choice
+\(\beta_f=\eta/(100n^3)\) gives \(4p(D+1)<1\) for small \(\varepsilon\).
+For finitely many products, conditioning an event on avoiding any
+subset of other events gives probability at most \(2p\), by
+induction on the subset size.
+Avoiding its nonneighbors leaves its
+probability unchanged by independence.
+Conditional on those
+nonneighbors, avoiding its neighbors has probability at least
+\((1-2p)^D\ge1/2\) by the inductive bounds on shorter lists.
+Thus simultaneous avoidance has positive probability.
+For countably
+many products take a diagonal subsequence from finite exhaustions in the
+compact boxes.
+Every good inequality is closed.
+
+The true frequency is
+\(\kappa(x)=\sum m_\gamma(w/w_\gamma)d\Phi_\gamma(x)\)
+for the pulled-back phases, including their quadratic terms.
+The sum of the absolute coefficients is at most four.
+Each affine phase has its stated gradient in its own
+center coordinates, and the quadratic part has zero gradient
+there.
+The transition derivatives and the phase Hessians are
+uniformly bounded.
+Thus \(|\kappa(x)-\widehat\kappa_z|\le CR^{\rm pkt}_1\)
+on the enlarged neighborhood.
+Since the principal arrays have bounded first
+derivatives, the determinant changes by
+\(O(R^{\rm pkt}_1)=O(\varepsilon^{\alpha/2-\beta_f})=o(\varepsilon^\eta)\), since \(\eta+\beta_f<\alpha/2\).
+Lemma~\ref{lem:finite-cubature} now gives the weights at
+every block of the chosen tuple.
+\end{proof}
+
+
+\subsection{The full Hermitian mean and its derivatives}
+
+\begin{lemma}[Fitting the Hermitian mean]\label{lem:fw-mean-orders}
+Use width \(d=\sqrt w\) and set \(\ell=b\) at the old width and
+\(\ell=d_1\) at the fine width.
+For finite nonnegative integers
+\(k,Q,P,N_g,k_N\), put
+\[
+ J_T=Q+1+\max\{k+1,N_g,k_N+1\}.
+\]
+On each successful tuple on the prescribed spatial lattices, every target \(T\in\cb\) with
+\(\|T\|_{\ell,J_T}\le C_D\), for a fixed \(C_D\), admits
+smooth nonnegative intensities with smooth square roots and a
+normal position \(N\) such that
+\[
+ \|H_d^{\rm emp}+\mathcal L N-T\|_{d,k}
+ \le C\big((d/\ell)^{Q+1}+\varepsilon^{(P+1)\beta_f}+\varepsilon^{N_g\beta_f}\big),
+ \qquad \|N\|_{\ell,k_N+1}\le C .
+\]
+Here \(H_d^{\rm emp}\) is the sum of the full Hermitian terms of the
+realized velocities of the single-phase waves.
+The nodes and weights work for every
+target in this bounded class.
+\end{lemma}
+\begin{proof}
+Write \(\mathsf U\) for a unit complex velocity of a single-phase wave with its
+real scalar phase \(e^{i\phi/w}\) removed.
+Its physical real square
+is the sum of \(K=\frac12\operatorname{Re}(\bar{\mathsf U}^t\mathsf U)\)
+and \(\frac12\operatorname{Re}(e^{2i\phi/w}\mathsf U^t\mathsf U)\).
+At each center \(z\) take the fixed finite average of
+Lemma~\ref{lem:finite-cubature}, contracting its nodes into the
+characteristic neighborhood there.
+Define \(H_dt\) by integrating this average of
+\(t(z)K\) against \(d^{-n}\,dz\) and viewing the result as a symmetric tensor at the evaluation point.
+The second tensor enters the oscillatory equations.
+
+The diagonal approximation \(H_0\) uses the same contraction at
+\(x\).
+Its column in coordinates of the defining chart is
+\[
+ P_{ij}=\left\langle
+ \frac{\pi^{n/2}|L_N(\mathcal B^t)^\dagger(\xi\odot B)|^2}
+      {2\sqrt{\det\Im H}}\,\xi^{\otimes2}\right\rangle .
+\]
+Indeed this is the integral in \(Y=(x-z)/d\) of the square of the
+leading velocity in Lemma~\ref{lem:single-phase-wave}, with all
+coefficients evaluated at \(x\).
+For every finite \(l\) we have
+\begin{equation}\label{eq:mean-one-derivative}
+ \|(H_d-H_0)t\|_{\ell,l}
+ \le C_l(d/\ell)\|t\|_{\ell,l+1}.
+\end{equation}
+At \(x=z+dY\) Lemma~\ref{lem:single-phase-wave} and the product rule
+give, for the full kernel and the square \(K_0\) of the leading
+velocity,
+\[
+ |\partial_z^r\partial_\theta^p\partial_Y^j(K-K_0)|
+ \le C_{r,p,j,A} b^{-r}(d/b)(1+|Y|)^{-A}
+\]
+at every assigned finite order, with \(Y\) fixed in the center
+derivatives and with arbitrary finite \(A\).
+Now substitute \(z=x-dY\).
+In the leading integrand replace
+\(t(x-dY)K_0(x-dY,Y)\) by \(t(x)K_0(x,Y)\).
+The fundamental
+theorem of calculus and the \(\ell\)-scaled product rule bound the
+difference and its \(l\) scaled derivatives in the evaluation variable by
+\(C(d/\ell)\|t\|_{\ell,l+1}(1+|Y|)^{-n-1}\).
+The remaining kernel error has the same bound since \(\ell\le b\).
+Integration proves \eqref{eq:mean-one-derivative}.
+These differentiations keep the normalized angular variable fixed.
+Each intensity has compact support in the enlarged chart on which it was constructed.
+One may use
+a larger cutoff equal to one there and extend by zero when taking
+the center integral.
+On other charts the center density has the
+absolute Jacobian and the tensor at the evaluation point has its own change of
+coordinates.
+Finite overlap gives the global estimate.
+
+Write \(\Pi_i\) for the stress projection in coordinates of the defining chart and let
+\(C_i\) have columns \(c_j=\Pi_iP_{ij}\).
+The sign and speed bounds give
+\(\max_j\langle v,c_j\rangle\ge c|v|\), hence \(\|C_i^\dagger\|\le c^{-1}\).
+Choose smooth nonincreasing \(0\le\psi\le1\), equal to one on
+\(( -\infty,-1]\) and zero on \([1,\infty)\), with \(\psi'(0)<0\).
+With \(y_k(v)=\langle v,c_k\rangle\) and Euclidean volume on the stress fiber, put
+\[
+ b^{\rm bal}_j=-\int \psi'(y_j(v))\prod_{k\ne j}\psi(y_k(v))\,dv,\qquad
+ \sum_j b^{\rm bal}_jc_j=-\int\nabla_v\prod_k\psi(y_k(v))\,dv=0 .
+\]
+The integrands vanish for \(|v|\ge1/c\).
+Each integrand defining
+\(b^{\rm bal}_j\) is nonnegative and bounded below on a common ball about zero
+by the bounds on the column norms and their number.
+A fixed multiple
+\(a_i^0\) of \((b^{\rm bal}_j)_j\) therefore has all entries at least one.
+Differentiation on the fixed integration ball gives its scaled derivative bounds.
+Write
+\[
+ t_i(S)=\chi_i^2\bigl(Ra_i^0+C_i^\dagger(\Pi S)_i\bigr),
+ \qquad t(S)=t(0)+\mathcal T S .
+\]
+Choose \(R\) uniformly so the entries in parentheses are at least
+one for \(\|S\|_\infty\le C_D+1\).
+Their smooth square roots are
+\(\chi_i\) times the square roots of those entries.
+The coefficient bounds give
+\(\|\mathcal T S\|_{\ell,j}\le C_j\|S\|_{\ell,j}\).
+The square partition yields \(\Pi H_0 t(S)=\Pi S\).
+
+Let \(\Delta=H_0-H_d\).
+For the prescribed integer \(Q\ge0\) put
+\[
+ S=T+\sum_{j=0}^{Q-1}(\Delta\mathcal T)^j\Delta t(T),\qquad
+ t=t(S),\qquad N=\mathcal N(H_0t-S).
+\]
+The sum is empty for \(Q=0\).
+Each \(\Delta\) gains \(d/\ell\)
+and uses one derivative by \eqref{eq:mean-one-derivative}.
+Thus \(\|S-T\|_{\ell,J_T-Q}\le C_Qd/\ell\), and for small
+\(d/\ell\) these intensities have the stated positivity.
+Since \(H_0t+\mathcal L N=S\), the continuous error is exactly
+\[
+ T-H_dt-\mathcal L N=T-S+\Delta t(S)
+                  =(\Delta\mathcal T)^Q\Delta t(T).
+\]
+It has \((\ell,k)\)-norm at most \(C(d/\ell)^{Q+1}\); the same
+choice of \(J_T\) bounds \(N\) through order \(k_N+1\) and
+\(t\) through order \(N_g\).
+
+At a spatial center \(z\) with angular weight \(\omega\) the single-phase wave
+amplitude is \(\varepsilon^{n\beta_f/2}\sqrt{t(z)\omega}\).
+First take the \(d\)-scaled derivatives in the evaluation variable of the kernel at
+fixed \(z\).
+Angular moment exactness and Taylor's formula give
+error \(C \varepsilon^{(P+1)\beta_f}(1+|Y|)^{-n-1}\).
+Its weighted grid sum is
+uniformly bounded by comparison on mesh cubes with a larger
+integrable envelope, leaving the same power of \(\varepsilon\).
+
+For a reference node put \(z=x-dY\); the translated lattice has
+mesh \(s=\varepsilon^{\beta_f}\).
+Its one-dimensional summation measure minus
+Lebesgue measure has an \(N_g\)-th primitive bounded by \(C s^{N_g}\)
+for \(N_g\ge1\).
+At unit mesh start with the mean-zero sawtooth and
+take successive mean-zero periodic primitives, then rescale.
+Telescope the product sums against the product integral one axis at
+a time.
+Integration by parts on that axis uses only
+\(\partial_{Y_i}^{N_g}\) of the differentiated in the evaluation variable integrand,
+bounded by \(C(1+|Y|)^{-n-1}\) since \(d/\ell\le1\).
+Mixed sums
+and integrals of this envelope are uniformly bounded by comparison
+on mesh cubes.
+At order zero use the envelope directly.
+The kernel tables use the sum of evaluation-point, spatial and angular
+orders in these differentiations.
+All the estimates apply to every
+successful tuple and every target in the bounded class, including a
+target evaluated from that tuple.
+\end{proof}
+
+\section{Combining the two wavelengths}\label{app:quadratic-products}
+\label{subsec:fw-full-products}
+We expand the metric through fourth order in \(t=\sqrt \varepsilon\).
+Its constant Fourier coefficient determines the correction at the finer width; the bounds on the remaining
+terms give the two estimates in Theorem~\ref{thm:finite}.
+
+Put \(t=\sqrt \varepsilon\) and \([A,B]=G(D_\beta A,D_\beta B)\).
+Associate one unit
+complex variable to each single-phase label, acting by multiplication
+on its complex wave and by the inverse on its conjugate.
+Subscript \(0\) integrates over these independent unit-circle multipliers at fixed spatial position and fixed centers.
+Subscript \( '\) subtracts that constant coefficient from the original expression.
+The center integral of Section~\ref{app:local-waves} and the physical profile average on \(\TT^p\) in
+Section~\ref{sec:initial-immersion} have their own integration variables.
+The two linear responses are complex linear at a fixed carrier and
+are chosen by conjugation on opposite carriers.
+A response to each
+signed term thus has the same character, including after any derivative on the source.
+Write \(\mathcal R T'\) for their sum: a term with one
+surviving label uses Lemma~\ref{lem:schwartz-placement}, and a term with two
+or more uses Lemma~\ref{lem:finite-mixed}.
+Products and these sums
+are locally finite.
+The constant term of a bracket is
+\(\sum_u[(A)_u,(B)_{-u}]\); cancellations use the full pulled-back
+phase, including the real quadratic term.
+Values of these expressions
+below are at unit multipliers.
+
+Fit the target at the coarse width \(D\) by Lemma~\ref{lem:fw-mean-orders}, with
+single-phase wave \(X_{\rm o}\) and normal \(N_o\), and set
+\[
+ Y_{\rm o}=N_o-\mathcal R[X_{\rm o},X_{\rm o}]',\qquad Z_{\rm o}=-2\mathcal R[X_{\rm o},Y_{\rm o}].
+\]
+The terms in \([X_{\rm o},Y_{\rm o}]\) have one or three occurrences of coarse labels before
+cancellation, hence each has a nonzero Fourier character.
+Pairing weights in
+\(tX_{\rm o}+t^2Y_{\rm o}+t^3Z_{\rm o}\) gives its constant Fourier coefficient at weight four,
+\begin{equation}\label{eq:fw-four-zero}
+ E_{40}=([Y_{\rm o},Y_{\rm o}]+2[X_{\rm o},Z_{\rm o}])_0 .
+\end{equation}
+Both brackets differentiate the complete fields, including \(N_o\).
+
+At the chosen fine centers fit \(-w_1^4E_{40}\), bounded at every
+required order by the coarse-width estimate \eqref{eq:coarse-constant-bound}
+below.
+Multiply the resulting single-phase wave and normal correction by \(w_1^{-2}\)
+and \(w_1^{-4}\), respectively, and call them \(X_{\rm f},N_f\).
+The target
+and \(N_f\) have Fourier character zero.
+Define
+\[
+ V_1=X_{\rm o},\qquad V_2=Y_{\rm o}+X_{\rm f},\qquad
+ V_3=-2\mathcal R[X_{\rm o},V_2],\qquad
+ V_4=N_f-\mathcal R\big([V_2,V_2]+2[X_{\rm o},V_3]\big)' .
+\]
+Equivalently \(V_3=Z_{\rm o}+R\) with \(R=-2\mathcal R[X_{\rm o},X_{\rm f}]\);
+write \(U=V_4\) when distinguishing the six fields
+\(X_{\rm o},Y_{\rm o},X_{\rm f},Z_{\rm o},R,U\).
+Every term in \([X_{\rm o},X_{\rm f}]\) has a fine occurrence.
+
+\begin{proposition}[The full strain]\label{prop:fw-all-terms}
+For \(V=\sum_{r=1}^4t^rV_r\), set
+\(B_j=\sum_{r+s=j}[V_r,V_s]\), where \(1\le r,s\le4\).
+With \(\mathcal L\) the divided linear strain, one has
+\begin{align}
+ \mathcal L V+[V,V]-\varepsilon D
+ ={}&t\mathcal L X_{\rm o}+t^2(\mathcal L X_{\rm f}+e_o)+t^4e_f\notag\\
+ &+\sum_{j=2}^4t^j(I-\mathcal L\mathcal R)B_j'
+                              +\sum_{j=5}^8t^j B_j ,\label{eq:fw-exact}
+\end{align}
+where \(e_o=\mathcal L N_o+(B_2)_0-D\) and
+\(e_f=\mathcal L N_f+([X_{\rm f},X_{\rm f}])_0+E_{40}\).
+\end{proposition}
+\begin{proof}
+Freeze the fields and compare coefficients in an independent scalar
+in place of \(t\).
+At weights two and three the quadratic coefficients
+are \([X_{\rm o},X_{\rm o}]\) and \(2[X_{\rm o},V_2]\), with \((B_3)_0=0\).
+At weight four
+the terms with exactly one fine occurrence have zero constant term,
+so \((B_4)_0=E_{40}+([X_{\rm f},X_{\rm f}])_0\).
+The latter self terms are the
+actual Hermitian tensors of the fine velocities.
+All nonzero
+characters at these three weights have the indicated response,
+including single surviving fine labels in mixed products of three original factors.
+Bilinearity gives all higher coefficients.
+\end{proof}
+
+\begin{lemma}[Bounds for the products]\label{lem:fw-tree-bound}
+With the exponents of Section~\ref{app:schwartz}, at every assigned
+order \(l\) the constant Fourier coefficient at the coarse width satisfies
+\begin{equation}\label{eq:coarse-constant-bound}
+ \|E_{40}\|_{d_1,l}\le C_l w_1^{-4}.
+\end{equation}
+All the complete
+positions, their velocities and their brackets through weight eight
+are \(O(v^{-50})\) in the prescribed norms in the evaluation chart.
+\end{lemma}
+\begin{proof}
+Write a signed position and its velocity as \(\mathsf a C,\mathsf a E\)
+with their full unit carrier removed in the envelopes.
+A single-phase wave
+velocity has bounded \(d_i\)-scaled derivatives with every finite
+polynomial weight at its center.
+At a product differentiate at
+the smaller input scale and take the weight of each surviving
+center from a factor containing it.
+A mixed response preserves
+these weights; its velocity costs \(Cw^{-1}\varepsilon^{-\eta}\le Cw^{-3/2}\).
+A pure response of width \(w=d^2\) costs \(Cw^{-3/2}\) in velocity
+and gives all required weights at its own center by
+Lemma~\ref{lem:schwartz-placement}.
+These bounds also bound the
+positions.
+The estimates hold for the \(d\)-scaled envelopes:
+each reconstruction takes two fast derivatives at most, and
+dephasing in another chart costs finitely many weights and
+derivatives as in that lemma.
+Through weight four, canceling all
+fine occurrences cannot leave a coarse label: two fine factors and
+one coarse factor already have weight five.
+Thus every forcing has
+the envelope scale required by its response.
+
+A position of weight \(j\le4\) has at most \(j\) original factors and \(j-1\)
+responses.
+A bracket has at most eight original factors and six responses.
+By Lemma~\ref{lem:fw-local-count}, the summation over all original factors,
+including factors whose phases cancel, costs at most
+\(C\mathcal N^8\le C \varepsilon^{-24n\beta_f}\le Cw_1^{-1}\).
+There are only finitely many sign choices and ways to parenthesize the products.
+Before this sum
+the coarse-scale velocities of \(X_{\rm o},Y_{\rm o},Z_{\rm o}\) cost \(1,w_1^{-3/2},w_1^{-3}\):
+the coarse-scale normal correction costs only \(b^{-1}\le w_1^{-1/2}\).
+In \eqref{eq:fw-four-zero} the carriers cancel, so the
+\(d_1\)-scaled derivatives fall on the envelopes.
+Both brackets
+cost \(w_1^{-3}\) before summation, proving \eqref{eq:coarse-constant-bound}.
+
+The fitted wave at the second wavelength costs
+\(Cw_1^{-2}\) and its normal costs \(Cw_1^{-4}d_1^{-1}\).
+All original factors therefore cost at
+most \(Cv^{-5}\), and every response at most \(Cv^{-3/2}\).
+Eight original factors, six responses and the one summation factor give
+at most \(Cv^{-50}\), also for each intermediate forcing.
+
+The same bound \(Cv^{-50}\) holds for the two coefficients of every
+position \(\mu J_Pc+L_Ne\) in the assigned \(v\)-scaled norms.
+For a single-phase wave they cost \(w^2,w\); for a unit pure or mixed forcing
+they cost respectively \(d,d^{-1}\) or \(w\varepsilon^{-\eta},\varepsilon^{-\eta}\),
+by the reconstruction formulas.
+A mean correction has only the normal
+coefficient from the bounded inverse of the measured shape.
+These bounds are covered by the velocity bounds above.
+The local
+covectors and normal coefficients add in the same two bundles, with
+bounded frame changes on overlaps.
+After summation and multiplication by
+\(\varepsilon^{j/2}\) at weight \(j\), the same displacement therefore
+satisfies
+\begin{equation}\label{eq:current-coefficients}
+ V=\mu J_Pc+L_Ne,\qquad |c|_{v,k}+|e|_{v,k}\le C_k\varepsilon^{2/5}.
+\end{equation}
+\end{proof}
+
+\begin{proposition}[Choice of finite orders]
+\label{prop:fw-simultaneous}
+For \(0<\alpha\le2^{-15}\) the two fits, all responses, and their
+estimates can be made at every assigned finite output order \(k\).
+Their data orders and one upper threshold on \(\varepsilon\) depend only
+on the finite comparison bounds.
+\end{proposition}
+\begin{proof}
+For the exponents of Section~\ref{app:schwartz}, use
+\(L=\lceil2/g_0\rceil\) and \(\mathsf P=\lceil2/\beta_f\rceil\).
+Lemma~\ref{lem:finite-joint} gives the determinant required in
+Lemma~\ref{lem:finite-mixed}.
+Use \(\mathsf P\) for both
+angular and spatial quadrature.
+At a cutoff take that many extra
+weights beyond the downstream envelope order.
+Take \(L\) continuous corrections at the old width and \(\mathsf P\)
+at the fine width.
+Since \(Lg_0\ge2\), \(\mathsf P\beta_f\ge2\) and
+\(d_2/d_1=\varepsilon^{\beta_f}\), the three mean errors in
+Lemma~\ref{lem:fw-mean-orders} are \(O(\varepsilon^2)\).
+Fix these node sets and tail orders before choosing \(\varepsilon\).
+
+Start with \(k+2\) derivatives of every velocity.
+At a product
+Leibniz's rule bounds \(p_j^\infty\) by the corresponding orders
+of its two factors.
+At unequal widths differentiate at the smaller
+scale.
+For each surviving center take its polynomial weight from a
+factor containing that label, measured in its own center scale.
+For a single-phase solution of total order \(j\), take
+\(j_{\rm in}=j+s+\mathsf P+6L+2\), \(s=\lfloor n/2\rfloor+1\).
+Lemma~\ref{lem:schwartz-placement} uses \(p_{j_{\rm in}}\) of the forcing,
+bounded by \(C p_{j_{\rm in}+s}^\infty\).
+A mixed response requires one derivative per residual
+iteration and the finite derivatives for reconstruction.
+Propagate
+requirements on \(V_4\) first to its factors, and those on \(R\)
+to \(X_{\rm o},X_{\rm f}\).
+The largest resulting wave at the second wavelength and normal orders
+determine \(k_f,k_N\) in Lemma~\ref{lem:fw-mean-orders}.
+Request
+the same
+\(J_f=\mathsf P+1+\max(k_f+1,\mathsf P,k_N+1)\) on \(E_{40}\).
+All remaining requests go to \(Z_{\rm o}\), then \(Y_{\rm o}\), then \(X_{\rm o}\) and its
+approximation at the coarse width.
+For the original factors, Lemma~\ref{lem:single-phase-wave} uses the same finite
+response on a Gaussian and its derivatives.
+Request the sum of the
+evaluation-point, center, angular and quadrature orders on the mean kernel.
+Its finite parameter losses are given at the end of
+Section~\ref{app:schwartz}.
+The finite order
+increases in this construction change constants only.
+In
+particular \(L,J_f\) impose no further constraint on \(\beta_f\).
+
+Estimate \eqref{eq:coarse-constant-bound} at order \(J_f\) fixes a bound
+for \(w_1^4E_{40}\), uniformly over the old fields and successful centers.
+Use this bound in the fine mean fit.
+All data orders, grids, radii of the enlarged neighborhoods,
+and coefficient bounds are now fixed.
+Take \(\varepsilon\) small enough for the
+joint selection, positivity in both affine fits, and the neighborhoods.
+\end{proof}
+
+\begin{proposition}[Estimates for the position and strain]
+\label{prop:fw-final-bounds}
+Under the hypotheses of Theorem~\ref{thm:finite} the field \(V\)
+constructed above satisfies
+\[
+ \|V\|_\infty+\|D_\beta V\|_{v,k+2}\le C_k\varepsilon^{2/5},\qquad
+ \|\varepsilon D-\mathcal L V-\Gamma_\beta V\|_{v,k}\le C_k\varepsilon^{12/5},
+ \qquad v=\varepsilon^{\alpha+2\beta_f}.
+\]
+The constants are uniform in the slope, the final absolute radius
+and the total number of charts.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:fw-tree-bound} bounds all fields and forcings by
+\(Cv^{-50}\le C\varepsilon^{-1/10}\), since \(50(\alpha+2\beta_f)<1/10\).
+After multiplication by \(t^j\), the positions and velocities
+therefore cost \(O(\varepsilon^{2/5})\); the brackets of weights five
+through eight cost \(O(\varepsilon^{12/5})\).
+At both widths each
+single-phase wave or forced solution has linear strain error bounded by its
+forcing bound times \(O(\varepsilon^{Lg_0}+\varepsilon^{\mathsf P\beta_f})=O(\varepsilon^2)\).
+Every such term in \eqref{eq:fw-exact} carries at least one
+factor \(t\), giving \(O(\varepsilon^{12/5})\).
+The coarse and fine mean errors of
+Lemma~\ref{lem:fw-mean-orders} have size \(O(\varepsilon^2)\) at their
+assigned orders, with prefactors \(\varepsilon\) and \(\varepsilon^2w_1^{-4}\).
+Substitution in \eqref{eq:fw-exact} gives both estimates.
+\end{proof}
+
+\subsection{Proof of the finite correction theorem}
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Proposition~\ref{prop:fw-simultaneous} chooses
+the common response depth and finite derivative orders, the
+mean and quadrature orders, and the required coefficient bounds
+before fixing the small upper threshold for \(\varepsilon\).
+Lemma~\ref{lem:finite-joint} then selects both sets of wave centers
+on the enlarged neighborhoods, before either intensity is chosen.
+
+The local operations are Lemma~\ref{lem:single-phase-wave} for the
+solutions of the homogeneous wave equation, Lemmas~\ref{lem:schwartz-placement} and
+\ref{lem:finite-mixed} for the linear responses, and
+Lemma~\ref{lem:fw-mean-orders} for the mean and its normal
+complement.
+The solutions of the homogeneous wave equation and pure responses use the same finite
+correction at each center in Section~\ref{app:schwartz}.
+All these constructions apply to the numerical comparison data
+of Definition~\ref{def:finite-class}.
+In particular, the mean fit
+is uniform over the prescribed finite-order target class at
+every successful tuple of centers.
+It therefore applies to the
+fine target after the old fields have determined it.
+
+Add the locally supported ambient positions at each weight as in
+Section~\ref{app:quadratic-products} and set
+\[
+                 V=\sum_{r=1}^4\varepsilon^{r/2}V_r .
+\]
+The square partition fits the stress projection of the demand.
+Formula
+\eqref{eq:normal-lift-chart} cancels the entire complementary
+tensor.
+These are identities of global tensors, including
+products of fields from different charts.
+Proposition~\ref{prop:fw-all-terms} gives the exact strain
+identity for this single real field.
+Proposition
+\ref{prop:fw-final-bounds} bounds its residual and its value
+and velocity by the two stated powers of \(\varepsilon\).
+The chart bounds in Definition~\ref{def:finite-class} give these estimates globally.
+
+The sums are locally finite.
+At each evaluation point
+Lemma~\ref{lem:fw-local-count} bounds the number of participating
+labels independently of the total number of charts.
+Once the
+finite choices are fixed, every local construction has bounds
+at every derivative order, with order-dependent constants.
+The same field \(V\) thus belongs to \(\cb\).
+The estimates use the measured second fundamental form divided by the slope and the bounded one-form \(\beta\).
+\end{proof}
+
+\section{Iteration and convergence}\label{sec:history}
+\subsection{A fixed representation of the displacement}
+Let \(P_0\) be a rescaled reference with \(0<\mu\le1\), and put
+\(T_0=D_\beta P_0\), \(N_0=(\im T_0)^\perp\).
+The endomorphism \(A_*\) that multiplies its fixed normal coordinates is self-adjoint, positive definite on \(N_0\),
+and has norm at most one.
+Extend it by zero on \(N_0^\perp\), and put
+\(J_0=T_0(T_0^tT_0)^{-1}\), \(B_0=\mu^{-1}A_*H_\beta P_0\).
+At \(P=P_0+\mu U\), with
+\(D=D_\beta U\), \(T=T_0+\mu D\), take
+\[
+ J_P=T_0(T^tT_0)^{-1},\qquad L_N=(I-J_PT^t)A_*=A_*-\mu J_PD^tA_* .
+\]
+Here \(L_N:N_0\to\ker T^t\), \(T^tJ_P=I\), and the projections of \(J_P,L_N\)
+on \(N_0\) are respectively zero and \(A_*\).
+Since \(A_*\) is positive definite on \(N_0\), \(L_N\) is a bundle
+isomorphism onto the current normal bundle; its inverse is not used.
+
+\begin{lemma}\label{lem:history-tube}
+For sufficiently small \(\|U\|_{C_b^3}\), all strict comparison bounds
+hold with smaller margins.
+Its radius uses only the reserved low jets
+and margins for the initial immersion.
+\end{lemma}
+\begin{proof}
+The mixed Gram matrix \(T^tT_0\) stays uniformly invertible.
+The measured shape \(B=\mu^{-1}L_N^tH_\beta P\), valued in \(N_0\), obeys
+\[
+ B-B_0=A_*H_\beta U-A_* D J_P^t H_\beta P .
+\]
+Thus \(B,J_P,L_N\) differ from their reference values in \(C_b^1\) by at
+most \(C\|U\|_{C_b^3}\).
+The stress projection
+\(I-B^t(BB^t)^{-1}B\) has the same continuity, with the inverse on
+\(N_0\).
+Identify neighboring stress spaces by the polar of their
+orthogonal projection.
+The continuation of the fixed-ratio boxes in (D3) and the finite families in (D4) preserve the two signs,
+the actual speeds measured by \(L_N\), and the remaining strict bounds.
+\end{proof}
+
+\begin{lemma}[Smoothing]\label{lem:history-smoother}
+There are operators \(S_b\), \(0<b\le1\), on tensors and ambient fields with
+\[
+ \|S_b f-f\|_{C_b^j}\le C_p b^{p-j}\|f\|_{C_b^p},\qquad
+ \|S_b f\|_{C_b^p}\le C_p b^{j-p}\|f\|_{C_b^j}
+ \quad(0\le j\le p).
+\]
+In particular \( |f|_{b,p}\le C_p(\|f\|_\infty+b^p\|f\|_{C_b^p})\).
+\end{lemma}
+\begin{proof}
+Convolve the locally extended components with a Schwartz kernel of
+integral one and vanishing positive moments, then add with a partition
+on the chart cores.
+Take the extension cutoff equal to one near the
+corresponding core support.
+The kernel is the inverse Fourier
+transform of a real even smooth cutoff equal to one near zero.
+Taylor's formula
+and differentiation of the kernel give the first two estimates on
+the atlas of extended charts.
+For the last, apply these at radius \(b\) to
+\(f-S_b f\) and \(S_bf\), respectively.
+\end{proof}
+
+\subsection{The iteration}
+\begin{center}\small\begin{tabularx}{.98\linewidth}{@{}p{.30\linewidth}X@{}}\toprule
+Choice & Reason for this value\\ \midrule
+\(K_r=2048+r,\ \alpha_r=1/(16K_r)\) & The scale loss through \(K_r\) derivatives fits within the \(2/5\)
+displacement exponent.\\
+\(M_r=512K_r\) & With \(\lambda=x^{1/M_r}\), \(d_1=\lambda^{16}\), \(b=\lambda^{15}\) and \(u=\lambda^{14}\),
+smoothing gives \((b/u)^{M_r}=x\).\\
+\bottomrule\end{tabularx}\end{center}
+
+\begin{proposition}[Convergence from a small initial error]\label{prop:one-history}
+There exists a finite integer \(J_{\rm init}\) with the following property.
+Fix a class of references with these common bounds:
+\begin{enumerate}
+\item the finite list of curl eigenvalue ratios, the atlas overlap and extension bounds, the number of
+characteristic neighborhoods per chart, and the Gram, measured-row and strict characteristic bounds in
+Definition~\ref{def:finite-class};
+\item upper bounds through order \(J_{\rm init}\) on the enlarged charts, \(h,\beta,T_0,B_0,J_0,A_*\) and the
+fixed phase data.
+\end{enumerate}
+For each \(\rho_0>0\) there exists \(h_0\in(0,1]\), uniform over this class.
+For every reference in the class whose higher derivatives have finite bounds and whose initial defect satisfies
+\[
+       |\mu^{-2}(h-\Gamma_\beta P_0)|_{1,J_{\rm init}}\le h_0,
+\]
+there exists \(W_\infty\in\cb\) such that
+\[
+ \|W_\infty\|_{C_b^3}\le\rho_0,\qquad \Gamma_\beta(P_0+\mu W_\infty)=h .
+\]
+Higher-order bounds in the iteration may depend on the individual reference.
+\end{proposition}
+\paragraph{Order of the choices.}
+The first finite construction starts at the output request \(M_1+3\).
+Following it back to the coefficient and demand derivatives as in Proposition~\ref{prop:fw-simultaneous} gives
+the integer \(J_{\rm init}\) in the statement.
+\begin{center}\small
+\begin{tabularx}{.96\linewidth}{@{}p{.19\linewidth}X@{}}\toprule
+Quantity & Data on which it depends\\ \midrule
+\(J_{\rm init},\ h_0=t_0\) & The orders for the construction at level zero fix \(J_{\rm init}\).
+The common reference bounds through \(J_{\rm init}\), the lower margins and \(\rho_0\) then fix \(h_0\) for
+the class.\\
+\(M_r,\ M_{r+1}+3\) & At level \(r\), the entry estimate uses \(M_r+3\) derivatives, and every correction is
+requested through \(M_{r+1}+3\), including steps that stay at level \(r\).\\
+\(t_r,\ r>0\) & Once a particular reference meets the first threshold, its higher derivative bounds may enter
+the constant \(C_r\) and the positive threshold for that level.\\ \bottomrule
+\end{tabularx}\end{center}
+
+\begin{proof}
+\emph{1.
+Fixed coordinates and entry bounds.} For a covector and ambient field \(\mathbf z=(c,e)\) put
+\[
+ W(\mathbf z)=\mu J_0c+A_*e,\qquad
+ H(\mathbf z)=\mu^{-2}\bigl(h-\Gamma_\beta(P_0+\mu W(\mathbf z))\bigr).
+\]
+Lemma~\ref{prop:finite-normal-recovery} at the reference gives
+\[
+ H(\mathbf z)=H(0)-2\mathcal D_{P_0}c+2B_0^te-\Gamma_\beta(W(\mathbf z)).
+\]
+This first-order polynomial in \(\mathbf z,d\mathbf z\) has uniformly bounded
+coefficients through the prescribed orders.
+Choose \(\rho_{\rm coef}>0\)
+so \(\|\mathbf z\|_{C_b^3}\le\rho_{\rm coef}\) puts both \(W(\mathbf z)\) and \(W(S_b \mathbf z)\)
+inside the physical tolerance \(\rho_0\) and the preceding comparison
+neighborhood.
+
+Begin at \(\mathbf z_0=0\) and \(x_0=h_0\), and put \(x_{j+1}=x_j^{7/3}\).
+At derivative level \(r\), starting with zero, write \(x=x_j\) and set
+\[
+\begin{gathered}
+ K_r=2048+r,\quad \alpha=(16K_r)^{-1},\quad M_r=512K_r,\quad
+ \lambda=x^{1/M_r},\\
+ u=\lambda^{14},\quad b=\lambda^{15},\quad v=x^{\alpha+2\beta_f}.
+\end{gathered}
+\]
+Then \(d_1=\lambda^{16}\), \(d_1/b=\lambda=x^{\alpha/32}\) and \((b/u)^{M_r}=x\).
+At entry we require \(\|H(\mathbf z)\|_\infty\le x\) and
+\(u^i\|\partial^{3+i}\mathbf z\|_\infty\le1\) for \(1\le i\le M_r\).
+At \(\mathbf z_0=0\), the first is the assumed error bound and the others vanish.
+
+\emph{2.
+Smooth the current displacement.} Put \(\mathbf z'=S_b\mathbf z\).
+Smoothing through \(M_r+3\) gives
+\(\|\mathbf z'-\mathbf z\|_{C_b^1}\le C_r(b/u)^{M_r}=C_rx\), hence
+\(\|H(\mathbf z')\|_\infty\le C_rx\).
+For \(j\ge0\) put \(s=\min(j,M_r)\).
+Smoothing from order \(1+s\) gives
+\[
+ b^j\|\partial^j(\mathbf z',d\mathbf z')\|_\infty
+       \le C_j b^s\|\mathbf z\|_{C_b^{1+s}}\le C_j(b/u)^s .
+\]
+The fixed polynomial coefficients, including \(H(0)\), have the same
+weighted bound at each required order, since their derivatives are
+bounded and \(b^j\le(b/u)^s\).
+In each product the differentiated
+orders \(j_i\) sum to \(j\), with
+\(\sum_i\min(j_i,M_r)\ge\min(j,M_r)\).
+Thus \(H(\mathbf z')\) satisfies the
+same derivative bound.
+For \(j\ge M_r\) this gives
+\(b^j\|\partial^j H(\mathbf z')\|_\infty\le C_jx\).
+Through order \(M_r\)
+it gives \(\|H(\mathbf z')\|_{C_b^{M_r}}\le C_ru^{-M_r}\), so
+Lemma~\ref{lem:history-smoother} and the supremum bound give
+\(|H(\mathbf z')|_{b,M_r}\le C_rx\) as well.
+Consequently
+\(|H(\mathbf z')/x|_{b,k}\le C_{r,k}\) at every requested order.
+
+The shape identity above, with three derivatives left on the input,
+bounds positive derivatives of order \(i\) of the principal arrays
+by \(C_i b^{1-i}\) and those of their first derivatives by \(C_i b^{-i}\).
+
+\emph{3.
+Correct the smoothed defect.} Apply Theorem~\ref{thm:finite} at \(P_0+\mu W(\mathbf z')\) to
+\(H(\mathbf z')/x\) through order \(m+3\), \(m=M_{r+1}=512(K_r+1)\).
+Write its displacement as \(V=\mu J_Pc'+L_Ne'\) and put
+\[
+ \mathbf z_+=\mathbf z'+(c'-D^tV,e'),\qquad D=D_\beta W(\mathbf z').
+\]
+Indeed \(T_0^tV=\mu(c'-D^tV)\) and its fixed normal part is \(A_*e'\).
+Consequently \(W(\mathbf z_+)=W(\mathbf z')+V\) exactly.
+Since \(v<b\),
+the \(v\)-scaled derivatives of \(D\) are bounded and
+\eqref{eq:current-coefficients} gives
+\[
+ |\mathbf z_+-\mathbf z'|_{v,m+3}\le C_r x^{2/5},\qquad
+ |H(\mathbf z_+)|_{v,m}\le C_r x^{12/5}.
+\]
+
+\emph{4.
+Verify the next entry bounds.} For either next derivative level \(r\) or \(r+1\), its incoming scale at
+\(x_+=x^{7/3}\) satisfies \(u_+\le v\).
+Indeed \(u_+=x^{(7/3)14/M_{r'}}\) with \(r'=r\) or \(r+1\), whereas \(v=x^{(32/M_r)(1+1/(200n^3))}\); the
+smallest exponent ratio before the last factor is \(\frac73\frac{14}{32}\frac{2048}{2049}>1+1/(200n^3)\).
+Thus for \(1\le i\le m\),
+\[
+ u_+^i\|\partial^{3+i}\mathbf z_+\|_\infty
+        \le C_r\bigl((v/b)^i+x^{2/5}v^{-3}\bigr).
+\]
+Also \((\alpha+2\beta_f)K_r<1/15\).
+The same smoothing estimate yields
+\[
+ \|\mathbf z_+-\mathbf z\|_{C_b^{K_r}}\le
+ C_r\bigl(xb^{3-K_r}+x^{2/5}v^{-K_r}\bigr)\le C_r x^{1/3}.
+\]
+Choose \(t_r>0\) within the finite correction thresholds so that for
+\(x\le t_r\) the derivative entry bounds hold at \(x_+\), \(C_rx^{12/5}\le x^{7/3}\), and the movement is at
+most \(x^{1/4}\).
+The error comparison gains \(x^{1/15}\).
+At derivative level zero include in the
+prospective bounds of \(H(0),B_0\) the orders \(p=\max(M_r,k)\)
+for every required demand order \(k\); the differentiated coefficients
+use \(T_0,J_0,A_*\) one order further.
+Choose \(x_0=t_0\) small enough
+that \(x_0^{1/4}/(1-x_0^{1/3})<\rho_{\rm coef}\); later thresholds may use
+the reference immersion.
+
+\emph{5.
+Sum the displacements.} Before iterating choose \(0=j_0<j_1<\cdots\) with
+\(x_{j_r}\le t_r\), and use derivative level \(r\) for \(j_r\le j<j_{r+1}\).
+The derivative levels increase by one and eventually exceed every fixed order.
+Since
+\(\sum_j x_j^{1/4}\le x_0^{1/4}/(1-x_0^{1/3})\), the
+iterates stay in the low ball and converge in every fixed derivative
+order to one \(\mathbf z_\infty\).
+The errors tend uniformly to zero, so
+\(W_\infty=W(\mathbf z_\infty)\) has the asserted metric and tolerance.
+\end{proof}
+
+\subsection{The embedding limit}\label{sec:embed}
+\begin{proposition}[Embedding criterion for the iteration limit]\label{prop:embedding-limit}
+Suppose the short embedding \(\iota\), weight \(a<\min(a_{\rm pre},\eta_{\rm emb})\) and horizontal map \(u\)
+have the separation and size bounds of Section~\ref{sec:initial-data}.
+In the original weighted coordinates suppose that
+\[
+  P_*=(u,a^{-1}\iota)+R_{\rm inst},\qquad
+  |R_{\rm inst}|+|D_\beta R_{\rm inst}|_h\le K_{\rm inst}t .
+\]
+Let \(0<s\le1,\ 0<\mu\le t\), and suppose the rescaled reference
+\((a_{\rm nat},h_{\rm nat},P_0)=(sa,s^{-2}h,P_*/s)\)
+meets Proposition~\ref{prop:one-history} at tolerance \(\rho_0\).
+Assume \(t(K_{\rm inst}+\rho_0)<1\) and
+\(t(K_{\rm inst}+K_{\rm hist}\rho_0)<\delta_{\rm emb}\), where \(K_{\rm hist}\) bounds the weighted first
+derivative in the rescaled charts as below.
+Then the physical limit is a bounded isometric embedding, proper into \(\RR^{s_n}\setminus\{0\}\).
+\end{proposition}
+\begin{proof}
+Let \(W_\infty\) be the displacement supplied by Proposition~\ref{prop:one-history}.
+Set \(w_H=u-a^{-1}F_{\rm pre}\in\cb\).
+Since \(a_{\rm nat}=sa\) and \(P_0=P_*/s\), the physical map is
+\[
+ F_{\rm ex}=a_{\rm nat}(P_0+\mu W_\infty)
+  =(F_{\rm pre},\iota)+a\big((w_H,0)+R_{\rm inst}+s\mu W_\infty\big).
+\]
+Its metric is \(a_{\rm nat}^2h_{\rm nat}=g\) by
+\(d(a_{\rm nat}P)=a_{\rm nat}D_\beta P\).
+
+The projection onto the reserved \(\RR^{q+1}\) is \(\iota+V\), where
+\(V=a(R_{\rm inst})_v+sa\mu(W_\infty)_v\).
+The rescaled low bounds give
+\(|W_\infty|\le\rho_0\) and \(|D_\beta W_\infty|_{h_{\rm nat}}\le K_{\rm hist}\rho_0\).
+With \(s\le1\), \(\mu\le t\) and the tolerance for the initial immersion,
+\[
+ \begin{aligned}
+ |V|&\le at(K_{\rm inst}+\rho_0)<\eta_{\rm emb},\\
+ \|dV\|_g&\le |D_\beta R_{\rm inst}|_h+\mu |D_\beta W_\infty|_{h_{\rm nat}}
+       \le t(K_{\rm inst}+K_{\rm hist}\rho_0)<\delta_{\rm emb}.
+ \end{aligned}
+\]
+The derivative inequality uses \(h=a^{-2}g\) and
+\(h_{\rm nat}=s^{-2}h\).
+Lemma~\ref{lem:initial-embedding} makes
+this projection injective, hence \(F_{\rm ex}\) is injective.
+
+The fixed coordinate \(\sigma_{\rm init}/2\) stays greater than
+\(\sigma_{\rm init}/4\), since \(\eta_{\rm emb}<\sigma_{\rm init}/4\).
+Both \(F_{\rm pre}\) and \(\iota\) have norm at most \(2a_{\rm pre}\).
+The displacement in parentheses is bounded and \(a<a_{\rm pre}<1\),
+so \(0<|F_{\rm ex}|\le Ca_{\rm pre}\).
+The inverse image of a nonempty
+compact set at distance \(r>0\) from zero is closed in the compact set
+\(\{a_{\rm pre}\ge r/C\}\).
+Thus \(F_{\rm ex}\) is a proper injective
+immersion into punctured Euclidean space and hence a smooth embedding.
+Its image is bounded, so it is proper into the entire Euclidean space
+exactly when \(M\) is compact.
+\end{proof}
